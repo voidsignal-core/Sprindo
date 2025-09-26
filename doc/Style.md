@@ -35,7 +35,6 @@ Exemples : `MyClass`, `PersonManager`
 - **Paquets** : `lowercase`  
 Exemples : `com.example.project`
 
-
 ### Indentation et espacement
 
 - **Indentation** : 2 espaces (pas de tabulations)

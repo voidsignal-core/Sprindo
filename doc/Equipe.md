@@ -11,10 +11,10 @@
 
 | Nom | Rôle | Contact|
 | --- | --- | --- |
-| Sébastien Kenny Merilan | Product Owner | merilan.sebastien_kenny@courrier.uqam.ca |
-| Charles Roy | Scrum master | roy.charles.3@courrier.uqam.ca |
-| Jieying Huang | Développeuse | huang.jieying@courrier.uqam.ca |
-| Renaud Campbell | Développeur | campbell.renaud@courrier.uqam.ca |
+| Sébastien Kenny Merilan | Product Owner | <merilan.sebastien_kenny@courrier.uqam.ca> |
+| Charles Roy | Scrum master | <roy.charles.3@courrier.uqam.ca> |
+| Jieying Huang | Développeuse | <huang.jieying@courrier.uqam.ca> |
+| Renaud Campbell | Développeur | <campbell.renaud@courrier.uqam.ca> |
 
 ## Charte de l'équipe
 
