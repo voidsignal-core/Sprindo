@@ -1,4 +1,4 @@
 package controller;
 
-public class SprindoControlle {
+public class SprindoController {
 }
