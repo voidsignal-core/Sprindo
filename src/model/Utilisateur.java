@@ -1,5 +1,5 @@
 /**
- * Classe qui modèlise une Tâche.
+ * Classe qui modèlise un Utilisateur.
  *
  * @author Charles Roy (ROYC08128807)
  * @version 29 sept 2025
@@ -21,32 +21,50 @@ public class Utilisateur {
      */
     String role;
 
-
-
     //Constructeur
+    /**
+     * Constructeur d'un objet Utilisateur
+     * @param nom Nom de l'utilisateur
+     * @param role Rôle de l'utilisateur
+     */
     public Utilisateur(String nom, String role) {
         this.nom = nom;
         this.role = role;
     }
 
-    // GETTERS //
+    //Getters
+    /**
+     * Permet d'obtenir le nom de l'utilisateur
+     * @return le nom de l'utilisateur
+     */
     public String getNom() {
         return nom;
     }
 
+    /**
+     * Permet d'obtenir le rôle de l'utilisateur
+     * @return le rôle de l'utilisateur
+     */
     public String getRole() {
         return role;
     }
 
-    // SETTERS //
+    //Setters
+    /**
+     * Permet de modifier le nom de l'utilisateur
+     * @param nom le nom de l'utilisateur
+     */
     public void setNom(String nom) {
         this.nom = nom;
     }
 
+    /**
+     * Permet de modifier le rôle de l'utilisateur
+     * @param role le rôle de l'utilisateur
+     */
     public void setRole(String role) {
         this.role = role;
     }
-
 }
 
 
