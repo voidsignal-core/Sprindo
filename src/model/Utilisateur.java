@@ -32,6 +32,16 @@ public class Utilisateur {
         this.role = role;
     }
 
+    /**
+     * Constructeur de copie
+     * @param u Utilisateur à copier
+     */
+    public Utilisateur(Utilisateur u) {
+        this.nom = u.getNom();
+        this.role = u.getRole();
+    }
+
+
     //Getters
     /**
      * Permet d'obtenir le nom de l'utilisateur
