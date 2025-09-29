@@ -1,13 +1,50 @@
+/**
+ * Classe qui modèlise une Tâche.
+ *
+ * @author Charles Roy (ROYC08128807)
+ * @version 29 sept 2025
+ */
+
 package model;
 
 public class Tache {
 
+    //Attributs d'instance
+    /**
+     * Numéro d'identification unique de la tâche
+     */
     String id;
+
+    /**
+     * Titre de la tâche
+     */
     String titre;
+
+    /**
+     * Description de la tâche
+     */
     String description;
+
+    /**
+     * Statut de la tâche
+     */
     String statut;
+
+    /**
+     * Nom de la personne à qui est assignée cette tâche
+     */
     String assigneA;
 
+    //Constructeur
+    /**
+     * Constructeur de l'objet Tache
+     *
+     * @param id
+     * @param titre
+     * @param description
+     * @param statut
+     * @param assigneA
+     */
     public Tache(String id, String titre, String description, String statut, String assigneA) {
         this.id = id;
         this.titre = titre;
@@ -16,46 +53,95 @@ public class Tache {
         this.assigneA = assigneA;
     }
 
-
+    //Getters
+    /**
+     * Permet d'obtenir l'id de la tâche
+     *
+     * @return l'id de la tâche
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Permet d'obtenir le titre de la tâche
+     *
+     * @return le titre de la tâche
+     */
     public String getTitre() {
         return titre;
     }
 
+    /**
+     * Permet d'obtenir la description de la tâche
+     *
+     * @return la description
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Permet d'obtenir le statut de la tâche
+     *
+     * @return le statut de la tâche
+     */
     public String getStatut() {
         return statut;
     }
 
+    /**
+     * Permet d'obtenir le nom de la personne à qui est assignée cette tâche
+     *
+     * @return le nom de la personne à qui est assignée cette tâche
+     */
     public String getAssigneA() {
         return assigneA;
     }
 
 
-    //commentaires
-
+    //Setters
+    /**
+     * Permet de modifier l'id  par la valeur passee en parametre
+     *
+     * @param id
+     */
     public void setId(String id) {
         this.id = id;
     }
 
+    /**
+     * Permet de modifier le titre par la valeur passee en parametre
+     *
+     * @param titre
+     */
     public void setTitre(String titre) {
         this.titre = titre;
     }
 
+    /**
+     * Permet de modifier la description par la valeur passee en parametre
+     *
+     * @param description
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+    /**
+     * Permet de modifier le statut par la valeur passee en parametre
+     *
+     * @param statut
+     */
     public void setStatut(String statut) {
         this.statut = statut;
     }
 
+    /**
+     * Permet de modifier la personne assignée à la tâche par la valeur passee en parametre
+     *
+     * @param assigneA
+     */
     public void setAssigneA(String assigneA) {
         this.assigneA = assigneA;
     }
