@@ -8,36 +8,48 @@
 package service;
 import model.Utilisateur;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 public class UtilisateurImpl {
 
-
-    //À COMPLETER
     //attribut d'instance
     private ArrayList<Utilisateur> utilisateurs = new ArrayList<>(); //liste des utilisateurs inscrits sur le site
 
-
     /**
      * Ajouter un utilisateur
+     * @param utilisateur l'utilisateur à ajouter
      */
     void ajouterUtilisateur(Utilisateur utilisateur) {
-///valider la fonctionnalité (new est-ce suffisant?)
-    new Utilisateur(utilisateur);
+        utilisateurs.add(utilisateur);
     }
 
     /**
      * Rechercher un utilisateur
+     * ANT : Si plusieurs utilisateurs portent le même nom, ne retournera qu'un d'entre eux.
+     *
+     * @param nom Le nom de l'utilisateur à trouver
+     * @return l'utilisateur trouvé
      */
-    Utilisateur getUtilisateur(String nom){
-    return getUtilisateur(nom);
+    Utilisateur getUtilisateur(String nom) {
+        Utilisateur utilisateur = null;
+
+        Iterator<Utilisateur> iterator = utilisateurs.iterator();
+        while (iterator.hasNext()) {
+            utilisateur = iterator.next();
+            if (utilisateur.getNom().equals(nom)) {
+                return utilisateur;
+            }
+        }
+        return utilisateur;
     }
 
-    //À COMPLETER
     /**
      * Lister tous les utilisateurs dans une classe
+     * @return les utilisateurs sous forme de liste
      */
-    List<Utilisateur> getUtilisateurs(){
-
+    List<Utilisateur> getUtilisateurs() {
+        return utilisateurs;
     }
 
 }
