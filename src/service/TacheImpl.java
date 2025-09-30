@@ -1,44 +1,80 @@
 /**
- * Une javadoc
+ * Classe qui implémente la classe Utilisateur.
+ *
+ * @author Charles Roy (ROYC08128807)
+ * @version 30 sept 2025
  */
 
 package service;
 
+import model.*;
+import service.*;
+import model.Utilisateur;
+import java.util.ArrayList;
+import java.util.List;
+
 public class TacheImpl {
 
-    /**
-     * Une javadoc
-     */
-    void ajouterTache(String projetId, String sprintId, Tache t){}
+    //attribut d'instance
+    private ArrayList<Tache> taches = new ArrayList<>(); //liste des taches
 
     /**
      * Une javadoc
      */
-    Tache getTache(String projetId, String sprintId, String tacheId){}
+    void ajouterTache(String projetId, String sprintId, Tache t){
+        Projet p = getProjet(projetId);
+        Sprint s = null;
+
+
+
+        taches.add(t);
+//    Tache(String id, String titre, String description, String statut, String assigneA)
+    }
 
     /**
      * Une javadoc
      */
-    List<Tache> getTachesParSprint(String projetId, String sprintId){}
+    Tache getTache(String projetId, String sprintId, String tacheId){
+
+
+
+    }
 
     /**
      * Une javadoc
      */
-    void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur){}
+    List<Tache> getTachesParSprint(String projetId, String sprintId){
+
+
+
+    }
 
     /**
      * Une javadoc
      */
-    void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut){}
+    void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur){
+
+
+
+    }
 
     /**
      * Une javadoc
      */
-    void supprimerTache(String projetId, String sprintId, String tacheId){}
+    void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut){
 
 
 
+    }
 
+    /**
+     * Une javadoc
+     */
+    void supprimerTache(String projetId, String sprintId, String tacheId){
+
+
+
+    }
 
 
 

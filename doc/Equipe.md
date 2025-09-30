@@ -38,9 +38,8 @@
 Planification et suivi
 
 - Outil de gestion : Jira
-- Mise à jour des tâches : Quotidienne minimum
+- Mise à jour des tâches : hebdomadaire minimum
 - Estimation : Planning poker en équipe
-- Burn-down chart : Mis à jour par le Scrum Master
 
 Développement
 

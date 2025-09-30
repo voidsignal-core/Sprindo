@@ -6,7 +6,7 @@
  */
 
 package service;
-import model.Utilisateur;
+import model.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -28,7 +28,7 @@ public class UtilisateurImpl {
      * Rechercher un utilisateur
      * ANT : Si plusieurs utilisateurs portent le même nom, ne retournera qu'un d'entre eux.
      * @param nom Le nom de l'utilisateur à trouver
-     * @return l'utilisateur trouvé
+     * @return l'utilisateur trouvé (null si non trouvé)
      */
     Utilisateur getUtilisateur(String nom) {
         Utilisateur utilisateur = null;
