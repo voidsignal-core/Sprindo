@@ -10,7 +10,7 @@ import java.util.ArrayList;
  * @version Sept, 2025
  */
 
-public class ProjetImpl {
+public class ProjetImpl implements ProjetInt {
     //ATTRIBUTS D'INSTANCE
     private ArrayList<Projet> projets = new ArrayList<>();
 
