@@ -2,44 +2,54 @@ package service;
 
 import model.Projet;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Classe qui permet d'Ajouter un projet, récupérer un projet par identifiant,
+ * Classe qui permet d'Ajouter un projet, récupérer un projet par identifiant et
  * lister tous les projets.
  * @author l'équipe G-PA-DI-D
- * @version Sept, 2025
+ * @version 1,Oct, 2025
  */
 
-public class ProjetImpl implements ProjetInt {
+public class ProjetImpl {
     //ATTRIBUTS D'INSTANCE
-    private ArrayList<Projet> projets = new ArrayList<>();
+    private List<Projet> projets = new ArrayList<>();
 
-    //Construteur
+    /**
+     * Construteur
+     */
     public ProjetImpl() {
-
+        //vide
     }
 
-    //Ajouter un projet
-    @Override
+    /**
+     * Cette methode permet d'ajouter un projet dans la liste de projet
+     * @param p nouveau projet qu'il faut ajouter
+     */
     public void ajouterProjet(Projet p) {
         projets.add(p);
     }
 
-    //Récupérer un projet par un id
-    @Override
+    /**
+     * Cette methode permet de récupérer un projet par un id
+     * @param id le Id d'un projet qu'il faut récupérer
+     * @return le projet correspondant, ou null si aucun projet ne correspond
+     */
     public Projet getProjet(String id) {
         for (Projet p : projets) {
-            if (p.getId().equals(id)) {
+            if (id.equals(p.getId())) {
                 return p;
             }
         }
         return null;
     }
 
-    //lister tous les projets
-    @Override
-    public ArrayList<Projet> getProjets() {
-        return projets;
-    }
+/**
+ * Cette methode permet de lister tous les projets dans la liste de projet
+ * @return projets tous les projets
+ */
+public List<Projet> getProjets() {
+    return projets;
+}
 
 }
