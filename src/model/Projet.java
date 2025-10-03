@@ -1,61 +1,95 @@
 package model;
 
+import java.util.List;
 import java.util.ArrayList;
 
 /**
  * Classe qui modelise un projet avec attr. id, nom et description
  * qui lie une liste de sprint.
  * @author l'équipe G-PA-DI-D
- * @version Sept 2025
+ * @version 1 oct, 2025
  */
 
 public class Projet {
-    //ATTRIBUT DE CLASSE
-    private static int prochainId = 1;
-
     //ATTRIBUTS D'INSTANCE
     private String id;
     private String nom;
     private String description;
-    private ArrayList<Sprint> sprints = new ArrayList<>();
+    private List<Sprint> sprints = new ArrayList<>();
 
-    //CONSTRUCTEUR
+    /**
+     * Constructeur
+     * @param id Id du projet
+     * @param nom le nom du projet
+     * @param description la description du projet
+     */
     public Projet(String id, String nom, String description) {
-        this.id = String.valueOf(prochainId++);     //convertir Int en String
+        this.id = id;
         this.nom = nom;
         this.description = description;
     }
 
-    //getter
+    //Getter
+    /**
+     * Permet d'obtenir le ID d'un projet.
+     * @return le ID du projet
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Permet d'obtenir le nom d'un projet.
+     * @return le nom du projet
+     */
     public String getNom() {
         return nom;
     }
 
+    /**
+     * Permet d'obtenir la description d'un projet.
+     * @return la description du projet
+     */
     public String getDescription() {
         return description;
     }
 
-    public ArrayList<Sprint> getSprints() {
+    /**
+     * Permet d'obtenir la liste des sprints d'un projet.
+     * @return la liste des sprints du projet
+     */
+    public List<Sprint> getSprints() {
         return sprints;
     }
 
     //setter
+    /**
+     * Permet de modifire le Id de projet par la valeur passee en parametre
+     * @param id ID du projet
+     */
     public void setId(String id) {
         this.id = id;
     }
 
+    /**
+     * Permet de modifire le nom de projet par la valeur passee en parametre
+     * @param nom le nom du projet
+     */
     public void setNom(String nom) {
         this.nom = nom;
     }
 
+    /**
+     * Permet de modifire la description de projet par la valeur passee en parametre
+     * @param description la description du projet
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+    /**
+     * Formatter l'affichage d"objet
+     */
     public String toString() {
         return id + " - " + nom + " - " + description;
     }

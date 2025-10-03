@@ -3,8 +3,6 @@ package model;
 import java.time.LocalDate;
 
 public class Sprint {
-    //Attributs de classe
-    private static int prochainID = 1;
 
     //Attributs d'instance
     private String id;
@@ -14,9 +12,9 @@ public class Sprint {
     LocalDate fin;
 
     //Constructeur
-    public Sprint(int numero, String objectif,
+    public Sprint(String id, int numero, String objectif,
                   LocalDate debut, LocalDate fin) {
-        this.id = String.valueOf(prochainID++);
+        this.id = id;
         this.numero = numero;
         this.objectif = objectif;
         this.debut = debut;
@@ -36,6 +34,8 @@ public class Sprint {
 
 
     //Setters
+    public void setId(String id) { this.id = id; }
+
     public void setNumero(int numero) { this.numero = numero; }
 
     public void setObjectif(String objectif) { this.objectif = objectif; }
