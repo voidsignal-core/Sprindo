@@ -3,9 +3,9 @@
 ## Informations générales du projet
 
 - Nom du projet : Sprindo
-- Période : [Date début] - [Date fin]
+- Période : Session Automne 2025 
 - Nombre de sprints : 3
-- Durée des sprints : [X semaines chacun]
+- Durée des sprints : 4 semaines chacun
 
 ## Composition de l'équipe
 
@@ -31,32 +31,30 @@
 ### Communication
 
 - Canal principal : Teams
-- Réunions quotidiennes : [Horaire] via [plateforme]
+- Réunions  : Tous les 3 jours via Teams ou en présentiel
 - Temps de réponse : Maximum 24h pour les messages non urgents
-- Urgences : Contacter directement par [moyen]
+- Urgences : Contacter directement par Discord
 
 Planification et suivi
 
 - Outil de gestion : Jira
-- Mise à jour des tâches : hebdomadaire minimum
-- Estimation : Planning poker en équipe
+- Mise à jour des tâches : Hebdomadaire minimum
 
 Développement
 
 - Environnement de développement : [IntelliJ IDEA](https://www.jetbrains.com/idea/)
 - Gestion de version : Git via GitLab
-- Branches : Une branche par feature, merge via Pull Request
-- Code review : Obligatoire, minimum 1 approbation
+- Branches : Une seule branche, commits fréquents
+- Code review : Recommandé
 - Standards : Voir Style.md
 
 ### Objectifs de l'équipe
 
-- Sprint 1 : [Objectif principal]
-- Sprint 2 : [Objectif principal]
-- Sprint 3 : [Objectif principal]
-- Objectif global : [Vision du produit final]
+- Sprint 1 : Remettre un premier jet de Sprindo au client
+- Sprint 2 : Inconnu
+- Sprint 3 : Inconnu
+- Objectif global : Rendre un logicel Sprindo de meilleure qualité
 
 ---
 **Charte approuvée par tous les membres le** : [Date]  
-**Signatures** : [Noms des membres]  
-Prochaine révision : [Date]
+**Signatures** : Renaud Campbell

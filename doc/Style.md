@@ -2,7 +2,7 @@
 
 ## Vue d'ensemble
 
-Ce document définit les standards de codage adoptés par l'équipe pour assurer la cohérence, la lisibilité et la maintenabilité du code produit.
+Ce document définit les standards de codage adoptés par l'équipe pour assurer la cohérence et la lisibilité et du code produit.
 
 ## Principes généraux
 
@@ -18,11 +18,10 @@ Ce document définit les standards de codage adoptés par l'équipe pour assurer
 - Le code doit être auto-documenté
 - Les commentaires expliquent le "**pourquoi**", pas le "**comment**"
 - Respecter le principe `DRY` (Don't Repeat Yourself)
-- Appliquer les principes SOLID
 
 ## Standards du langage
 
-**Le standard de codage appliquerait les exigences spécifiques de l'UQAM pour les cours INF1020 et 2120, incluant mais non limité à :**
+**Le standard de codage appliquerait les exigences spécifiques de l'UQAM pour le cours INF1120, incluant mais non limité à :**
 
 ### Conventions de nommage
 
@@ -40,7 +39,7 @@ Exemples : `com.example.project`
 - **Indentation** : 2 espaces (pas de tabulations)
 - **Point-virgule** : obligatoire à la fin de chaque instruction
 - G**uillemets** : doubles " pour les chaînes (`String`), simples `'` uniquement pour les caractères (`char`)
-- **Longueur maximale des lignes** : 120 caractère
+- **Longueur maximale des lignes** : 120 caractères
 
 ### Commentaires
 
