@@ -7,6 +7,8 @@
 
 package model;
 
+import java.util.Objects;
+
 public class Tache {
 
     //Attributs d'instance
@@ -145,4 +147,13 @@ public class Tache {
     public void setAssigneA(String assigneA) {
         this.assigneA = assigneA;
     }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Tache tache)) return false;
+    return Objects.equals(id, tache.id) && Objects.equals(titre, tache.titre) && Objects.equals(description, tache.description) && Objects.equals(statut, tache.statut) && Objects.equals(assigneA, tache.assigneA);
+    }
+
+
 }

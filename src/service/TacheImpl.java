@@ -18,13 +18,19 @@ public class TacheImpl {
     //attribut d'instance
     private ArrayList<Tache> taches = new ArrayList<>(); //liste des taches
 
+    // Constructeur
+    public TacheImpl() {
+    }
+
     /**
      * Une javadoc
      */
     void ajouterTache(String projetId, String sprintId, Tache t){
-        Projet p = getProjet(projetId);
-        Sprint s = null;
+        SprintImpl service = new SprintImpl();
 
+
+        Projet p = new Projet();
+        p.getProjet(projetId);
 
 
         taches.add(t);

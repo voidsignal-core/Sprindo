@@ -7,6 +7,8 @@
 
 package model;
 
+import java.util.Objects;
+
 public class Utilisateur {
 
 
@@ -66,6 +68,14 @@ public class Utilisateur {
     public void setRole(String role) {
         this.role = role;
     }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Utilisateur that)) return false;
+        return Objects.equals(nom, that.nom) && Objects.equals(role, that.role);
+    }
+
 }
 
 

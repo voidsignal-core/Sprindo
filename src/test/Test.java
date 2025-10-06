@@ -2,12 +2,23 @@ import model.Projet;
 import model.Sprint;
 import model.Tache;
 import model.Utilisateur;
+import service.ProjetImpl;
+import service.SprintImpl;
+import service.TacheImpl;
+import service.UtilisateurImpl;
 
 import java.time.LocalDate;
 
 public class Test {
 
     public static void main(String[] args) {
+
+
+        /**
+         * LES MÉTHODES DEVRONT ÊTRE EN MODE PUBLIC POUR CES TESTS
+         * IL FAUT AUSSI DES ToString POUR PERMETTRE L'AFFICHAGE DES MODELES
+         */
+
 
         //test des constructeurs, setters et getters
         Projet p1 = new Projet("id1", "nom1", "description1");
@@ -96,5 +107,63 @@ public class Test {
 
 
 
+
+
+
+        //voir s'il ne manque rien
+        System.out.println("=== TEST DES IMPLÉMENTATIONS ===");
+
+        System.out.println("-----P-----");
+        ProjetImpl projetImpl = new ProjetImpl();
+        Projet p1 = new Projet("p1", "Projet1", "Description1");
+        Projet p2 = new Projet("p2", "Projet2", "Description2");
+
+        projetImpl.ajouterProjet(p1);
+        projetImpl.ajouterProjet(p2);
+
+        System.out.println("Projets : " + projetImpl.getProjets());
+        System.out.println("Projet p1 : " + projetImpl.getProjet("p1"));
+        System.out.println();
+
+        System.out.println("----S------");
+        SprintImpl sprintImpl = new SprintImpl();
+        Sprint s1 = new Sprint(1, "Objectif1", LocalDate.now(), LocalDate.now().plusDays(7));
+        Sprint s2 = new Sprint(2, "Objectif2", LocalDate.now().plusDays(7), LocalDate.now().plusDays(14));
+
+        sprintImpl.ajouterSprint("p1", s1);
+        sprintImpl.ajouterSprint("p1", s2);
+
+        System.out.println("Sprints du projet p1 : " + sprintImpl.getSprintsParProjet("p1"));
+        System.out.println("Sprint 1 du projet p1 : " + sprintImpl.getSprint("p1", "1"));
+
+        System.out.println("-----T-----");
+        TacheImpl tacheImpl = new TacheImpl();
+        Tache t1 = new Tache("t1", "Titre1", "Description1", "A faire", "User1");
+        Tache t2 = new Tache("t2", "Titre2", "Description2", "En cours", "User2");
+
+        tacheImpl.ajouterTache("p1", "1", t1);
+        tacheImpl.ajouterTache("p1", "1", t2);
+
+        System.out.println("Tâches du sprint 1 : " + tacheImpl.getTachesParSprint("p1", "1"));
+        System.out.println("Tâche t1 : " + tacheImpl.getTache("p1", "1", "t1"));
+
+        tacheImpl.assignerTache("p1", "1", "t1", "User3");
+        tacheImpl.changerStatut("p1", "1", "t1", "Terminée");
+        tacheImpl.supprimerTache("p1", "1", "t2");
+
+        System.out.println("Tâches après modifications : " + tacheImpl.getTachesParSprint("p1", "1"));
+
+        System.out.println("-----U-----");
+        UtilisateurImpl utilisateurImpl = new UtilisateurImpl();
+        Utilisateur u1 = new Utilisateur("Alice", "Développeur");
+        Utilisateur u2 = new Utilisateur("Bob", "Testeur");
+
+        utilisateurImpl.ajouterUtilisateur(u1);
+        utilisateurImpl.ajouterUtilisateur(u2);
+
+        System.out.println("Utilisateurs : " + utilisateurImpl.getUtilisateurs());
+        System.out.println("Utilisateur Alice : " + utilisateurImpl.getUtilisateur("Alice"));
+
+        System.out.println("\n ATTENTION, REMETTRE LES METHODES EN PRIVATE!!!!");
     }
 }
