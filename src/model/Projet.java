@@ -2,6 +2,7 @@ package model;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * Classe qui modelise un projet avec attr. id, nom et description
@@ -93,4 +94,11 @@ public class Projet {
     public String toString() {
         return id + " - " + nom + " - " + description;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Projet projet)) return false;
+        return Objects.equals(id, projet.id) && Objects.equals(nom, projet.nom) && Objects.equals(description, projet.description) && Objects.equals(sprints, projet.sprints);
+    }
+
 }
