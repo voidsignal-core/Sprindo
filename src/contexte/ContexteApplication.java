@@ -21,4 +21,24 @@ public class ContexteApplication {
         this.tacheService = new TacheImpl();
         this.sprindoVue = new SprindoVue();
     }
+
+    public ProjetImpl getProjetService() {
+        return projetService;
+    }
+
+    public SprintImpl getSprintService() {
+        return sprintService;
+    }
+
+    public UtilisateurImpl getUtilisateurService() {
+        return utilisateurService;
+    }
+
+    public TacheImpl getTacheService() {
+        return tacheService;
+    }
+
+    public SprindoVue getSprindoVue() {
+        return sprindoVue;
+    }
 }
