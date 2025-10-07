@@ -1,6 +1,16 @@
 package view;
 
 public class Message {
+
+    //--------------
+    // SECTION BORNE
+    //--------------
+    public static final int MENU_OPTION_MIN = 1;
+    public static final int MENU_OPTION_MAX = 10;
+
+    //----------------
+    // SECTION MESSAGE
+    //----------------
     public static final String MARQUE = "--------- SPRINDO : Gestion de projets agile -------- \n";
     public static final String MENU_PRINCIPAL = """
             \t 1. Ajouter un projet
