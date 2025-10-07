@@ -1,4 +1,6 @@
 import view.Message;
+import contexte.ContexteApplication;
+import controller.SprindoController;
 import util.SaisieUtils;
 
 class main {
@@ -26,37 +28,41 @@ class main {
     }
 
     public static void main(String[] args) {
+        ContexteApplication contexte = new ContexteApplication();
+        SprindoController controller = new SprindoController(contexte,contexte.getSprindoVue());
+
         int choix = 0;
         System.out.println(Message.MARQUE);
         while (choix != 10) {
-            choix = SaisieUtils.saisirEntierEntreBornes(1, 10, Message.MENU_PRINCIPAL);
+            choix = SaisieUtils.saisirEntierEntreBornes(Message.MENU_OPTION_MIN,
+                    Message.MENU_OPTION_MAX, Message.MENU_PRINCIPAL);
             switch (choix) {
                 case 1:
-                    //ajouterProjet();
+                    controller.ajouterProjet();
                     break;
                 case 2:
-                    //afficherProjets();
+                    controller.afficherProjets();
                     break;
                 case 3:
-                    //ajouterSprint();
+                    controller.ajouterSprint();
                     break;
                 case 4:
-                    //afficherSprints();
+                    controller.afficherSprints();
                     break;
                 case 5:
-                    //ajouterTache();
+                    controller.ajouterTache();
                     break;
                 case 6:
-                    //afficherTaches();
+                    controller.afficherTache();
                     break;
                 case 7:
-                    //assignerTache();
+                    controller.assignerTache();
                     break;
                 case 8:
-                    //modifierTache();
+                    controller.modifierTache();
                     break;
                 case 9:
-                    //supprimerTache();
+                    controller.supprimerTache();
                     break;
                 case 10:
                     afficherMessageDeSortie();
