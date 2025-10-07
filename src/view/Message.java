@@ -1,6 +1,7 @@
 package view;
 
 public class Message {
+    public static final String MARQUE = "--------- SPRINDO : Gestion de projets agile -------- \n";
     public static final String MENU_PRINCIPAL = """
             \t 1. Ajouter un projet
             \t 2. Afficher les projets
@@ -9,9 +10,11 @@ public class Message {
             \t 5. Ajouter une tâche
             \t 6. Afficher les tâches
             \t 7. Assigner une tâche
-                       8. Modifier une tâche
-                       9. Supprimer une tâche
-                       10. Quitter
-                       Veuillez entrer votre choix :
+            \t 8. Modifier une tâche
+            \t 9. Supprimer une tâche
+            \t 10. Quitter
+            \n Veuillez entrer votre choix :
             """;
+
+    public static final String MSG_ERREUR = "Entrée invalide. Assurez-vous d'entrer un nombre entre 1 et 10!\n";
 }
