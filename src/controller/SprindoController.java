@@ -1,6 +1,8 @@
 package controller;
 import contexte.ContexteApplication;
+import view.Message;
 import view.SprindoVue;
+import model.*;
 
 public class SprindoController {
 
@@ -13,11 +15,18 @@ public class SprindoController {
     }
 
     public void ajouterProjet () {
-        //TODO
+        Projet projet = vue.saisirProjet();
+        if (projet == null) {
+            vue.afficherMessage(Message.Projet.MSG_ANNULATION);
+            return;
+        }
+        contexte.getProjetService().ajouterProjet(projet);
+        vue.afficherMessage(Message.Projet.MSG_SUCCES_AJOUT);
     }
 
     public void afficherProjets () {
         //TODO
+        vue.afficherProjet(contexte.getProjetService().getProjets());
     }
 
     public void ajouterSprint() {
