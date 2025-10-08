@@ -7,10 +7,7 @@
 
 package service;
 
-import controller.SprindoController;
 import model.*;
-import model.Utilisateur;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -32,19 +29,25 @@ public class TacheImpl {
      * Une javadoc
      */
     void ajouterTache(String projetId, String sprintId, Tache t) {
-
         Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
-        sprint.g
-        taches.add(t);
-//    Tache(String id, String titre, String description, String statut, String assigneA)
+        sprint.getTaches().add(t);
     }
 
     /**
      * Une javadoc
      */
     Tache getTache(String projetId, String sprintId, String tacheId) {
+        Tache tache = null;
+        Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
+        Iterator<Tache> it = sprint.getTaches().iterator();
 
-
+        while (it.hasNext()) {
+            tache = it.next();
+            if(tacheId.equals(tache.getId())) {
+                return tache;
+            }
+        }
+        return tache;
     }
 
     /**
@@ -52,7 +55,7 @@ public class TacheImpl {
      */
     List<Tache> getTachesParSprint(String projetId, String sprintId) {
 
-
+        return null;
     }
 
     /**
