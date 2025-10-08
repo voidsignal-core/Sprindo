@@ -2,17 +2,18 @@ package view;
 
 public class Message {
 
-    //--------------
-    // SECTION BORNE
-    //--------------
-    public static final int MENU_OPTION_MIN = 1;
-    public static final int MENU_OPTION_MAX = 10;
+    public static final String ANNULATION = " (laisser vide pour annuler) : ";
 
-    //----------------
-    // SECTION MESSAGE
-    //----------------
-    public static final String MARQUE = "--------- SPRINDO : Gestion de projets agile -------- \n";
-    public static final String MENU_PRINCIPAL = """
+    //-------------
+    // SECTION MENU
+    //-------------
+    public static class Menu {
+        public static final int OPTION_MIN = 1;
+        public static final int OPTION_MAX = 10;
+
+        public static final String MARQUE = "--------- SPRINDO : Gestion de projets agile -------- \n";
+
+        public static final String MENU_PRINCIPAL = """
             \t 1. Ajouter un projet
             \t 2. Afficher les projets
             \t 3. Ajouter un sprint
@@ -26,5 +27,24 @@ public class Message {
             \n Veuillez entrer votre choix :
             """;
 
-    public static final String MSG_ERREUR = "Entrée invalide. Assurez-vous d'entrer un nombre entre 1 et 10!\n";
+        public static final String MSG_RETOUR_MENU = "\nAction terminée. Retour au menu principal...\n";
+
+        public static final String MSG_ERREUR = "Entrée invalide. Assurez-vous d'entrer un nombre entre "
+                + OPTION_MIN + " et " + OPTION_MAX + "!\n";
+    }
+
+    //---------------
+    // SECTION PROJET
+    //---------------
+    public static class Projet {
+        public static final String MSG_ID = "Veuillez entrer un ID pour le projet" + ANNULATION;
+        public static final String MSG_NOM = "Veuillez entrer un nom pour le projet" + ANNULATION;
+        public static final String MSF_DESC = "Veuillez entrer une description pour le projet" + ANNULATION;
+
+
+        public static final String MSG_ANNULATION = "*** OPERATION ANNULEE ! ***\n";
+        public static final String MSG_SUCCES_AJOUT = "==> Projet crée avec succès ! <==\n";
+        public static final String MSG_AFF_PROJET = "Projets enregistrés — état actuel du tableau de bord :\n";
+        public static final String MSG_AUNCUN_PROJET = "*** Aucun projet enregistré pour le moment. ***\n";
+    }
 }
