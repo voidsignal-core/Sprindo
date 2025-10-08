@@ -3,7 +3,7 @@ import contexte.ContexteApplication;
 import controller.SprindoController;
 import util.SaisieUtils;
 
-class main {
+class Main {
 
     // Le main contient un boucle pour que l'utilisateur utilise les options
     // plusieurs fois si souhaité. Il appelle la méthode afficherMenu(), pour
@@ -11,7 +11,7 @@ class main {
     // bonne méthode selon ce qui a été choisit.
 
     private static void afficherMessageDeSortie() {
-        System.out.print("\nFermeture de l’application");
+        System.out.print("\nFermeture de l’application ");
         for (int i = 0; i < 3; i++) {
             try {
                 Thread.sleep(500);
@@ -22,9 +22,9 @@ class main {
         }
 
         System.out.println("\nDéconnexion réussie.");
-        System.out.println("==============================");
+        System.out.println("===============================");
         System.out.println("Merci d’avoir utilisé Sprindo !");
-        System.out.println("==============================\n");
+        System.out.println("===============================\n");
     }
 
     public static void main(String[] args) {
@@ -32,10 +32,10 @@ class main {
         SprindoController controller = new SprindoController(contexte,contexte.getSprindoVue());
 
         int choix = 0;
-        System.out.println(Message.MARQUE);
+        System.out.println(Message.Menu.MARQUE);
         while (choix != 10) {
-            choix = SaisieUtils.saisirEntierEntreBornes(Message.MENU_OPTION_MIN,
-                    Message.MENU_OPTION_MAX, Message.MENU_PRINCIPAL);
+            choix = SaisieUtils.saisirEntierEntreBornes(Message.Menu.OPTION_MIN,
+                    Message.Menu.OPTION_MAX, Message.Menu.MENU_PRINCIPAL);
             switch (choix) {
                 case 1:
                     controller.ajouterProjet();
@@ -68,7 +68,7 @@ class main {
                     afficherMessageDeSortie();
                     break;
                 default:
-                    System.out.println(Message.MSG_ERREUR);
+                    System.out.println("Choix inattendu. Veuillez réessayer.");
             }
         }
     }
