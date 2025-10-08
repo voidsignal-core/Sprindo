@@ -19,7 +19,7 @@ public class ProjetImpl {
      * Construteur
      */
     public ProjetImpl() {
-        //vide
+        this.projets = new ArrayList<>();
     }
 
     /**

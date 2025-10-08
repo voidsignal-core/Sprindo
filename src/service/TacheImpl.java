@@ -7,8 +7,8 @@
 
 package service;
 
+import controller.SprindoController;
 import model.*;
-import service.*;
 import model.Utilisateur;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,20 +17,25 @@ public class TacheImpl {
 
     //attribut d'instance
     private ArrayList<Tache> taches = new ArrayList<>(); //liste des taches
+    private ProjetImpl projetImpl;
+    private SprintImpl sprintImpl;
 
     // Constructeur
-    public TacheImpl() {
+    public TacheImpl(ProjetImpl projetImpl, SprintImpl sprintImpl) {
+        this.projetImpl = projetImpl;
+        this.sprintImpl = sprintImpl;
     }
 
     /**
      * Une javadoc
      */
     void ajouterTache(String projetId, String sprintId, Tache t){
-        SprintImpl service = new SprintImpl();
+
+        contexte.
 
 
-        Projet p = new Projet();
-        p.getProjet(projetId);
+
+
 
 
         taches.add(t);
