@@ -8,8 +8,13 @@ import java.util.List;
 public class SprintImpl {
 
     private ProjetImpl projet;
-    void ajouterSprint(String projetId, Sprint s){
-
+    void ajouterSprint(String projetId, Sprint s) {
+        Projet projet1 = projet.getProjet(projetId);
+        if (projet1 == null) {
+            throw new NullPointerException("");
+        }
+        projet1.getSprints().add(s);
+        //
     }
 
     Sprint getSprint(String projetId, String sprintId){
@@ -24,4 +29,3 @@ public class SprintImpl {
         this.projet = projet;
     }
 }
-
