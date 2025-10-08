@@ -1,11 +1,13 @@
 package service;
 
-import model.Sprint;
+import model.*;
+import service.ProjetImpl;
 
 import java.util.List;
 
 public class SprintImpl {
 
+    private ProjetImpl projet;
     void ajouterSprint(String projetId, Sprint s){
 
     }
@@ -15,6 +17,11 @@ public class SprintImpl {
     }
 
     List<Sprint> getSprintsParProjet(String projetId){
+        return null;
+    }
 
+    public SprintImpl(ProjetImpl projet) {
+        this.projet = projet;
     }
 }
+
