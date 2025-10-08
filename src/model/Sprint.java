@@ -36,6 +36,8 @@ public class Sprint {
 
     public LocalDate getFin() { return fin; }
 
+    public  List<Tache> getTaches() { return taches; }
+
 
     //Setters
     public void setId(String id) { this.id = id; }

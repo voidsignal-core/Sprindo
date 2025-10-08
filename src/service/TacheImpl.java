@@ -10,7 +10,9 @@ package service;
 import controller.SprindoController;
 import model.*;
 import model.Utilisateur;
+
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class TacheImpl {
@@ -29,15 +31,10 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    void ajouterTache(String projetId, String sprintId, Tache t){
+    void ajouterTache(String projetId, String sprintId, Tache t) {
 
-        contexte.
-
-
-
-
-
-
+        Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
+        sprint.g
         taches.add(t);
 //    Tache(String id, String titre, String description, String statut, String assigneA)
     }
@@ -45,17 +42,7 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    Tache getTache(String projetId, String sprintId, String tacheId){
-
-
-
-    }
-
-    /**
-     * Une javadoc
-     */
-    List<Tache> getTachesParSprint(String projetId, String sprintId){
-
+    Tache getTache(String projetId, String sprintId, String tacheId) {
 
 
     }
@@ -63,17 +50,7 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur){
-
-
-
-    }
-
-    /**
-     * Une javadoc
-     */
-    void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut){
-
+    List<Tache> getTachesParSprint(String projetId, String sprintId) {
 
 
     }
@@ -81,13 +58,26 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    void supprimerTache(String projetId, String sprintId, String tacheId){
-
+    void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur) {
 
 
     }
 
+    /**
+     * Une javadoc
+     */
+    void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
 
+
+    }
+
+    /**
+     * Une javadoc
+     */
+    void supprimerTache(String projetId, String sprintId, String tacheId) {
+
+
+    }
 
 
 }
