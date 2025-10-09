@@ -38,8 +38,7 @@ public class TacheImpl {
      */
     Tache getTache(String projetId, String sprintId, String tacheId) {
         Tache tache = null;
-        Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
-        Iterator<Tache> it = sprint.getTaches().iterator();
+        Iterator<Tache> it = getTachesParSprint(projetId, sprintId).iterator();
 
         while (it.hasNext()) {
             tache = it.next();
@@ -54,33 +53,37 @@ public class TacheImpl {
      * Une javadoc
      */
     List<Tache> getTachesParSprint(String projetId, String sprintId) {
-
-        return null;
-    }
+        Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
+        return sprint.getTaches();
+        }
 
     /**
      * Une javadoc
      */
     void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur) {
-
-
+        getTache(projetId, sprintId, tacheId).setAssigneA(utilisateur);
     }
 
     /**
      * Une javadoc
      */
     void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
-
-
+        getTache(projetId, sprintId, tacheId).setStatut(nouveauStatut);
     }
 
     /**
      * Une javadoc
      */
     void supprimerTache(String projetId, String sprintId, String tacheId) {
+        Tache tache;
+        List<Tache> laListe = getTachesParSprint(projetId, sprintId);
+        Iterator<Tache> it = laListe.iterator();
 
-
+        while (it.hasNext()) {
+            tache = it.next();
+            if(tacheId.equals(tache.getId())) {
+                laListe.remove(tache);
+            }
+        }
     }
-
-
 }
