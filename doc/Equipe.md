@@ -57,4 +57,4 @@ Développement
 
 ---
 **Charte approuvée par tous les membres le** : [Date]  
-**Signatures** : Renaud Campbell
+**Signatures** : Renaud Campbell, Charles Roy, Jeiying Huang, Sébastien Kenny Mérilan
