@@ -1,12 +1,12 @@
 # Définition de Prêt (Definition of Ready - DoR)
 
-*********** Créer la classe Projet.java ***********
+## Créer la classe Projet.java
 
-Description:
+### Description:
 
 Permettre de créer un nouveau projet afin de démarrer la gestion de sprints et de tâches
 
-Critères d’acceptation :
+### Critères d’acceptation :
 
 Le système demande les champs suivants: id, nom, description.
 
@@ -16,29 +16,28 @@ Il permet d’ajouter la liste de Sprint.
 
 
 
-*********** Crée et implémenter ProjetImpl.java ***********
+## Créer et implémenter ProjetImpl.java
 
-Description:
+### Description:
 
 Permettre de créer une liste de projet afin de gérer les projets.
 
-Critères d’acceptation :
+### Critères d’acceptation :
 
 Le système demande les champs suivants: une liste de projets.
 
-Un projet peut être ajouter à la liste de projets.
+Un projet peut être ajouté à la liste de projets.
 
 Un projet peut être récupéré via getProjet(id).
 
-Les projets peuvent être récupéré via getProjets().
+Les projets peuvent être récupérés via getProjets().
 
 
 
-*********** Créer et implémenter Sprint.java ***********
+##  Créer et implémenter Sprint.java 
 
-Sprint
 
-Description:
+### Description:
 
 Permettre de créer un objet Sprint afin de gérer les tâches
 
@@ -51,9 +50,9 @@ Il récupère tous les attributs au-dessus et modifie les informations de ces ch
 Il permet d’ajouter une liste de tâche.
 
 
-SprintImpl 
+## Créer et implémenter SprintImpl.java
 
-Description:
+### Description:
 
 Permettre d’ajouter une liste de sprint à un projet afin de gérer les sprints,
 
@@ -61,7 +60,7 @@ Critères d’acceptation
 
 Le système demande les champs suivants: ProjetImpl.
 
-Un sprint peut être ajouter à la liste de sprint via ajouterSprint(projetId, Sprint s)
+Un sprint peut être ajouté à la liste de sprint via ajouterSprint(projetId, Sprint s)
 
 Un sprint peut être récupéré via getSprint(projetId, sprintId)
 
@@ -69,15 +68,13 @@ Les sprints peuvent être récupéré via getSprintsParProjet(projetId)
 
 
 
-*********** Crée et implémenter TacheImpl.java ***********
+##  Créer et implémenter Tache.java 
 
-Tâche
-
-Description:
+### Description:
 
 Permettre de créer un objet Tâche afin d’assigner à l’utilisateur.
 
-Critères d’acceptation:
+### Critères d’acceptation :
 
 Le système demande les champs suivants : id, titre, description, statut, assigneA);
 
@@ -86,66 +83,66 @@ On peut récupérer tous les attributs au-dessus et les modifier;
 Il permet d’assigner les tâches aux utilisateurs;
  
 
-TâcheImpl 
+##  Créer et implémenter TacheImpl.java
 
-Description:
+### Description:
 
 Permettre d’ajouter une liste de tâches à un sprint, afin de gérer les taches. 
 
-Critères d’acceptation:
+### Critères d’acceptation :
 
 Le système demande les champs suivants: SprintImpl
 
-Une tâche peut être ajouter à la liste de tâche via ajouterTache(projetId, sprintId, Tache t);
+Une tâche peut être ajoutée à la liste de tâche via ajouterTache(projetId, sprintId, Tache t);
 
-Un tâche peut être récupéré via getTache(projetId, sprintId, tacheId);
+Une tâche peut être récupérée via getTache(projetId, sprintId, tacheId);
 
-Les tâches peuvent être récupéré via getTachesParSprint(projetId, sprintId);
+Les tâches peuvent être récupérée via getTachesParSprint(projetId, sprintId);
 
-Une tâche peut être assigner via void assignerTache(projetId, sprintId, tacheId, utilisateur);
+Une tâche peut être assignée via void assignerTache(projetId, sprintId, tacheId, utilisateur);
 
-Le statu d’une tâche peut être changer via changerStatut(projetId, sprintId, tacheId, nouveauStatut);
+Le statut d’une tâche peut être changé via changerStatut(projetId, sprintId, tacheId, nouveauStatut);
 
 On peut supprimer une tâche via supprimerTache(projetId, sprintId, tacheId);
 
 
 
-*********** Crée et implémenter la classe UtilisateurImpl.Java ***********
+##  Créer et implémenter la classe Utilisateur.java
 
-Utilisateur
 
-Description:
+
+### Description:
 
 Permettre de créer un objet Utilisateur afin d’accéder les tâches.
 
-Critères d’acceptation:
+### Critères d’acceptation :
 
-Le système demande les champs suivants : (nom, role).
+Le système demande les champs suivants : (nom, rôle).
 
 On peut récupérer tous les attributs au-dessus et les modifier.
- 
 
-UtilisateurImpl 
 
-Description:
+## Créer et implémenter la classe UtilisateurImpl.java
 
-Permettre d’ajouter un l’utilisateur dans la list de utilisateurs, afin de gérer les utilisateurs.
+### Description:
 
-Critères d’acceptation:
+Permettre d’ajouter un utilisateur dans la liste d'utilisateurs, afin de gérer les utilisateurs.
+
+### Critères d’acceptation :
 
 Le système demande les champs suivants: une liste de utilisateurs.
 
-Un utilisateur peut être ajouter à la liste d’utilisateur via void ajouterUtilisateur(Utilisateur u);
+Un utilisateur peut être ajouté à la liste d’utilisateur via void ajouterUtilisateur(Utilisateur u);
 
 Un utilisateur peut être récupéré via Utilisateur getUtilisateur(String nom);
 
-Les utilisateurs peuvent être récupéré via getUtilisateurs();
+Les utilisateurs peuvent être récupérés via getUtilisateurs();
 
 
 
-*********** Implémenter la classe SprindoController.java ***********
+##  Implémenter la classe SprindoController.java 
 
-Description:
+### Description:
 
 Créer un contrôler associe avec tous les fonctionnalités de ProjetImpl, SprintImpl, TacheImpl et UtilisateurImpl 
 
@@ -153,7 +150,7 @@ afin d’ajouter les projets, les sprints, les tâches et les utilisateurs dans 
 
 et protéger les données être changé illégalement. Tous les affichages via Vue.
  
-Critères d’acceptation:
+### Critères d’acceptation :
 
 Le système demande les champs suivants: (contexte, vue);
 
@@ -169,29 +166,30 @@ Les utilisateurs sont ajoutés, modifiés et affichés via contrôler.
 
 
 
-*********** Implémenter la classe SprindoVue.Java ***********
+##  Implémenter la classe SprindoVue.java 
 
-Description:
+### Description:
 
 Créer une vue pour afficher les sollicitations afin de recevoir les paramètres nécessaires et modifier les données via contrôleur 
 
-finalement afficher toutes les informations associent avec tous les fonctionnalités.
+Afficher toutes les informations associent avec tous les fonctionnalités.
  
-Critères d’acceptation :
+### Critères d’acceptation :
 
 Il affiche les sollicitations correspondantes.
 
 Il affiche les résultats (si les données sont bien ajoutées ou modifiées, les données sont ajoutées et modifiées via contrôleur).
 
-Il affiche la liste d’informations si l’utilisateur en demanderait.
+Il affiche la liste d’informations si l’utilisateur en demandait.
 
 
 
-*********** Créer le main.java ***********
+##  Créer le main.java 
 
-Description:
+### Description:
 
-Afficher tous les noms des fonctionnalités suivantes afin que l’utilisateurs puis choisir et accéder les fonctions correspondantes :
+Afficher tous les noms des fonctionnalités suivantes afin que l’utilisateur puisse choisir et accéder aux fonctions 
+correspondantes :
 
 Ajouter un projet
 
@@ -213,13 +211,12 @@ Supprimer une tâche
 
 Quitter lʼapplication
  
-Critères d’acceptation :
+### Critères d’acceptation :
 
 Un utilisateur peut accéder toutes les fonctions correspondant au-dessus via contrôler et afficher les résultats.
 
 
-## Vue d'ensemble
 
 ---
-**Document mis à jour le 10 October, 2025  
+**Document mis à jour le 11 October, 2025  
 **Version** : 1.0
