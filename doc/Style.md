@@ -36,9 +36,7 @@ Exemples : `com.example.project`
 
 ### Indentation et espacement
 
-- **Indentation** : 2 espaces (pas de tabulations)
-- **Point-virgule** : obligatoire à la fin de chaque instruction
-- G**uillemets** : doubles " pour les chaînes (`String`), simples `'` uniquement pour les caractères (`char`)
+- **Indentation** : 4 espaces (pas de tabulations)
 - **Longueur maximale des lignes** : 120 caractères
 
 ### Commentaires
@@ -54,10 +52,10 @@ Exemples : `com.example.project`
 
 ## Git et commits
 
-Messages de commit  
-Format : ``type(scope): description``  
-Types :
+Messages de commit  -> appliqué à partir du Sprint 2, encouragé pour le Sprint 1
 
+Format : ``[type]Fichier: description``  
+Types:
 - `feat`: nouvelle fonctionnalité
 - `fix`: correction de bug
 - `docs`: documentation
@@ -69,18 +67,17 @@ Types :
 Exemples :
 
 ```bash
-# ✅ Bons exemples
+# Bons exemples
 git commit -m "feat(auth): add user login functionality"
 git commit -m "fix(api): handle null response in user endpoint"
 git commit -m "docs(readme): update installation instructions"
 
-# ❌ Mauvais exemples  
+# Mauvais exemples  
 git commit -m "fix bug"
 git commit -m "update code"
 ```
 
 ---
 
-**Guide de style version** : 1.0  
-**Dernière mise à jour** : [Date]  
-Prochaine révision : [Date]
+**Guide de style version** : 1.1 
+**Dernière mise à jour** : 11 octobre 2025

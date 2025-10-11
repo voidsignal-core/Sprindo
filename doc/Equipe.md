@@ -56,5 +56,5 @@ Développement
 - Objectif global : Rendre un logicel Sprindo de meilleure qualité
 
 ---
-**Charte approuvée par tous les membres le** : [Date]  
+**Charte approuvée par tous les membres le** : 09 octobre 2025
 **Signatures** : Renaud Campbell, Charles Roy, Jeiying Huang, Sébastien Kenny Mérilan
