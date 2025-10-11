@@ -35,6 +35,7 @@ Les projets peuvent être récupéré via getProjets().
 
 
 *********** Créer et implémenter Sprint.java ***********
+
 Sprint
 
 Description:
@@ -69,6 +70,7 @@ Les sprints peuvent être récupéré via getSprintsParProjet(projetId)
 
 
 *********** Crée et implémenter TacheImpl.java ***********
+
 Tâche
 
 Description:
@@ -109,6 +111,7 @@ On peut supprimer une tâche via supprimerTache(projetId, sprintId, tacheId);
 
 
 *********** Crée et implémenter la classe UtilisateurImpl.Java ***********
+
 Utilisateur
 
 Description:
@@ -218,5 +221,5 @@ Un utilisateur peut accéder toutes les fonctions correspondant au-dessus via co
 ## Vue d'ensemble
 
 ---
-**Document mis à jour le** : [Date]  
+**Document mis à jour le 10 October, 2025  
 **Version** : 1.0
