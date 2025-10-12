@@ -16,9 +16,9 @@ public class ContexteApplication {
 
     public ContexteApplication() {
         this.projetService = new ProjetImpl();
-        this.sprintService = new SprintImpl();
         this.utilisateurService = new UtilisateurImpl();
-        this.tacheService = new TacheImpl();
+        this.sprintService = new SprintImpl(projetService);
+        this.tacheService = new TacheImpl(projetService,sprintService);
         this.sprindoVue = new SprindoVue();
     }
 
