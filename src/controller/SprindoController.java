@@ -43,7 +43,6 @@ public class SprindoController {
     public void afficherProjets () {
         List<Projet> projets = contexte.getProjetService().getProjets();
         vue.afficherListe(projets,Message.Projet.MSG_AFF_PROJET,Message.Projet.MSG_AUNCUN_PROJET);
-        //vue.afficherProjet(contexte.getProjetService().getProjets());
     }
 
     public void ajouterSprint() {
@@ -62,7 +61,6 @@ public class SprindoController {
             List<Sprint> sprint = contexte.getSprintService().getSprintsParProjet(
                     vue.saisirID(Message.Sprint.MSG_AFF_ENTREE_PROJET)
             );
-            //vue.afficherSprint(sprint);
             vue.afficherListe(sprint,
                     Message.Sprint.MSG_AFF_SPRINT,Message.Sprint.MSG_AUNCUN_SPRINT);
             return;
@@ -101,6 +99,17 @@ public class SprindoController {
 
     public void assignerTache() {
         //TODO
+        try {
+            String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
+            String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
+            String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
+            String utilisateur = vue.saisirID(Message.Tache.MSG_ENTREE_NOM_UTILISATEUR);
+
+            contexte.getTacheService().assignerTache(projetId, sprintId, TacheId, utilisateur);
+            vue.afficherMessage(Message.Tache.MSG_SUCCES_ASIG_UTILISATEUR);
+        } catch (IllegalArgumentException e) {
+            vue.afficherMessage(Message.ERREUR + e.getMessage());
+        }
     }
 
     public void modifierTache() {
