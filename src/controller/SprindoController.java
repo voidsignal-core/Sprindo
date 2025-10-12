@@ -19,7 +19,7 @@ public class SprindoController {
         contexte.getSprintService().ajouterSprint("1",sprint);
 
         Tache tache = new Tache("1","Conquérir New York","Pas encore de plan"
-                ,Message.STATUS_FAIRE,null);
+                ,Message.STATUT_FAIRE,null);
         contexte.getTacheService().ajouterTache("1","1",tache);
     }
     private ContexteApplication contexte;
@@ -125,6 +125,16 @@ public class SprindoController {
     }
 
     public void supprimerTache () {
-        //TODO
+        try {
+            String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
+            String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
+            String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
+
+            contexte.getTacheService().supprimerTache(projetId, sprintId, TacheId);
+            vue.afficherMessage(Message.Tache.MSG_SUCCES_SUPPRESSION);
+        } catch (IllegalArgumentException e)  {
+            vue.afficherMessage(Message.ERREUR + e.getMessage());
+        }
+
     }
 }
