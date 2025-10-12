@@ -12,7 +12,7 @@ public class SaisieUtils {
         throw new IllegalStateException("Utility class");
     }
 
-    public static int saisirEntierEntreBornes (int min, int max, String message) {
+    public static int saisirEntierEntreBornes (int min, int max, String message,String erreur) {
         int choix;
         while(true){
             try {
@@ -23,7 +23,7 @@ public class SaisieUtils {
                 if(choix >= min && choix <= max){
                     break;
                 } else{
-                    System.out.println(Message.Menu.MSG_ERREUR);
+                    System.out.println(erreur);
                 }
             } catch(InputMismatchException e){
                 System.out.println("Entrée invalide. Veuillez entrer un nombre entier.\n");
@@ -35,7 +35,7 @@ public class SaisieUtils {
     }
 
     public static String saisirTexteOuAnnuler(String message) {
-        System.out.println(message + Message.ANNULATION);
+        System.out.println(message);
         return scanner.nextLine().trim();
     }
 }
