@@ -104,7 +104,7 @@ public class SprindoVue {
     }
 
     public Tache saisirTache() {
-        String tacheID = SaisieUtils.saisirTexteOuAnnuler(Message.Tache.MSG_ENTREE_NOM_UTILISATEUR);
+        String tacheID = SaisieUtils.saisirTexteOuAnnuler(Message.Tache.MSG_ENTREE_ID_TACHE);
         String titre = SaisieUtils.saisirTexteOuAnnuler(Message.Tache.MSG_ENTREE_TITRE_TACHE);
         String desc = SaisieUtils.saisirTexteOuAnnuler(Message.Tache.MSG_ENTREE_DESC_TACHE);
 

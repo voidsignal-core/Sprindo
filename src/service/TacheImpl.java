@@ -81,7 +81,7 @@ public class TacheImpl {
         while (it.hasNext()) {
             tache = it.next();
             if(tacheId.equals(tache.getId())) {
-                laListe.remove(tache);
+                it.remove();
             }
         }
     }

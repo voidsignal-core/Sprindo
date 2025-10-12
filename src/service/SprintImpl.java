@@ -4,6 +4,7 @@ import model.*;
 import service.ProjetImpl;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 //Implémentation de la classe Sprint
 public class SprintImpl {
@@ -25,18 +26,20 @@ public class SprintImpl {
     }
 
     //renvoie le sprint demandé en paramètre se situant dans le projet aussi en paramètre
-    public Sprint getSprint(String projetId, String sprintId){
+    public Sprint getSprint(String projetId, String sprintId) {
         Projet projetTemps = projet.getProjet(projetId);
-        if (projetTemps == null || sprintId == null) {
-            throw new NullPointerException("");
+        if (projetTemps == null) {
+            throw new IllegalArgumentException("Projet introuvable pour l'ID : " + projetId);
         }
-        Sprint retour = null;
-        for (int i = 0; i < projetTemps.getSprints().size(); i++) {
-            if (projetTemps.getSprints().get(i).getId().equals(sprintId)) {
-                retour = projetTemps.getSprints().get(i);
+        if (sprintId == null) {
+            throw new IllegalArgumentException("ID de sprint invalide");
+        }
+        for (Sprint s : projetTemps.getSprints()) {
+            if (sprintId.equals(s.getId())) {
+                return s;
             }
         }
-        return retour;
+        throw new NoSuchElementException("Sprint introuvable pour l'ID : " + sprintId);
     }
 
     //retourne une liste de sprint contenant tous le contenu

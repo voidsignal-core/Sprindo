@@ -95,7 +95,7 @@ public class Message {
         public static final String MSG_AFF_TACHE = "Taches enregistrés — état actuel du tableau de bord :\n";
         public static final String MSG_AUNCUN_TACHE = "*** Aucun sprint enregistré dans le projet pour le moment. ***\n";
         public static final String MSG_AFF_ENTREE_PROJET = "Veuillez entrer l’identifiant du projet pour afficher les taches : ";
-        public static final String MSG_AFF_ENTREE_SPRINT = "Veuillez entrer l’identifiant du projet pour afficher les taches : ";
+        public static final String MSG_AFF_ENTREE_SPRINT = "Veuillez entrer l’identifiant du sprint pour afficher les taches : ";
         public static final String MSG_SUCCES_SUPPRESSION = "✔️ Tâche supprimée avec succès.";
     }
 }
