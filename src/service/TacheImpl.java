@@ -15,7 +15,6 @@ import java.util.List;
 public class TacheImpl {
 
     //attribut d'instance
-    private ArrayList<Tache> taches = new ArrayList<>(); //liste des taches
     private ProjetImpl projetImpl;
     private SprintImpl sprintImpl;
 
@@ -28,7 +27,7 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    void ajouterTache(String projetId, String sprintId, Tache t) {
+    public void ajouterTache(String projetId, String sprintId, Tache t) {
         Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
         sprint.getTaches().add(t);
     }
@@ -36,7 +35,7 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    Tache getTache(String projetId, String sprintId, String tacheId) {
+    public Tache getTache(String projetId, String sprintId, String tacheId) {
         Tache tache = null;
         Iterator<Tache> it = getTachesParSprint(projetId, sprintId).iterator();
 
@@ -52,7 +51,7 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    List<Tache> getTachesParSprint(String projetId, String sprintId) {
+    public List<Tache> getTachesParSprint(String projetId, String sprintId) {
         Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
         return sprint.getTaches();
         }
@@ -60,21 +59,21 @@ public class TacheImpl {
     /**
      * Une javadoc
      */
-    void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur) {
+    public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur) {
         getTache(projetId, sprintId, tacheId).setAssigneA(utilisateur);
     }
 
     /**
      * Une javadoc
      */
-    void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
+    public void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
         getTache(projetId, sprintId, tacheId).setStatut(nouveauStatut);
     }
 
     /**
      * Une javadoc
      */
-    void supprimerTache(String projetId, String sprintId, String tacheId) {
+    public void supprimerTache(String projetId, String sprintId, String tacheId) {
         Tache tache;
         List<Tache> laListe = getTachesParSprint(projetId, sprintId);
         Iterator<Tache> it = laListe.iterator();

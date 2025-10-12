@@ -10,39 +10,41 @@ public class SprintImpl {
 
     private ProjetImpl projet;
 
+    //constructeur
+    public SprintImpl(ProjetImpl projet) {
+        this.projet = projet;
+    }
+
     //ajoute un sprint dans le array list du projet correspondant
-    void ajouterSprint(String projetId, Sprint s) {
-        Projet projTmp1 = projet.getProjet(projetId);
-        if (projTmp1 == null) {
-            throw new NullPointerException("");
+    public void ajouterSprint(String projetId, Sprint s) {
+        Projet projetTemps = projet.getProjet(projetId);
+        if (projetTemps == null) {
+            throw new IllegalArgumentException("Projet introuvable pour l'ID : " + projetId);
         }
-        projTmp1.getSprints().add(s);
-        //
+        projetTemps.getSprints().add(s);
     }
 
     //renvoie le sprint demandé en paramètre se situant dans le projet aussi en paramètre
-    Sprint getSprint(String projetId, String sprintId){
-        Projet projTmp2 = projet.getProjet(projetId);
-        if (projTmp2 == null || sprintId == null) {
+    public Sprint getSprint(String projetId, String sprintId){
+        Projet projetTemps = projet.getProjet(projetId);
+        if (projetTemps == null || sprintId == null) {
             throw new NullPointerException("");
         }
         Sprint retour = null;
-        for (int i = 0; i < projTmp2.getSprints().size(); i++) {
-            if (projTmp2.getSprints().get(i).getId().equals(sprintId)) {
-                retour = projTmp2.getSprints().get(i);
+        for (int i = 0; i < projetTemps.getSprints().size(); i++) {
+            if (projetTemps.getSprints().get(i).getId().equals(sprintId)) {
+                retour = projetTemps.getSprints().get(i);
             }
         }
         return retour;
     }
 
     //retourne une liste de sprint contenant tous le contenu
-    List<Sprint> getSprintsParProjet(String projetId){
-        Projet projetTmp3 = projet.getProjet(projetId);
-        return projetTmp3.getSprints();
-    }
-
-    //constructeur
-    public SprintImpl(ProjetImpl projet) {
-        this.projet = projet;
+    public List<Sprint> getSprintsParProjet(String projetId){
+        Projet projetTemps = projet.getProjet(projetId);
+        if  (projetTemps == null) {
+            throw new IllegalArgumentException("Projet introuvable pour l'ID : " + projetId);
+        }
+        return projetTemps.getSprints();
     }
 }
