@@ -16,7 +16,7 @@ public class Projet {
     private String id;
     private String nom;
     private String description;
-    private List<Sprint> sprints = new ArrayList<>();
+    private List<Sprint> sprints;
 
     /**
      * Constructeur
@@ -28,6 +28,7 @@ public class Projet {
         this.id = id;
         this.nom = nom;
         this.description = description;
+        this.sprints = new ArrayList<>();
     }
 
     //Getter
@@ -91,9 +92,15 @@ public class Projet {
     /**
      * Formatter l'affichage d"objet
      */
+    @Override
     public String toString() {
-        return id + " - " + nom + " - " + description;
+        return "\nProjet\n" +
+                "───────────────\n" +
+                "ID           : " + id + "\n" +
+                "Nom          : " + nom + "\n" +
+                "Description  : " + description + "\n";
     }
+
 
     @Override
     public boolean equals(Object o) {

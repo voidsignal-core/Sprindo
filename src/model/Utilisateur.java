@@ -12,16 +12,9 @@ import java.util.Objects;
 public class Utilisateur {
 
 
-    //Attributs d'instance
-    /**
-     * Nom de l'utilisateur
-     */
-    String nom;
-
-    /**
-     * Rôle de l'utilisateur
-     */
-    String role;
+    //ATTRIBUTS D'INSTANCE
+    private String nom;
+    private String role;
 
     //Constructeur
     /**
@@ -69,6 +62,13 @@ public class Utilisateur {
         this.role = role;
     }
 
+    @Override
+    public String toString() {
+        return "\nUtilisateur\n" +
+                "───────────────\n" +
+                "Nom          : " + nom + "\n" +
+                "Rôle         : " + role + "\n";
+    }
 
     @Override
     public boolean equals(Object o) {

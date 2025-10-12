@@ -11,31 +11,12 @@ import java.util.Objects;
 
 public class Tache {
 
-    //Attributs d'instance
-    /**
-     * Numéro d'identification unique de la tâche
-     */
-    String id;
-
-    /**
-     * Titre de la tâche
-     */
-    String titre;
-
-    /**
-     * Description de la tâche
-     */
-    String description;
-
-    /**
-     * Statut de la tâche
-     */
-    String statut;
-
-    /**
-     * Nom de la personne à qui est assignée cette tâche
-     */
-    String assigneA;
+    //ATTRIBUTS D'INSTANCE
+    private String id;
+    private String titre;
+    private String description;
+    private String statut;
+    private String assigneA;
 
     //Constructeur
     /**
@@ -148,6 +129,16 @@ public class Tache {
         this.assigneA = assigneA;
     }
 
+    @Override
+    public String toString() {
+        return "\nTâche\n" +
+                "───────────────\n" +
+                "ID           : " + id + "\n" +
+                "Titre        : " + titre + "\n" +
+                "Description  : " + description + "\n" +
+                "Statut       : " + statut + "\n" +
+                "Assignée à   : " + assigneA + "\n";
+    }
 
     @Override
     public boolean equals(Object o) {

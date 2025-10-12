@@ -13,7 +13,7 @@ public class Sprint {
     private String objectif;
     LocalDate debut;
     LocalDate fin;
-    private List<Tache> taches = new ArrayList<>();
+    private List<Tache> taches;
 
     //Constructeur
     public Sprint(String id, int numero, String objectif,
@@ -23,6 +23,7 @@ public class Sprint {
         this.objectif = objectif;
         this.debut = debut;
         this.fin = fin;
+        this.taches = new ArrayList<>();
     }
 
     //Getters
@@ -49,6 +50,18 @@ public class Sprint {
     public void setDebut(LocalDate debut) { this.debut = debut; }
 
     public void setFin(LocalDate fin) { this.fin = fin; }
+
+    @Override
+    public String toString() {
+        return "\n🏃 Sprint\n" +
+                "───────────────\n" +
+                "ID           : " + id + "\n" +
+                "Numéro       : " + numero + "\n" +
+                "Objectif     : " + objectif + "\n" +
+                "Début        : " + debut + "\n" +
+                "Fin          : " + fin + "\n";
+    }
+
 
     @Override
     public boolean equals(Object o) {
