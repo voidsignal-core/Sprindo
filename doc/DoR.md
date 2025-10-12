@@ -157,53 +157,6 @@ Les utilisateurs peuvent être récupérés via getUtilisateurs();
 
 
 
-##  Implémenter la classe SprindoController.java 
-
-### Description:
-
-Créer un contrôler associe avec tous les fonctionnalités de ProjetImpl, SprintImpl, TacheImpl et UtilisateurImpl 
-
-afin d’ajouter les projets, les sprints, les tâches et les utilisateurs dans les listes correspondantes 
-
-et protéger les données être changé illégalement. Tous les affichages via Vue.
- 
->En tant qu'utilisateur, je veux un contrôleur qui paramètre les permissions des opérations sur 
-les projets, sprints, tâches et utilisateurs (ajout, modification, affichage, assignation, suppression).
-
-### Critères d’acceptation :
-
-Le système demande les champs suivants: (contexte, vue);
-
-Un utilisateur peut accéder toutes les fonctions suivantes :
-
-Les projets sont ajoutés, modifiés et affichés via contrôler.
-
-Les sprints sont ajoutés, modifiés et affichés via contrôler.
-
-Les tâches sont ajoutées, modifiées, affichées, assignées et supprimées via contrôler.
-
-Les utilisateurs sont ajoutés, modifiés et affichés via contrôler.
-
-
-
-##  Implémenter la classe SprindoVue.java 
-
-### Description:
-
-Créer une vue pour afficher les sollicitations afin de recevoir les paramètres nécessaires et modifier les données via contrôleur 
-
-Afficher toutes les informations associent avec tous les fonctionnalités.
- 
->En tant qu'utilisateur, je veux une vue interactive qui sollicite l'utilisateur, affiche les résultats et les 
-erreurs, le cas échéant.
-
-### Critères d’acceptation :
-
-Il affiche les sollicitations correspondantes.
-
-Il affiche les résultats (si les données sont bien ajoutées ou modifiées, les données sont ajoutées et modifiées via contrôleur).
-
-Il affiche la liste d’informations si l’utilisateur en demandait.
 
 
 
