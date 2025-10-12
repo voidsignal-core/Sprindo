@@ -30,7 +30,7 @@ class Main {
     public static void main(String[] args) {
         ContexteApplication contexte = new ContexteApplication();
         SprindoController controller = new SprindoController(contexte,contexte.getSprindoVue());
-        controller.initialisation();
+        //controller.initialisation();//
 
         int choix = 0;
         System.out.println(Message.Menu.MARQUE);
