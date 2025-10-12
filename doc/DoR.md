@@ -1,10 +1,12 @@
-# Définition de Prêt (Definition of Ready - DoR)
+# Definition of Ready - DoR
 
 ## Créer la classe Projet.java
 
 ### Description:
 
 Permettre de créer un nouveau projet afin de démarrer la gestion de sprints et de tâches
+
+>En tant qu'utilisateur, je veux pouvoir créer et renseigner un projet pour démarrer la gestion de sprints et de tâches.
 
 ### Critères d’acceptation :
 
@@ -21,6 +23,8 @@ Il permet d’ajouter la liste de Sprint.
 ### Description:
 
 Permettre de créer une liste de projet afin de gérer les projets.
+
+>En tant qu'utilisateur, je veux pouvoir gérer une liste de projets pour les organiser.
 
 ### Critères d’acceptation :
 
@@ -41,7 +45,9 @@ Les projets peuvent être récupérés via getProjets().
 
 Permettre de créer un objet Sprint afin de gérer les tâches
 
-Critères d’acceptation
+>En tant qu'utilisateur, je veux pouvoir créer un sprint et lui associer une liste de tâches.
+
+### Critères d’acceptation :
 
 Le système demande les champs suivants : id, numero, objectif, LocalDate debut, LocalDate fin
 
@@ -56,7 +62,9 @@ Il permet d’ajouter une liste de tâche.
 
 Permettre d’ajouter une liste de sprint à un projet afin de gérer les sprints,
 
-Critères d’acceptation
+>En tant qu'utilisateur, je veux pouvoir ajouter et récupérer des sprints pour un projet.
+
+### Critères d’acceptation :
 
 Le système demande les champs suivants: ProjetImpl.
 
@@ -74,6 +82,8 @@ Les sprints peuvent être récupéré via getSprintsParProjet(projetId)
 
 Permettre de créer un objet Tâche afin d’assigner à l’utilisateur.
 
+>En tant qu'utilisateur, je veux pouvoir créer une tâche pouvoir et l'assigner à un utilisateur.
+
 ### Critères d’acceptation :
 
 Le système demande les champs suivants : id, titre, description, statut, assigneA);
@@ -81,13 +91,16 @@ Le système demande les champs suivants : id, titre, description, statut, assign
 On peut récupérer tous les attributs au-dessus et les modifier;
 
 Il permet d’assigner les tâches aux utilisateurs;
- 
+
 
 ##  Créer et implémenter TacheImpl.java
 
 ### Description:
 
-Permettre d’ajouter une liste de tâches à un sprint, afin de gérer les taches. 
+Permettre d’ajouter une liste de tâches à un sprint, afin de gérer les taches.
+
+>En tant qu'utilisateur, je veux pouvoir ajouter, récupérer, lister, assigner, changer le statut et supprimer des 
+tâches dans un sprint d'un projet.
 
 ### Critères d’acceptation :
 
@@ -115,6 +128,8 @@ On peut supprimer une tâche via supprimerTache(projetId, sprintId, tacheId);
 
 Permettre de créer un objet Utilisateur afin d’accéder les tâches.
 
+>En tant qu'utilisateur, je veux pouvoir créer et modifier un utilisateur pour lui attribuer des tâches.
+
 ### Critères d’acceptation :
 
 Le système demande les champs suivants : (nom, rôle).
@@ -127,6 +142,8 @@ On peut récupérer tous les attributs au-dessus et les modifier.
 ### Description:
 
 Permettre d’ajouter un utilisateur dans la liste d'utilisateurs, afin de gérer les utilisateurs.
+
+>En tant qu'utilisateur, je veux pouvoir gérer la liste des utilisateurs.
 
 ### Critères d’acceptation :
 
@@ -150,6 +167,9 @@ afin d’ajouter les projets, les sprints, les tâches et les utilisateurs dans 
 
 et protéger les données être changé illégalement. Tous les affichages via Vue.
  
+>En tant qu'utilisateur, je veux un contrôleur qui paramètre les permissions des opérations sur 
+les projets, sprints, tâches et utilisateurs (ajout, modification, affichage, assignation, suppression).
+
 ### Critères d’acceptation :
 
 Le système demande les champs suivants: (contexte, vue);
@@ -174,6 +194,9 @@ Créer une vue pour afficher les sollicitations afin de recevoir les paramètres
 
 Afficher toutes les informations associent avec tous les fonctionnalités.
  
+>En tant qu'utilisateur, je veux une vue interactive qui sollicite l'utilisateur, affiche les résultats et les 
+erreurs, le cas échéant.
+
 ### Critères d’acceptation :
 
 Il affiche les sollicitations correspondantes.
@@ -211,6 +234,9 @@ Supprimer une tâche
 
 Quitter lʼapplication
  
+> En tant qu'utilisateur, je veux un menu principal listant clairement toutes les fonctionnalités afin de choisir 
+et exécuter les actions.
+
 ### Critères d’acceptation :
 
 Un utilisateur peut accéder toutes les fonctions correspondant au-dessus via contrôler et afficher les résultats.
