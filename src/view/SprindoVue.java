@@ -1,9 +1,13 @@
 package view;
 
 import model.*;
+import service.SprintImpl;
 import util.SaisieUtils;
+import util.DateUtils;
 
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.time.LocalDate;
 
 public class SprindoVue {
 
@@ -32,6 +36,55 @@ public class SprindoVue {
             System.out.println(Message.Menu.MSG_RETOUR_MENU);
         } else {
             System.out.println(Message.Projet.MSG_AUNCUN_PROJET);
+        }
+    }
+
+    public String saisirIDProjetPourString(String message) {
+        return SaisieUtils.saisirTexteOuAnnuler(message);
+    }
+
+    public Sprint saisirSprint() {
+        String sprintID = SaisieUtils.saisirTexteOuAnnuler(Message.Sprint.MSG_ENTREE_ID_SPRINT);
+
+        String sprintNoStr = SaisieUtils.saisirTexteOuAnnuler(Message.Sprint.MSG_ENTREE_NO_SPRINT);
+        int sprintNo;
+        try {
+            sprintNo = Integer.parseInt(sprintNoStr);
+        } catch (NumberFormatException e) {
+            afficherMessage("Numéro de sprint invalide.");
+            return null;
+        }
+        String sprintObj = SaisieUtils.saisirTexteOuAnnuler(Message.Sprint.MSG_ENTREE_OBJ_SPRINT);
+        LocalDate dateDebut;
+        LocalDate dateFin;
+        try {
+            dateDebut = DateUtils.parseDate(
+                    SaisieUtils.saisirTexteOuAnnuler(Message.Sprint.MSG_ENTREE_DATE_DEBUT)
+            );
+            dateFin = DateUtils.parseDate(
+                    SaisieUtils.saisirTexteOuAnnuler(Message.Sprint.MSG_ENTREE_DATE_FIN)
+            );
+        } catch (DateTimeParseException e) {
+            afficherMessage(Message.Sprint.MSG_ERR_FORMAT_DATE);
+            return null;
+        }
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException(Message.Sprint.MSG_ERR_FIN_AVANT_DEBUT);
+        }
+        return new Sprint(sprintID,sprintNo,sprintObj,dateDebut,dateFin);
+    }
+
+
+    public void afficherSprint(List<Sprint> sprints) {
+        if (!sprints.isEmpty()) {
+            System.out.println(Message.Sprint.MSG_AFF_SPRINT);
+            for (Sprint sprint : sprints) {
+                System.out.println("- " + sprint);
+            }
+            System.out.println(Message.Menu.MSG_RETOUR_MENU);
+
+        } else {
+            System.out.println(Message.Sprint.MSG_AUNCUN_SPRINT);
         }
     }
 }
