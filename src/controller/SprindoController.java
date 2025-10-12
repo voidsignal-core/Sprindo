@@ -6,6 +6,7 @@ import model.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class SprindoController {
 
@@ -51,7 +52,7 @@ public class SprindoController {
             Sprint sprint = vue.saisirSprint();
             contexte.getSprintService().ajouterSprint(projetID, sprint);
             vue.afficherMessage(Message.Sprint.MSG_SUCCES_AJOUT);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
     }
@@ -78,7 +79,7 @@ public class SprindoController {
 
             contexte.getTacheService().ajouterTache(projetID, sprint, tache);
             vue.afficherMessage(Message.Tache.MSG_SUCCES_AJOUT);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
     }
@@ -92,7 +93,7 @@ public class SprindoController {
             vue.afficherListe(taches,
                     Message.Tache.MSG_AFF_TACHE, Message.Tache.MSG_AUNCUN_TACHE);
 
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
     }
@@ -106,7 +107,7 @@ public class SprindoController {
 
             contexte.getTacheService().assignerTache(projetId, sprintId, TacheId, utilisateur);
             vue.afficherMessage(Message.Tache.MSG_SUCCES_ASIG_UTILISATEUR);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
     }
@@ -119,7 +120,8 @@ public class SprindoController {
             String nouvelleTache = vue.saisirID(Message.Tache.MSG_ENTREE_NOUVEAU_STATUT);
 
             contexte.getTacheService().changerStatut(projetId, sprintId, TacheId, nouvelleTache);
-        } catch (IllegalArgumentException e)  {
+            vue.afficherMessage(Message.Tache.MSG_SUCCES_MODIF);
+        } catch (IllegalArgumentException | NoSuchElementException e)  {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
     }
@@ -132,7 +134,7 @@ public class SprindoController {
 
             contexte.getTacheService().supprimerTache(projetId, sprintId, TacheId);
             vue.afficherMessage(Message.Tache.MSG_SUCCES_SUPPRESSION);
-        } catch (IllegalArgumentException e)  {
+        } catch (IllegalArgumentException | NoSuchElementException e)  {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
 
