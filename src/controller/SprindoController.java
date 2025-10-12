@@ -98,7 +98,6 @@ public class SprindoController {
     }
 
     public void assignerTache() {
-        //TODO
         try {
             String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
             String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
@@ -113,7 +112,16 @@ public class SprindoController {
     }
 
     public void modifierTache() {
-        //TODO
+        try {
+            String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
+            String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
+            String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
+            String nouvelleTache = vue.saisirID(Message.Tache.MSG_ENTREE_NOUVEAU_STATUT);
+
+            contexte.getTacheService().changerStatut(projetId, sprintId, TacheId, nouvelleTache);
+        } catch (IllegalArgumentException e)  {
+            vue.afficherMessage(Message.ERREUR + e.getMessage());
+        }
     }
 
     public void supprimerTache () {
