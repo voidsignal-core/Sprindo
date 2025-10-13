@@ -1,4 +1,5 @@
 package controller;
+
 import contexte.ContexteApplication;
 import view.Message;
 import view.SprindoVue;
@@ -10,19 +11,20 @@ import java.util.NoSuchElementException;
 
 public class SprindoController {
 
-    public void initialisation () {
-        Projet projet = new Projet("1","Jénova","Hypérion Project");
+    public void initialisation() {
+        Projet projet = new Projet("1", "Jénova", "Hypérion Project");
         contexte.getProjetService().ajouterProjet(projet);
 
         LocalDate dateDebut = LocalDate.of(2000, 1, 1);
         LocalDate dateFin = LocalDate.now();
-        Sprint sprint = new Sprint("1",100,"La fin du monde",dateDebut,dateFin);
-        contexte.getSprintService().ajouterSprint("1",sprint);
+        Sprint sprint = new Sprint("1", 100, "La fin du monde", dateDebut, dateFin);
+        contexte.getSprintService().ajouterSprint("1", sprint);
 
-        Tache tache = new Tache("1","Conquérir New York","Pas encore de plan"
-                ,Message.STATUT_FAIRE,null);
-        contexte.getTacheService().ajouterTache("1","1",tache);
+        Tache tache = new Tache("1", "Conquérir New York", "Pas encore de plan"
+                , Message.STATUT_FAIRE, null);
+        contexte.getTacheService().ajouterTache("1", "1", tache);
     }
+
     private ContexteApplication contexte;
     private SprindoVue vue;
 
@@ -31,7 +33,7 @@ public class SprindoController {
         this.vue = vue;
     }
 
-    public void ajouterProjet () {
+    public void ajouterProjet() {
         Projet projet = vue.saisirProjet();
         if (projet == null) {
             vue.afficherMessage(Message.Projet.MSG_ANNULATION);
@@ -41,9 +43,9 @@ public class SprindoController {
         vue.afficherMessage(Message.Projet.MSG_SUCCES_AJOUT);
     }
 
-    public void afficherProjets () {
+    public void afficherProjets() {
         List<Projet> projets = contexte.getProjetService().getProjets();
-        vue.afficherListe(projets,Message.Projet.MSG_AFF_PROJET,Message.Projet.MSG_AUNCUN_PROJET);
+        vue.afficherListe(projets, Message.Projet.MSG_AFF_PROJET, Message.Projet.MSG_AUNCUN_PROJET);
     }
 
     public void ajouterSprint() {
@@ -63,7 +65,7 @@ public class SprindoController {
                     vue.saisirID(Message.Sprint.MSG_AFF_ENTREE_PROJET)
             );
             vue.afficherListe(sprint,
-                    Message.Sprint.MSG_AFF_SPRINT,Message.Sprint.MSG_AUNCUN_SPRINT);
+                    Message.Sprint.MSG_AFF_SPRINT, Message.Sprint.MSG_AUNCUN_SPRINT);
             return;
         } catch (IllegalArgumentException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
@@ -71,7 +73,7 @@ public class SprindoController {
         vue.afficherMessage(Message.Menu.MSG_RETOUR_MENU);
     }
 
-    public void ajouterTache () {
+    public void ajouterTache() {
         try {
             String projetID = vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
             String sprint = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
@@ -100,7 +102,7 @@ public class SprindoController {
 
     public void assignerTache() {
         try {
-            String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
+            String projetId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
             String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
             String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
             String utilisateur = vue.saisirID(Message.Tache.MSG_ENTREE_NOM_UTILISATEUR);
@@ -114,27 +116,27 @@ public class SprindoController {
 
     public void modifierTache() {
         try {
-            String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
+            String projetId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
             String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
             String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
             String nouvelleTache = vue.saisirID(Message.Tache.MSG_ENTREE_NOUVEAU_STATUT);
 
             contexte.getTacheService().changerStatut(projetId, sprintId, TacheId, nouvelleTache);
             vue.afficherMessage(Message.Tache.MSG_SUCCES_MODIF);
-        } catch (IllegalArgumentException | NoSuchElementException e)  {
+        } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
     }
 
-    public void supprimerTache () {
+    public void supprimerTache() {
         try {
-            String projetId =  vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
+            String projetId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
             String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
             String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
 
             contexte.getTacheService().supprimerTache(projetId, sprintId, TacheId);
             vue.afficherMessage(Message.Tache.MSG_SUCCES_SUPPRESSION);
-        } catch (IllegalArgumentException | NoSuchElementException e)  {
+        } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
 

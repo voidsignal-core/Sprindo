@@ -19,6 +19,7 @@ public class Tache {
     private String assigneA;
 
     //Constructeur
+
     /**
      * Constructeur de l'objet Tache
      *
@@ -37,6 +38,7 @@ public class Tache {
     }
 
     //Getters
+
     /**
      * Permet d'obtenir l'id de la tâche
      *
@@ -84,6 +86,7 @@ public class Tache {
 
 
     //Setters
+
     /**
      * Permet de modifier l'id  par la valeur passee en parametre
      *
@@ -143,7 +146,8 @@ public class Tache {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Tache tache)) return false;
-    return Objects.equals(id, tache.id) && Objects.equals(titre, tache.titre) && Objects.equals(description, tache.description) && Objects.equals(statut, tache.statut) && Objects.equals(assigneA, tache.assigneA);
+        return Objects.equals(id, tache.id) && Objects.equals(titre, tache.titre) && Objects.equals(description,
+                tache.description) && Objects.equals(statut, tache.statut) && Objects.equals(assigneA, tache.assigneA);
     }
 
 

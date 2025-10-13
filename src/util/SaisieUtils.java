@@ -1,4 +1,5 @@
 package util;
+
 import view.Message;
 
 import java.util.InputMismatchException;
@@ -12,20 +13,20 @@ public class SaisieUtils {
         throw new IllegalStateException("Utility class");
     }
 
-    public static int saisirEntierEntreBornes (int min, int max, String message,String erreur) {
+    public static int saisirEntierEntreBornes(int min, int max, String message, String erreur) {
         int choix;
-        while(true){
+        while (true) {
             try {
                 System.out.print(message);
                 choix = scanner.nextInt();
 
 
-                if(choix >= min && choix <= max){
+                if (choix >= min && choix <= max) {
                     break;
-                } else{
+                } else {
                     System.out.println(erreur);
                 }
-            } catch(InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("Entrée invalide. Veuillez entrer un nombre entier.\n");
                 scanner.next();
             }

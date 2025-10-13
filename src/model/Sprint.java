@@ -27,29 +27,51 @@ public class Sprint {
     }
 
     //Getters
-    public String getId() { return id; }
+    public String getId() {
+        return id;
+    }
 
-    public int getNumero() { return numero; }
+    public int getNumero() {
+        return numero;
+    }
 
-    public String getObjectif() { return objectif; }
+    public String getObjectif() {
+        return objectif;
+    }
 
-    public LocalDate getDebut() { return debut; }
+    public LocalDate getDebut() {
+        return debut;
+    }
 
-    public LocalDate getFin() { return fin; }
+    public LocalDate getFin() {
+        return fin;
+    }
 
-    public  List<Tache> getTaches() { return taches; }
+    public List<Tache> getTaches() {
+        return taches;
+    }
 
 
     //Setters
-    public void setId(String id) { this.id = id; }
+    public void setId(String id) {
+        this.id = id;
+    }
 
-    public void setNumero(int numero) { this.numero = numero; }
+    public void setNumero(int numero) {
+        this.numero = numero;
+    }
 
-    public void setObjectif(String objectif) { this.objectif = objectif; }
+    public void setObjectif(String objectif) {
+        this.objectif = objectif;
+    }
 
-    public void setDebut(LocalDate debut) { this.debut = debut; }
+    public void setDebut(LocalDate debut) {
+        this.debut = debut;
+    }
 
-    public void setFin(LocalDate fin) { this.fin = fin; }
+    public void setFin(LocalDate fin) {
+        this.fin = fin;
+    }
 
     @Override
     public String toString() {

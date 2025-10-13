@@ -8,7 +8,7 @@
 package service;
 
 import model.*;
-import java.util.ArrayList;
+
 import java.util.Iterator;
 import java.util.List;
 
@@ -24,55 +24,37 @@ public class TacheImpl {
         this.sprintImpl = sprintImpl;
     }
 
-    /**
-     * Une javadoc
-     */
     public void ajouterTache(String projetId, String sprintId, Tache t) {
         Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
         sprint.getTaches().add(t);
     }
 
-    /**
-     * Une javadoc
-     */
     public Tache getTache(String projetId, String sprintId, String tacheId) {
         Tache tache = null;
         Iterator<Tache> it = getTachesParSprint(projetId, sprintId).iterator();
 
         while (it.hasNext()) {
             tache = it.next();
-            if(tacheId.equals(tache.getId())) {
+            if (tacheId.equals(tache.getId())) {
                 return tache;
             }
         }
         return tache;
     }
 
-    /**
-     * Une javadoc
-     */
     public List<Tache> getTachesParSprint(String projetId, String sprintId) {
         Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
         return sprint.getTaches();
-        }
+    }
 
-    /**
-     * Une javadoc
-     */
     public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur) {
         getTache(projetId, sprintId, tacheId).setAssigneA(utilisateur);
     }
 
-    /**
-     * Une javadoc
-     */
     public void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
         getTache(projetId, sprintId, tacheId).setStatut(nouveauStatut);
     }
 
-    /**
-     * Une javadoc
-     */
     public void supprimerTache(String projetId, String sprintId, String tacheId) {
         Tache tache;
         List<Tache> laListe = getTachesParSprint(projetId, sprintId);
@@ -80,7 +62,7 @@ public class TacheImpl {
 
         while (it.hasNext()) {
             tache = it.next();
-            if(tacheId.equals(tache.getId())) {
+            if (tacheId.equals(tache.getId())) {
                 it.remove();
             }
         }

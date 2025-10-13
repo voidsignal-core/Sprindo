@@ -2,7 +2,8 @@
 
 ## Vue d'ensemble
 
-Ce document définit les standards de codage adoptés par l'équipe pour assurer la cohérence et la lisibilité et du code produit.
+Ce document définit les standards de codage adoptés par l'équipe pour assurer la cohérence et la lisibilité et du code
+produit.
 
 ## Principes généraux
 
@@ -21,18 +22,19 @@ Ce document définit les standards de codage adoptés par l'équipe pour assurer
 
 ## Standards du langage
 
-**Le standard de codage appliquerait les exigences spécifiques de l'UQAM pour le cours INF1120, incluant mais non limité à :**
+**Le standard de codage appliquerait les exigences spécifiques de l'UQAM pour le cours INF1120, incluant mais non limité
+à :**
 
 ### Conventions de nommage
 
 - **Variables et fonctions** : `camelCase`  
-Exemples : `myVariable`, `calculateSum`
+  Exemples : `myVariable`, `calculateSum`
 - **Constantes** : `UPPER_SNAKE_CASE`  
-Exemples : `MAX_VALUE`, `DEFAULT_TIMEOUT`
+  Exemples : `MAX_VALUE`, `DEFAULT_TIMEOUT`
 - **Classes** : `PascalCase`  
-Exemples : `MyClass`, `PersonManager`
+  Exemples : `MyClass`, `PersonManager`
 - **Paquets** : `lowercase`  
-Exemples : `com.example.project`
+  Exemples : `com.example.project`
 
 ### Indentation et espacement
 
@@ -45,17 +47,13 @@ Exemples : `com.example.project`
 - Utiliser `/* ... */` pour les blocs de commentaires
 - Les commentaires doivent expliquer le pourquoi, pas le quoi
 
-```java
-// Mauvaise pratique : on force le recalcul
-// Bonne pratique : recalcul nécessaire après modification des paramètres
-```
-
 ## Git et commits
 
-Messages de commit  -> appliqué à partir du Sprint 2, encouragé pour le Sprint 1
+Messages de commit -> appliqué à partir du Sprint 2, encouragé pour le Sprint 1
 
 Format : ``[type]Fichier: description``  
 Types:
+
 - `feat`: nouvelle fonctionnalité
 - `fix`: correction de bug
 - `docs`: documentation
@@ -79,5 +77,5 @@ git commit -m "update code"
 
 ---
 
-**Guide de style version** : 1.1 
-**Dernière mise à jour** : 11 octobre 2025
+**Guide de style version** : 1.2
+**Dernière mise à jour** : 12 octobre 2025

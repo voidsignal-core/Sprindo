@@ -7,6 +7,7 @@ import java.util.Objects;
 /**
  * Classe qui modelise un projet avec attr. id, nom et description
  * qui lie une liste de sprint.
+ *
  * @author l'équipe G-PA-DI-D
  * @version 1 oct, 2025
  */
@@ -20,8 +21,9 @@ public class Projet {
 
     /**
      * Constructeur
-     * @param id Id du projet
-     * @param nom le nom du projet
+     *
+     * @param id          Id du projet
+     * @param nom         le nom du projet
      * @param description la description du projet
      */
     public Projet(String id, String nom, String description) {
@@ -32,8 +34,10 @@ public class Projet {
     }
 
     //Getter
+
     /**
      * Permet d'obtenir le ID d'un projet.
+     *
      * @return le ID du projet
      */
     public String getId() {
@@ -42,6 +46,7 @@ public class Projet {
 
     /**
      * Permet d'obtenir le nom d'un projet.
+     *
      * @return le nom du projet
      */
     public String getNom() {
@@ -50,6 +55,7 @@ public class Projet {
 
     /**
      * Permet d'obtenir la description d'un projet.
+     *
      * @return la description du projet
      */
     public String getDescription() {
@@ -58,6 +64,7 @@ public class Projet {
 
     /**
      * Permet d'obtenir la liste des sprints d'un projet.
+     *
      * @return la liste des sprints du projet
      */
     public List<Sprint> getSprints() {
@@ -65,8 +72,10 @@ public class Projet {
     }
 
     //setter
+
     /**
      * Permet de modifire le Id de projet par la valeur passee en parametre
+     *
      * @param id ID du projet
      */
     public void setId(String id) {
@@ -75,6 +84,7 @@ public class Projet {
 
     /**
      * Permet de modifire le nom de projet par la valeur passee en parametre
+     *
      * @param nom le nom du projet
      */
     public void setNom(String nom) {
@@ -83,6 +93,7 @@ public class Projet {
 
     /**
      * Permet de modifire la description de projet par la valeur passee en parametre
+     *
      * @param description la description du projet
      */
     public void setDescription(String description) {
@@ -105,7 +116,8 @@ public class Projet {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Projet projet)) return false;
-        return Objects.equals(id, projet.id) && Objects.equals(nom, projet.nom) && Objects.equals(description, projet.description) && Objects.equals(sprints, projet.sprints);
+        return Objects.equals(id, projet.id) && Objects.equals(nom, projet.nom) && Objects.equals(description,
+                projet.description) && Objects.equals(sprints, projet.sprints);
     }
 
 }

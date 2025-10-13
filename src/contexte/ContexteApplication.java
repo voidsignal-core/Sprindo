@@ -1,4 +1,5 @@
 package contexte;
+
 import service.SprintImpl;
 import service.ProjetImpl;
 import service.UtilisateurImpl;
@@ -18,7 +19,7 @@ public class ContexteApplication {
         this.projetService = new ProjetImpl();
         this.utilisateurService = new UtilisateurImpl();
         this.sprintService = new SprintImpl(projetService);
-        this.tacheService = new TacheImpl(projetService,sprintService);
+        this.tacheService = new TacheImpl(projetService, sprintService);
         this.sprindoVue = new SprindoVue();
     }
 

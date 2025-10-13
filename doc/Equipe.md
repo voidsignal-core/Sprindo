@@ -3,18 +3,18 @@
 ## Informations générales du projet
 
 - Nom du projet : Sprindo
-- Période : Session Automne 2025 
+- Période : Session Automne 2025
 - Nombre de sprints : 3
 - Durée des sprints : 4 semaines chacun
 
 ## Composition de l'équipe
 
-| Nom | Rôle | Contact|
-| --- | --- | --- |
+| Nom                     | Rôle          | Contact                                    |
+|-------------------------|---------------|--------------------------------------------|
 | Sébastien Kenny Merilan | Product Owner | <merilan.sebastien_kenny@courrier.uqam.ca> |
-| Charles Roy | Scrum master | <roy.charles.3@courrier.uqam.ca> |
-| Jieying Huang | Développeuse | <huang.jieying@courrier.uqam.ca> |
-| Renaud Campbell | Développeur | <campbell.renaud@courrier.uqam.ca> |
+| Charles Roy             | Scrum master  | <roy.charles.3@courrier.uqam.ca>           |
+| Jieying Huang           | Développeuse  | <huang.jieying@courrier.uqam.ca>           |
+| Renaud Campbell         | Développeur   | <campbell.renaud@courrier.uqam.ca>         |
 
 ## Charte de l'équipe
 

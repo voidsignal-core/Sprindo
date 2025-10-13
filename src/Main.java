@@ -29,14 +29,14 @@ class Main {
 
     public static void main(String[] args) {
         ContexteApplication contexte = new ContexteApplication();
-        SprindoController controller = new SprindoController(contexte,contexte.getSprindoVue());
+        SprindoController controller = new SprindoController(contexte, contexte.getSprindoVue());
         //controller.initialisation();//
 
         int choix = 0;
         System.out.println(Message.Menu.MARQUE);
         while (choix != 10) {
             choix = SaisieUtils.saisirEntierEntreBornes(Message.Menu.OPTION_MIN,
-                    Message.Menu.OPTION_MAX, Message.Menu.MENU_PRINCIPAL,Message.Menu.MSG_ERREUR);
+                    Message.Menu.OPTION_MAX, Message.Menu.MENU_PRINCIPAL, Message.Menu.MSG_ERREUR);
             switch (choix) {
                 case 1:
                     controller.ajouterProjet();

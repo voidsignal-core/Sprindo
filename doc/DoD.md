@@ -2,14 +2,14 @@
 
 - [x] Les documents DOR, DOD, Équipe et Style ont été créés pour le projet.
 
-- [x] Le code de création d'un nouveau projet, modification d'un projet et affichage d'une liste de projets ont été 
- écrits.
+- [x] Le code de création d'un nouveau projet, modification d'un projet et affichage d'une liste de projets ont été
+  écrits.
 
-- [x] Le code de création d'un nouveau sprint a été écrit et liées à un projet. 
+- [x] Le code de création d'un nouveau sprint a été écrit et liées à un projet.
 
 - [x] Le code de modification d'un sprint et d'affichage d'une liste de projets ont été écrit.
 
-- [x] Le code de création d'une nouvelle tâche a été écrit et liées à un sprint. 
+- [x] Le code de création d'une nouvelle tâche a été écrit et liées à un sprint.
 
 - [x] Le code de modification d'une tâche et affichage d'une liste de tâches ont été écrit.
 
@@ -17,7 +17,8 @@
 
 - [x] Une tâche peut être assignée à l’utilisateur et supprimée par l’utilisateur.
 
-- [x] Le code de création d'un nouvel utilisateur, récupérer un utilisateur et affichage d'une liste d'utilisateurs ont été écrit.
+- [x] Le code de création d'un nouvel utilisateur, récupérer un utilisateur et affichage d'une liste d'utilisateurs ont
+  été écrit.
 
 - [x] L’application est créée avec l’architecture MVC.
 

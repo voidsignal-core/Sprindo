@@ -11,7 +11,7 @@ import java.time.LocalDate;
 public class SprindoVue {
 
 
-    public void afficherMessage(String message){
+    public void afficherMessage(String message) {
         System.out.println(message);
     }
 
@@ -23,25 +23,25 @@ public class SprindoVue {
         String desc = SaisieUtils.saisirTexteOuAnnuler(Message.Projet.MSF_DESC);
         if (desc.isEmpty()) return null;
 
-        return new Projet(id,nom,desc);
+        return new Projet(id, nom, desc);
     }
 
-    public <T> void afficherListe (
+    public <T> void afficherListe(
             List<T> elements,
             String messageIntro,
             String messageVide
     ) {
-        if(!elements.isEmpty()){
+        if (!elements.isEmpty()) {
             System.out.println(messageIntro);
-            for(T element : elements){
+            for (T element : elements) {
                 System.out.println(element.toString());
             }
             System.out.println(Message.Menu.MSG_RETOUR_MENU);
-        }
-        else{
+        } else {
             System.out.println(messageVide);
         }
     }
+
     public void afficherProjet(List<Projet> projets) {
         if (!projets.isEmpty()) {
             System.out.println(Message.Projet.MSG_AFF_PROJET);
@@ -86,7 +86,7 @@ public class SprindoVue {
         if (dateFin.isBefore(dateDebut)) {
             throw new IllegalArgumentException(Message.Sprint.MSG_ERR_FIN_AVANT_DEBUT);
         }
-        return new Sprint(sprintID,sprintNo,sprintObj,dateDebut,dateFin);
+        return new Sprint(sprintID, sprintNo, sprintObj, dateDebut, dateFin);
     }
 
 
@@ -108,7 +108,7 @@ public class SprindoVue {
         String titre = SaisieUtils.saisirTexteOuAnnuler(Message.Tache.MSG_ENTREE_TITRE_TACHE);
         String desc = SaisieUtils.saisirTexteOuAnnuler(Message.Tache.MSG_ENTREE_DESC_TACHE);
 
-        return new Tache(tacheID,titre,desc,Message.STATUT_FAIRE,null);
+        return new Tache(tacheID, titre, desc, Message.STATUT_FAIRE, null);
     }
 
 }

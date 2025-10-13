@@ -6,7 +6,9 @@
  */
 
 package service;
+
 import model.*;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -18,6 +20,7 @@ public class UtilisateurImpl {
 
     /**
      * Ajouter un utilisateur
+     *
      * @param utilisateur l'utilisateur à ajouter
      */
     void ajouterUtilisateur(Utilisateur utilisateur) {
@@ -27,6 +30,7 @@ public class UtilisateurImpl {
     /**
      * Rechercher un utilisateur
      * ANT : Si plusieurs utilisateurs portent le même nom, ne retournera qu'un d'entre eux.
+     *
      * @param nom Le nom de l'utilisateur à trouver
      * @return l'utilisateur trouvé (null si non trouvé)
      */
@@ -45,6 +49,7 @@ public class UtilisateurImpl {
 
     /**
      * Lister tous les utilisateurs dans une classe
+     *
      * @return les utilisateurs sous forme de liste
      */
     List<Utilisateur> getUtilisateurs() {

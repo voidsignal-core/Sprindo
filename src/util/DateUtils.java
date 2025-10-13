@@ -7,7 +7,7 @@ import java.time.format.DateTimeParseException;
 
 public class DateUtils {
 
-    private DateUtils(){
+    private DateUtils() {
         throw new IllegalStateException("Utility class");
     }
 

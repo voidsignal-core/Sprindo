@@ -17,9 +17,11 @@ public class Utilisateur {
     private String role;
 
     //Constructeur
+
     /**
      * Constructeur d'un objet Utilisateur
-     * @param nom Nom de l'utilisateur
+     *
+     * @param nom  Nom de l'utilisateur
      * @param role Rôle de l'utilisateur
      */
     public Utilisateur(String nom, String role) {
@@ -29,8 +31,10 @@ public class Utilisateur {
 
 
     //Getters
+
     /**
      * Permet d'obtenir le nom de l'utilisateur
+     *
      * @return le nom de l'utilisateur
      */
     public String getNom() {
@@ -39,6 +43,7 @@ public class Utilisateur {
 
     /**
      * Permet d'obtenir le rôle de l'utilisateur
+     *
      * @return le rôle de l'utilisateur
      */
     public String getRole() {
@@ -46,8 +51,10 @@ public class Utilisateur {
     }
 
     //Setters
+
     /**
      * Permet de modifier le nom de l'utilisateur
+     *
      * @param nom le nom de l'utilisateur
      */
     public void setNom(String nom) {
@@ -56,6 +63,7 @@ public class Utilisateur {
 
     /**
      * Permet de modifier le rôle de l'utilisateur
+     *
      * @param role le rôle de l'utilisateur
      */
     public void setRole(String role) {

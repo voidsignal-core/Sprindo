@@ -1,7 +1,6 @@
 package service;
 
 import model.*;
-import service.ProjetImpl;
 
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -43,9 +42,9 @@ public class SprintImpl {
     }
 
     //retourne une liste de sprint contenant tous le contenu
-    public List<Sprint> getSprintsParProjet(String projetId){
+    public List<Sprint> getSprintsParProjet(String projetId) {
         Projet projetTemps = projet.getProjet(projetId);
-        if  (projetTemps == null) {
+        if (projetTemps == null) {
             throw new IllegalArgumentException("Projet introuvable pour l'ID : " + projetId);
         }
         return projetTemps.getSprints();

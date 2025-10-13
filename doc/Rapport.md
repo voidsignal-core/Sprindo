@@ -1,6 +1,7 @@
 # Rapport - Sprint 1 pour G-PA-DI-D
 
 ## Courte introduction expliquant le contexte et les objectifs du sprint ;
+
 Ce que vous vous apprêtez à lire est un rapport sur le sprint 1 du projet Sprindo. Ce que nous créons est une
 application de gestion de projets agile développée en Java, fondée sur la méthodologie Scrum. Le développement de cette
 application utilise lʼarchitecture MVC, qui sera présentée en détail plus bas, et se déroulera en trois sprints. Notre
@@ -9,6 +10,7 @@ classes principales, lʼarchitecture du projet selon le modèle MVC, et lʼaffic
 interface en ligne de commande, depuis la console.
 
 ## Section sur la gestion de projet (répartition des tâches, outils utilisés, organisation de l’équipe, défis rencontrés) ;
+
 Pour ce qui est de la gestion de projet, nous avons réparti les tâches selon les forces de chacun. Charles et Sébastien
 ont fait le cours de Programmation II, et se sont donc occupés des parties plus spécifiques à ce qui est appris pendant
 ce cours. Renaud et Jieying ne l'ont pas encore complété, et ont donc fait un peu moins de code, mais d'autres tâches
@@ -21,13 +23,13 @@ IntelliJ (la version gratuite fournie par notre établissement) pour coder le pr
 n'avons utilisé Maven durant le sprint 1, mais nous planifions probablement l'utiliser pendant un futur sprint. Pour ce
 sprint, Charles a pris le rôle de SCRUM Master et Sébastien de Product Owner et Renaud et Jieying sont de simples
 développeurs. Malgré leurs autres rôles, Charles et Sébastien ont tout de même codé avec le reste de l'équipe. Nous
-avons fait 1 à 3 rencontres par semaine, les lundis, mercredis et/ou vendredis. Parfois, elles étaient par l'entremise de
+avons fait 1 à 3 rencontres par semaine, les lundis, mercredis et/ou vendredis. Parfois, elles étaient par l'entremise
+de
 Teams, à cause de la grève, par exemple. Et d'autres, elles étaient en présentiel. Nous avons rencontré 2 principaux
 défis, le premier a été de tout connecter ensemble, comme trois membres de l'équipe n'avaient jamais utilisé d'outils
 comme Jira ou GitLab. Le deuxième défi est venu en codant, on a eu de la difficulté à comprendre comment lier les
 tâches, sprints et projets en respectant les signatures convenues et en l'architecture MVC. Finalement l'un comme
 l'autre a été réglé pour le mieux.
-
 
 ## Présentation technique (architecture MVC, classes, structures de données) ;
 
@@ -37,74 +39,111 @@ supplémentaires pour faciliter l'entretien et le développement du code.
 Voici un bref aperçu du contenu du répertoire ./src, répertoire par répertoire :
 
 ### contexte/
+
 Contient la classe ContexteApplication qui se charge de construire les objets nécessaires à l'exécution (objet
 manipulé par le contrôleur).
 
 ### controller/
+
 SprindoController (le contrôleur) gère les permissions de modification et d'accès aux classes du modèle.
 
 ### exceptions/
+
 ProjetExceptions définit une exception à l'exécution. N.B. Son implémentation est très sommaire ne fait pas partie
 des objectifs du sprint 1.
 
 ### model/
+
 Contient les classes qui définissent les attributs des instances, ainsi que leurs méthodes minimales.
 
 #### -> Projet.java
+
 Définit le projet et contient, entre autres, une liste de Sprint.
+
 #### -> Sprint.java
+
 Définit un sprint et contient, entre autres, une liste de Tache.
+
 #### -> Tache.java
+
 Définit une tache et contient, entre autres, une seule personne assignée.
+
 #### -> Utilisateur.java
+
 Définit un utilisateur de Sprindo.
 
 ### service/
+
 Contient les classes qui définissent les attributs des instances qui implémentent les modèles, ainsi que leurs
 méthodes minimales.
 
 ### util/
+
 SaisieUtils est une classe utilitaire contenant des méthodes statiques de saisie.
 
 ### view/
-Contient les classes qui vont interagir avec l'utilisateur. La classe SprindoVue va transmettre les requêtes de modification au contrôleur.
+
+Contient les classes qui vont interagir avec l'utilisateur. La classe SprindoVue va transmettre les requêtes de
+modification au contrôleur.
 
 ## Résumé des fonctionnalités implémentées ;
+
 Notre programme permet à l'utilisateur de faire dix actions. Il peut :
 
 #### Ajouter un projet:
+
 Permet d'ajouter un nouveau projet, on peut lui donner un ID, un nom, une
 description et il peut contenir des sprints.
+
 #### Afficher la liste des projets:
+
 Affiche la liste des projets et leurs informations.
+
 #### Ajouter un sprint à un projet:
+
 Ajoute un sprint dans un projet, il faut donner les informations du sprint
 et l'ID du projet dans lequel on veut l'ajouter.
+
 #### Afficher les sprints dʼun projet:
+
 Affiche tous les sprints qu'un certain projet contient, utilise encore
 l'ID du projet.
+
 #### Ajouter une tâche à un sprint:
+
 Ajoute une tâche dans un sprint lui-même dans un projet, il faut
 connaître l'ID du projet et du sprint où il se situe.
+
 #### Afficher les tâches dʼun sprint:
+
 Affiche les tâches associées à un certain sprint.
+
 #### Assigner une tâche à un utilisateur:
+
 Associe une tâche un un utilisateur, il faut l'ID de la tâche, du sprint et
 du projet pour pouvoir accéder à la tâche.
+
 #### Modifier le statut dʼune tâche:
+
 Modifie les caractéristiques d'une tâche, il faut l'ID de la tâche, du sprint et
 du projet pour pouvoir accéder à la tâche.
+
 #### Supprimer une tâche:
+
 Supprime une tâche, il faut l'ID de la tâche, du sprint et
 du projet pour pouvoir accéder à la tâche.
+
 #### Quitter lʼapplication:
+
 Permet sans surprise de quitter l'application, dans ce premier jet de notre projet,
 quitter l'application fait tout perdre ce qui y a été fait. Ceci n'est absolument pas
 fonctionnel pour être lancé maintenant, mais on va améliorer ce qu'on a fait lors du
 prochain sprint. Le but de la manoeuvre est de vous montrer rapidement ce qu'on fait
 pour avoir un retour de votre part et pouvoir adapter notre projet selon l'évolution
 de vos besoins.
+
 ## Captures d’écran représentatives du bon fonctionnement de l’application
+
 Voici le résultat des fonctionnalités en capture d'écran (visible sur la version PDF du rapport uniquement)
 
 
