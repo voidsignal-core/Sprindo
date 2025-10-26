@@ -4,6 +4,7 @@ import model.Projet;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 /**
  * Classe qui permet d'Ajouter un projet, récupérer un projet par identifiant et
@@ -40,12 +41,15 @@ public class ProjetImpl {
      * @return le projet correspondant, ou null si aucun projet ne correspond
      */
     public Projet getProjet(String id) {
+        if (id == null || id.isEmpty()) {
+            throw new IllegalArgumentException("Projet introuvable pour l'ID : " + id);
+        }
         for (Projet p : projets) {
             if (id.equals(p.getId())) {
                 return p;
             }
         }
-        return null;
+        throw new NoSuchElementException("Projet introuvable pour l'ID : " + id);;
     }
 
     /**
