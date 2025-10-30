@@ -7,6 +7,8 @@ import org.junit.Test;
 public class UtilisateurImplTest {
 
     //ajouterUtilisateur
+    //TODO : creer des objets en Before
+    //TODO : checkstyle : en local et/ou Maven
     @Test(expected = IllegalArgumentException.class)
     public void ajouterUtilisateurTestNull() {
         UtilisateurImpl utilisateurImpl = new UtilisateurImpl();
@@ -38,7 +40,7 @@ public class UtilisateurImplTest {
         utilisateurImpl.getUtilisateur("");
     }
 
-    //TODO : comment faire pour tester sans ajouter?...
+    //TODO : comment faire pour tester sans la methode ajouter?...
     @Test
     public void getUtilisateurTestTrouvable() {
         Utilisateur u = new Utilisateur("Pathfinder", "jeu de");
@@ -61,7 +63,7 @@ public class UtilisateurImplTest {
                 ui.getUtilisateur("Pathfinder"));
     }
 
-    //TODO autre exemple simple
+    //TODO autre exemple simple : creer un contenu à l'objet pour le comparer
     @Test
     public void getUtilisateursTest() {
         UtilisateurImpl ui = new UtilisateurImpl();

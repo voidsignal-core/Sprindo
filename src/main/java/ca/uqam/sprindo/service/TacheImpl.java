@@ -50,7 +50,7 @@ public class TacheImpl {
     }
 
     public List<Tache> getTachesParSprint(String projetId, String sprintId) {
-        if (projetId == null || sprintId == null || projetId.isEmpty() || sprintId.isEmpty() ) {
+        if (projetId == null || sprintId == null || projetId.isEmpty() || sprintId.isEmpty()) {
             throw new IllegalArgumentException("Le projet ou le sprint n'existe pas.");
         }
         Sprint sprint = sprintImpl.getSprint(projetId, sprintId);
@@ -66,8 +66,7 @@ public class TacheImpl {
 
     public void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
         if (projetId == null || sprintId == null || tacheId == null || nouveauStatut == null || projetId.isEmpty() || sprintId.isEmpty() || tacheId.isEmpty() || nouveauStatut.isEmpty()) {
-            throw new IllegalArgumentException("Le projet, le sprint, la tache ou le nouveau statut " +
-                    "n'existe pas.");
+            throw new IllegalArgumentException("Le projet, le sprint, la tache ou le nouveau statut n'existe pas.");
         }
         getTache(projetId, sprintId, tacheId).setStatut(nouveauStatut);
     }
