@@ -1,5 +1,6 @@
 package ca.uqam.sprindo.service;
 
+import ca.uqam.sprindo.contexte.ContexteApplication;
 import ca.uqam.sprindo.model.Sprint;
 import ca.uqam.sprindo.view.Message;
 
@@ -7,13 +8,10 @@ import java.util.Scanner;
 
 public class StatSprint {
 
-    public static void afficherStats() {
+    public static void afficherTotalTacheDevParSprint(ContexteApplication contexte) {
         String entreeSprint = null;
         String entreeProjet = null;
-        Sprint s = null;
         Scanner scanner = new Scanner(System.in);
-
-        afficheTotalSprintUtilisateur();
 
         //demande un projet et un sprint
         while (entreeSprint == null || !entreeProjet.equals("-1")) {
@@ -24,32 +22,34 @@ public class StatSprint {
                 System.out.println(Message.Stat.MSG_SOL_SPRINT);
                 entreeSprint = scanner.nextLine();
                 try {
-                    //TODO trouver l'objet : s = *******.getSprint(entreeProjet, entreeSprint)
+                    totalTacheDevParSprint(contexte.getSprintService().getSprint(entreeProjet, entreeSprint));
                 } catch (IllegalArgumentException e) {
                     System.out.println(Message.Stat.MSG_ERR_SPRINT_UTIL);
                     entreeSprint = null;
                 }
             }
         }
-        if (s != null) {
-            AfficheTotalTacheDevParSprint(s);
-        }
     }
 
-public static void afficheTotalSprintUtilisateur() {
-    int nbSprint = 0;
-    int nbUtilisateur = 0;
+    public static void afficherTotalSprintUtilisateur(ContexteApplication contexte) {
+        int nbSprint = (int) contexte.getSprintService().getSprintsParProjet("1").stream()
+                .count();
+        int nbUtilisateur = (int) contexte.getUtilisateurService().getUtilisateurs().stream()
+                .count();
 
-    System.out.println(Message.Stat.MSG_PRES_SPRINT_UTIL);
-    System.out.println(Message.Stat.MSG_NB_SPRINT + nbSprint);
-    System.out.println(Message.Stat.MSG_NB_UTULISATEUR + nbUtilisateur);
-}
+        System.out.println(Message.Stat.MSG_PRES_SPRINT_UTIL);
+        System.out.println(Message.Stat.MSG_NB_SPRINT + nbSprint);
+        System.out.println(Message.Stat.MSG_NB_UTULISATEUR + nbUtilisateur);
+    }
 
-public static void AfficheTotalTacheDevParSprint(Sprint s) {
-    int nbTache = 0;
-    int nbDevActif = 0;
+    private static void totalTacheDevParSprint(Sprint s) {
+        int nbTache = s.getTaches().size();
+        int nbDevActif = (int) s.getTaches().stream()
+                .map(t -> t.getAssigneA())
+                .distinct()
+                .count();
 
-    System.out.println(Message.Stat.MSG_NB_TACHE + s.getId() + ": " + nbTache);
-    System.out.println(Message.Stat.MSG_NB_DEV_ACTIF + s.getId() + ": " + nbDevActif);
-}
+        System.out.println(Message.Stat.MSG_NB_TACHE + s.getId() + ": " + nbTache);
+        System.out.println(Message.Stat.MSG_NB_DEV_ACTIF + s.getId() + ": " + nbDevActif);
+    }
 }

@@ -16,7 +16,7 @@ public class Message {
     //-------------
     public static class Menu {
         public static final int OPTION_MIN = 1;
-        public static final int OPTION_MAX = 10;
+        public static final int OPTION_MAX = 11;
 
         public static final String MARQUE = "--------- SPRINDO : Gestion de projets agile -------- \n";
 
@@ -30,7 +30,8 @@ public class Message {
             \t 7. Assigner une tâche à un utilisateur
             \t 8. Modifier le statut dʼune tâche
             \t 9. Supprimer une tâche
-            \t 10. Quitter
+            \t 10. Afficher les statistiques
+            \t 11. Quitter
             \n Veuillez entrer votre choix :
             """;
 

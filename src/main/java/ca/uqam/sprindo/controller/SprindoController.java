@@ -4,6 +4,7 @@ import ca.uqam.sprindo.contexte.ContexteApplication;
 import ca.uqam.sprindo.model.Projet;
 import ca.uqam.sprindo.model.Sprint;
 import ca.uqam.sprindo.model.Tache;
+import ca.uqam.sprindo.service.StatSprint;
 import ca.uqam.sprindo.view.Message;
 import ca.uqam.sprindo.view.SprindoVue;
 
@@ -142,5 +143,9 @@ public class SprindoController {
             vue.afficherMessage(Message.ERREUR + e.getMessage());
         }
 
+    }
+    public void afficherStat() {
+        StatSprint.afficherTotalSprintUtilisateur(contexte);
+        StatSprint.afficherTotalTacheDevParSprint(contexte);
     }
 }
