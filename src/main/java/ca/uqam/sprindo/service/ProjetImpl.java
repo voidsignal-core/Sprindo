@@ -31,7 +31,25 @@ public class ProjetImpl {
      * @param p nouveau projet qu'il faut ajouter
      */
     public void ajouterProjet(Projet p) {
-        projets.add(p);
+      if (p == null) {
+        throw new IllegalArgumentException("Le projet ne peut pas être null.");
+      }
+
+      if (p.getId() == null || p.getId().trim().isEmpty()) {
+        throw new IllegalArgumentException("L'ID du projet ne peut pas être vide ou null.");
+      }
+
+      if (p.getNom() == null || p.getNom().trim().isEmpty()) {
+        throw new IllegalArgumentException("Le nom du projet ne peut pas être vide ou null.");
+      }
+
+      for (Projet projetExiste : projets) {
+        if (projetExiste.getId().equals(p.getId())) {
+          throw new IllegalArgumentException("Un projet avec cet ID existe déjà : " + p.getId());
+        }
+      }
+
+      projets.add(p);
     }
 
     /**
