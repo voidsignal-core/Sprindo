@@ -108,8 +108,9 @@ public class Message {
         public static final String MSG_PRES_SPRINT_UTIL = "Voici les statistiques de vos projets :";
         public static final String MSG_NB_SPRINT = "Nombre total de sprint : ";
         public static final String MSG_NB_UTULISATEUR = "Nombre total d'utilisateur : ";
-        public static final String MSG_SOL_SPRINT = "Veuillez entre un numéro de sprint valide :";
-        public static final String MSG_SOL_PROJET = "Veuillez entre un numéro de projet valide (ou -1 pour quitter):";
+        public static final String MSG_SOL_SPRINT = "Veuillez entrer un numéro de sprint valide :";
+        public static final String MSG_SOL_PROJET = "Veuillez entrer un numéro de projet valide (ou \"q\" pour " +
+                "quitter):";
         public static final String MSG_ERR_SPRINT_UTIL = "Numéro de sprint ou de projet invalide. Recommencez.";
         public static final String MSG_NB_TACHE = "Nombre de tâches pour pour le sprint ";
         public static final String MSG_NB_DEV_ACTIF = "Nombre de développeur(s) actif(s) dʼaprès les tâches qui leur " +
