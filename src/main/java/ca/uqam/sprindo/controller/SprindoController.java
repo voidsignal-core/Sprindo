@@ -4,7 +4,7 @@ import ca.uqam.sprindo.contexte.ContexteApplication;
 import ca.uqam.sprindo.model.Projet;
 import ca.uqam.sprindo.model.Sprint;
 import ca.uqam.sprindo.model.Tache;
-import ca.uqam.sprindo.service.StatSprint;
+import ca.uqam.sprindo.model.Utilisateur;
 import ca.uqam.sprindo.view.Message;
 import ca.uqam.sprindo.view.SprindoVue;
 
@@ -108,9 +108,18 @@ public class SprindoController {
             String projetId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_PROJET);
             String sprintId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_SPRINT);
             String TacheId = vue.saisirID(Message.Tache.MSG_ENTREE_ID_TACHE);
-            String utilisateur = vue.saisirID(Message.Tache.MSG_ENTREE_NOM_UTILISATEUR);
+            String nomUtilisateur = vue.saisirID(Message.Tache.MSG_ENTREE_NOM_UTILISATEUR);
+            Utilisateur utilistaeur = contexte.getUtilisateurService().getUtilisateur(nomUtilisateur);
 
-            contexte.getTacheService().assignerTache(projetId, sprintId, TacheId, utilisateur);
+            if (utilistaeur == null) {
+                vue.afficherMessage(Message.Utilisateur.MSG_CREE_UTILISATEUR);
+                String role = vue.saisirID(Message.Utilisateur.MSG_ENTRRE_ROLE);
+                Utilisateur utilisateur = new Utilisateur(nomUtilisateur,role);
+                contexte.getUtilisateurService().ajouterUtilisateur(utilisateur);
+                vue.afficherMessage(Message.Utilisateur.MSG_SUCCES_AJOUT);
+            }
+
+            contexte.getTacheService().assignerTache(projetId, sprintId, TacheId, nomUtilisateur);
             vue.afficherMessage(Message.Tache.MSG_SUCCES_ASIG_UTILISATEUR);
         } catch (IllegalArgumentException | NoSuchElementException e) {
             vue.afficherMessage(Message.ERREUR + e.getMessage());

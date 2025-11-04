@@ -44,18 +44,6 @@ public class SprindoVue {
         }
     }
 
-    public void afficherProjet(List<Projet> projets) {
-        if (!projets.isEmpty()) {
-            System.out.println(Message.Projet.MSG_AFF_PROJET);
-            for (Projet projet : projets) {
-                System.out.println("- " + projet);
-            }
-            System.out.println(Message.Menu.MSG_RETOUR_MENU);
-        } else {
-            System.out.println(Message.Projet.MSG_AUNCUN_PROJET);
-        }
-    }
-
     public String saisirID(String message) {
         return SaisieUtils.saisirTexteOuAnnuler(message);
     }
@@ -89,20 +77,6 @@ public class SprindoVue {
             throw new IllegalArgumentException(Message.Sprint.MSG_ERR_FIN_AVANT_DEBUT);
         }
         return new Sprint(sprintID, sprintNo, sprintObj, dateDebut, dateFin);
-    }
-
-
-    public void afficherSprint(List<Sprint> sprints) {
-        if (!sprints.isEmpty()) {
-            System.out.println(Message.Sprint.MSG_AFF_SPRINT);
-            for (Sprint sprint : sprints) {
-                System.out.println("- " + sprint);
-            }
-            System.out.println(Message.Menu.MSG_RETOUR_MENU);
-
-        } else {
-            System.out.println(Message.Sprint.MSG_AUNCUN_SPRINT);
-        }
     }
 
     public Tache saisirTache() {
