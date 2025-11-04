@@ -79,6 +79,9 @@ public class Message {
         public static final String MSG_AUNCUN_SPRINT = "*** Aucun sprint enregistré dans le projet pour le moment. ***\n";
     }
 
+    //--------------
+    // SECTION TACHE
+    //--------------
     public static class Tache {
         public static final String MSG_ENTREE_ID_PROJET = "Veuillez entrer l’identifiant du projet auquel cette tache appartient : ";
         public static final String MSG_ENTREE_ID_SPRINT = "Veuillez entrer l’identifiant du sprint auquel cette tache appartient : ";;
@@ -97,5 +100,14 @@ public class Message {
         public static final String MSG_AFF_ENTREE_PROJET = "Veuillez entrer l’identifiant du projet pour afficher les taches : ";
         public static final String MSG_AFF_ENTREE_SPRINT = "Veuillez entrer l’identifiant du sprint pour afficher les taches : ";
         public static final String MSG_SUCCES_SUPPRESSION = "✔️ Tâche supprimée avec succès.";
+    }
+
+    //-------------
+    // SECTION USER
+    //-------------
+    public static class Utilisateur {
+        public static final String MSG_CREE_UTILISATEUR = "Utilisateur non trouvé. Création d'un nouvel utilisateur. ";
+        public static final String MSG_ENTRRE_ROLE = "Entrez le rôle de l'utilisateur (PO, SM, Dev) : ";
+        public static final String MSG_SUCCES_AJOUT = "Utilisateur créé avec succès.";
     }
 }

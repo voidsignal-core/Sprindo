@@ -23,7 +23,7 @@ public class UtilisateurImpl {
      *
      * @param utilisateur l'utilisateur à ajouter
      */
-    void ajouterUtilisateur(Utilisateur utilisateur) {
+    public void ajouterUtilisateur(Utilisateur utilisateur) {
         utilisateurs.add(utilisateur);
     }
 
@@ -34,7 +34,7 @@ public class UtilisateurImpl {
      * @param nom Le nom de l'utilisateur à trouver
      * @return l'utilisateur trouvé (null si non trouvé)
      */
-    Utilisateur getUtilisateur(String nom) {
+    public Utilisateur getUtilisateur(String nom) {
         Utilisateur utilisateur = null;
 
         Iterator<Utilisateur> iterator = utilisateurs.iterator();
@@ -52,7 +52,7 @@ public class UtilisateurImpl {
      *
      * @return les utilisateurs sous forme de liste
      */
-    List<Utilisateur> getUtilisateurs() {
+    public List<Utilisateur> getUtilisateurs() {
         return utilisateurs;
     }
 
