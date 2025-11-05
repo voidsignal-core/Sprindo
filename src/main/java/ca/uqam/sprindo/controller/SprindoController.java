@@ -155,6 +155,6 @@ public class SprindoController {
 
     }
     public void afficherStat() {
-        StatSprint.afficherTotalTacheDevParSprint(contexte);
+        StatSprint.statParProjetEtParSprint(contexte);
     }
 }
