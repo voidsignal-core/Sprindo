@@ -121,7 +121,6 @@ public class Message {
         public static final String MSG_SOL_SPRINT = "Veuillez entrer un numéro de sprint valide :";
         public static final String MSG_SOL_PROJET = "Veuillez entrer un numéro de projet valide (ou \"m\" pour " +
                 "retourner au menu):";
-        public static final String MSG_ERR_SPRINT_UTIL = "Numéro de sprint ou de projet invalide. Recommencez.";
         public static final String MSG_NB_TACHE = "Nombre de tâches pour pour le sprint ";
         public static final String MSG_NB_DEV_ACTIF = "Nombre de développeur(s) actif(s) dʼaprès les tâches qui leur " +
                 "sont assignées pour pour le sprint ";
