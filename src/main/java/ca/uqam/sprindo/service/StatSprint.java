@@ -36,7 +36,8 @@ public class StatSprint {
         int nbSprint = (int) contexte.getSprintService().getSprintsParProjet(entreProjet).stream()
                 .count();
         int nbUtilisateur = (int) contexte.getUtilisateurService().getUtilisateurs().stream()
-                .count();
+            .distinct()
+            .count();
 
         System.out.println(Message.Stat.MSG_PRES_SPRINT_UTIL);
         System.out.println(Message.Stat.MSG_NB_SPRINT + nbSprint);
