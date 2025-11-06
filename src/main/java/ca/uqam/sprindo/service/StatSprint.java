@@ -8,7 +8,7 @@ public class StatSprint {
 
   public static void statParProjetEtParSprint(ContexteApplication contexte) {
     String entreeSprint;
-    String entreeProjet = null;
+    String entreeProjet = "";
     Scanner scanner = new Scanner(System.in);
 
     //demande un projet et un sprint
@@ -24,12 +24,10 @@ public class StatSprint {
         System.out.println(Message.Stat.MSG_SOL_SPRINT);
 
         entreeSprint = scanner.nextLine();
-        System.out.println(
-            Message.Stat.MSG_NB_TACHE + entreeSprint + ": " + calculNbTacheParSprint(contexte,
-                entreeProjet, entreeSprint));
-        System.out.println(
-            Message.Stat.MSG_NB_DEV_ACTIF + entreeSprint + ": " + calculNbDevActifParSprint(
-                contexte, entreeProjet, entreeSprint) + "\n");
+        System.out.println(Message.Stat.MSG_NB_TACHE + entreeSprint + " : "
+            + calculNbTacheParSprint(contexte, entreeProjet, entreeSprint));
+        System.out.println(Message.Stat.MSG_NB_DEV_ACTIF + entreeSprint + " : "
+                + calculNbDevActifParSprint(contexte, entreeProjet, entreeSprint) + "\n");
       }
     }
   }

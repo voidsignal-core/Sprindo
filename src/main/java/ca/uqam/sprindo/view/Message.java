@@ -115,7 +115,7 @@ public class Message {
     // SECTION STATISTIQUE
     //---------------
     public static class Stat {
-        public static final String MSG_PRES_SPRINT_UTIL = "Voici les statistiques de vos projets :";
+        public static final String MSG_PRES_SPRINT_UTIL = "Voici les statistiques de votre projet :";
         public static final String MSG_NB_SPRINT = "Nombre total de sprint : ";
         public static final String MSG_NB_UTULISATEUR = "Nombre total d'utilisateur : ";
         public static final String MSG_SOL_SPRINT = "Veuillez entrer un numéro de sprint valide :";
