@@ -1,6 +1,7 @@
 package ca.uqam.sprindo.model;
 
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.Test;
 
 public class ProjetTest {
@@ -18,6 +19,17 @@ public class ProjetTest {
             "ID           : " + ID + "\n" +
             "Nom          : " + NOM + "\n" +
             "Description  : " + DESC + "\n";
+
+    private Projet p1;
+    private Projet p2;
+    private Projet p3;
+
+    @Before
+    public void setUp() {
+        p1 = new Projet(ID, NOM, DESC);
+        p2 = new Projet(ID, NOM, DESC);
+        p3 = new Projet(SETID, SETNOM, SETDESC);
+    }
 
     @Test
     public void testConstructeurEtGetters () {
@@ -55,16 +67,24 @@ public class ProjetTest {
 
         Assert.assertEquals(STRINGATTENDU,p.toString());
     }
+    
+    @Test
+    public void testEqualsAvecObjetIdentique () {
+        Assert.assertEquals(p1, p2);
+    }
 
     @Test
-    public void testEquals () {
-        Projet p1 = new Projet (ID,NOM,DESC);
-        Projet p2 = new Projet (ID,NOM,DESC);
-        Projet p3 = new Projet (SETID,SETNOM,SETDESC);
-
-        Assert.assertEquals(p1, p2);
-        Assert.assertNotEquals(null, p1);
+    public void testEqualsAvecObjetDifferent () {
         Assert.assertNotEquals(p1, p3);
+    }
+
+    @Test
+    public void testEqualsAvecNull () {
+        Assert.assertNotEquals(null, p1);
+    }
+
+    @Test
+    public void testEqualsAvecAutreType () {
         Assert.assertNotEquals("autre objet", p1);
     }
 }
