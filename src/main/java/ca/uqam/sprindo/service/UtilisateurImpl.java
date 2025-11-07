@@ -44,7 +44,7 @@ public class UtilisateurImpl {
                 return utilisateur;
             }
         }
-        return utilisateur;
+        return null;
     }
 
     /**
