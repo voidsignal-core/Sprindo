@@ -6,10 +6,9 @@
  
 - [x] Implémentation des tests unitaires
  
-- [x] Intégration de Checkstyle
+- [x] Intégration de Checkstyle et correction du style conséquent
  
 - [x] Intégration de JaCoCo
- 
 
 - [x] Mise en place des fonctionnalités de statistiques (sprints, utilisateurs, tâches, développeurs assignés) et mise à jour du menu interactif
 

@@ -34,21 +34,21 @@ Assurer que les composants clés du projet peuvent être testés automatiquement
 - Tous les tests passent chez tous les développeurs et développeuses.
 
 
-### Intégration de Checkstyle
+### Intégration de Checkstyle et correction du style conséquent
 
 #### Description:
 
 Garantir le respect des conventions de style (Google)
 
-> En tant que développeur, je veux intégrer Checkstyle de Google afin de prévenir les conflits de version et la lisibilité du code.
+> En tant que développeur, je veux intégrer Checkstyle de Google afin de prévenir les conflits de version et la lisibilité du code. Je veux aussi que les corrections conséquentes soient effectuées
 
 #### Critères d’acceptation :
 
 - Le plugin Checkstyle est configuré dans `pom.xml`;
 - Un fichier de configuration standard `.xml` est présent;
 - Les violations de style sont affichées lors de l’exécution de `mvn checkstyle:check`;
-- Le build échoue en cas de violation critique, mais tolère les avertissements (exemple : Javadoc manquante).
-
+- Le build échoue en cas de violation critique, mais tolère les avertissements (exemple : Javadoc manquante);
+- Les corrections nécessaires sont effectués (violations majeures et bloquantes).
 
 ### Intégration de JaCoCo
 
