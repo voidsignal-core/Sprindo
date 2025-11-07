@@ -23,10 +23,7 @@ public class UtilisateurImpl {
      *
      * @param utilisateur l'utilisateur à ajouter
      */
-   public void ajouterUtilisateur(Utilisateur utilisateur) {
-        if (utilisateur == null) {
-            throw new IllegalArgumentException("L'utilisateur est null.");
-        }
+    public void ajouterUtilisateur(Utilisateur utilisateur) {
         utilisateurs.add(utilisateur);
     }
 
@@ -37,10 +34,7 @@ public class UtilisateurImpl {
      * @param nom Le nom de l'utilisateur à trouver
      * @return l'utilisateur trouvé (null si non trouvé)
      */
-   public Utilisateur getUtilisateur(String nom) {
-        if (nom == null || nom.isEmpty()) {
-            throw new IllegalArgumentException("Le nom est null ou vide.");
-        }
+    public Utilisateur getUtilisateur(String nom) {
         Utilisateur utilisateur = null;
 
         Iterator<Utilisateur> iterator = utilisateurs.iterator();
