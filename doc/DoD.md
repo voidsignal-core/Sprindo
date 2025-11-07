@@ -1,5 +1,26 @@
 # Définition de Terminé (Definition of Done - DoD)
+### SPRINT 2 
 
+
+- [x] Configuration de Maven
+ 
+- [x] Implémentation des tests unitaires
+ 
+- [x] Intégration de Checkstyle
+ 
+- [x] Intégration de JaCoCo
+ 
+
+- [x] Mise en place des fonctionnalités de statistiques (sprints, utilisateurs, tâches, développeurs assignés) et mise à jour du menu interactif
+
+- [x] Toutes les fonctionnalités ont testé manuellement
+
+- [x] Le rapport avec captures d'écran des exemples d'exécution de l’application est écrit
+
+- [x] Le projet doit être déposé le 9 novembre avec tous les documents dans le format de zip
+
+
+### SPRINT 1
 - [x] Les documents DOR, DOD, Équipe et Style ont été créés pour le projet.
 
 - [x] Le code de création d'un nouveau projet, modification d'un projet et affichage d'une liste de projets ont été
@@ -31,5 +52,5 @@
 - [x] Le projet doit être déposé le 12 octobre avec tous les documents dans le format de zip.
 
 ---
-**Document mis à jour le 11 Oct,2025  
-**Version** : 1.0
+**Document mis à jour le 9 nov 2025
+**Version** : 2.0
