@@ -16,7 +16,7 @@ public class Message {
     //-------------
     public static class Menu {
         public static final int OPTION_MIN = 1;
-        public static final int OPTION_MAX = 10;
+        public static final int OPTION_MAX = 11;
 
         public static final String MARQUE = "--------- SPRINDO : Gestion de projets agile -------- \n";
 
@@ -30,7 +30,8 @@ public class Message {
             \t 7. Assigner une tâche à un utilisateur
             \t 8. Modifier le statut dʼune tâche
             \t 9. Supprimer une tâche
-            \t 10. Quitter
+            \t 10. Afficher les statistiques
+            \t 11. Quitter
             \n Veuillez entrer votre choix :
             """;
 
@@ -78,7 +79,9 @@ public class Message {
         public static final String MSG_PROJET_INTROUVABLE = "Projet introuvable. Veuillez vérifier l'identifiant.";
         public static final String MSG_AUNCUN_SPRINT = "*** Aucun sprint enregistré dans le projet pour le moment. ***\n";
     }
-
+    //---------------
+    // SECTION TACHE
+    //---------------
     public static class Tache {
         public static final String MSG_ENTREE_ID_PROJET = "Veuillez entrer l’identifiant du projet auquel cette tache appartient : ";
         public static final String MSG_ENTREE_ID_SPRINT = "Veuillez entrer l’identifiant du sprint auquel cette tache appartient : ";;
@@ -97,5 +100,19 @@ public class Message {
         public static final String MSG_AFF_ENTREE_PROJET = "Veuillez entrer l’identifiant du projet pour afficher les taches : ";
         public static final String MSG_AFF_ENTREE_SPRINT = "Veuillez entrer l’identifiant du sprint pour afficher les taches : ";
         public static final String MSG_SUCCES_SUPPRESSION = "✔️ Tâche supprimée avec succès.";
+    }
+    //---------------
+    // SECTION STATISTIQUE
+    //---------------
+    public static class Stat {
+        public static final String MSG_PRES_SPRINT_UTIL = "Voici les statistiques de vos projets :";
+        public static final String MSG_NB_SPRINT = "Nombre total de sprint : ";
+        public static final String MSG_NB_UTULISATEUR = "Nombre total d'utilisateur : ";
+        public static final String MSG_SOL_SPRINT = "Veuillez entre un numéro de sprint valide :";
+        public static final String MSG_SOL_PROJET = "Veuillez entre un numéro de projet valide (ou -1 pour quitter):";
+        public static final String MSG_ERR_SPRINT_UTIL = "Numéro de sprint ou de projet invalide. Recommencez.";
+        public static final String MSG_NB_TACHE = "Nombre de tâches pour pour le sprint ";
+        public static final String MSG_NB_DEV_ACTIF = "Nombre de développeur(s) actif(s) dʼaprès les tâches qui leur " +
+                "sont assignées pour pour le sprint ";
     }
 }

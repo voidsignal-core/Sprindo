@@ -36,7 +36,7 @@ class Main {
 
         int choix = 0;
         System.out.println(Message.Menu.MARQUE);
-        while (choix != 10) {
+        while (choix != 11) {
             choix = SaisieUtils.saisirEntierEntreBornes(Message.Menu.OPTION_MIN,
                     Message.Menu.OPTION_MAX, Message.Menu.MENU_PRINCIPAL, Message.Menu.MSG_ERREUR);
             switch (choix) {
@@ -68,7 +68,10 @@ class Main {
                     controller.supprimerTache();
                     break;
                 case 10:
-                    afficherMessageDeSortie();
+                    controller.afficherStat();
+                    break;
+                case 11:
+                  afficherMessageDeSortie();
                     break;
                 default:
                     System.out.println("Choix inattendu. Veuillez réessayer.");
