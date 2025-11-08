@@ -21,6 +21,13 @@ public class SprintImpl {
     if (projetTemps == null) {
       throw new IllegalArgumentException("Projet introuvable pour l'ID : " + projetId);
     }
+    if (s == null) {
+      throw new IllegalArgumentException("Le sprint ne peut pas être null.");
+    }
+
+    if (s.getId() == null || s.getId().trim().isEmpty()) {
+      throw new IllegalArgumentException("L'ID du sprint ne peut pas être vide ou null.");
+    }
 
     projetTemps.getSprints().add(s);
   }
