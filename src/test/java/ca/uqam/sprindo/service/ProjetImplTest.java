@@ -7,6 +7,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class ProjetImplTest {
+
   private Projet projet1;
   private Projet projet2;
   private Projet projet3;
@@ -25,8 +26,10 @@ public class ProjetImplTest {
   public void ajouteProjetValideTest() {
     Assert.assertNotNull("La liste de projet est null", projetListe);
     Assert.assertEquals(2, projetListe.getProjets().size());
-    Assert.assertTrue("projet1 n'est pas dans la liste de projet", projetListe.getProjets().contains(projet1));
-    Assert.assertTrue("projet2 n'est pas dans la liste de projet", projetListe.getProjets().contains(projet2));
+    Assert.assertTrue("projet1 n'est pas dans la liste de projet",
+        projetListe.getProjets().contains(projet1));
+    Assert.assertTrue("projet2 n'est pas dans la liste de projet",
+        projetListe.getProjets().contains(projet2));
   }
 
   @Test(expected = IllegalArgumentException.class)
@@ -34,31 +37,31 @@ public class ProjetImplTest {
     projetListe.ajouterProjet(null);
   }
 
-  @Test (expected = IllegalArgumentException.class)
+  @Test(expected = IllegalArgumentException.class)
   public void ajouteProjetNullIdTest() {
     projet3 = new Projet(null, "sprindo3", "Description3");
     projetListe.ajouterProjet(projet3);
   }
 
-  @Test (expected = IllegalArgumentException.class)
+  @Test(expected = IllegalArgumentException.class)
   public void ajouteProjetIdVideTest() {
     projet3 = new Projet("", "sprindo3", "Description3");
     projetListe.ajouterProjet(projet3);
   }
 
-  @Test (expected = IllegalArgumentException.class)
+  @Test(expected = IllegalArgumentException.class)
   public void ajouteProjetNomNullTest() {
     projet3 = new Projet("p3", null, "Description4");
     projetListe.ajouterProjet(projet3);
   }
 
-  @Test (expected = IllegalArgumentException.class)
+  @Test(expected = IllegalArgumentException.class)
   public void ajouteProjetNomVideTest() {
     projet3 = new Projet("p3", "", "Description4");
     projetListe.ajouterProjet(projet3);
   }
 
-  @Test (expected = IllegalArgumentException.class)
+  @Test(expected = IllegalArgumentException.class)
   public void ajouteProjetInvalideExitprojetTest() {
     projet3 = new Projet("p1", null, "Description4");
     projetListe.ajouterProjet(projet3);
@@ -88,6 +91,7 @@ public class ProjetImplTest {
   @Test
   public void getProjetListeVideTest() {
     ProjetImpl emptyList = new ProjetImpl();
-    Assert.assertTrue("Une nouvelle instance doit avoir une liste vide", emptyList.getProjets().isEmpty());
+    Assert.assertTrue("Une nouvelle instance doit avoir une liste vide",
+        emptyList.getProjets().isEmpty());
   }
 }

@@ -25,11 +25,9 @@ IntelliJ IDEA
 Objectifs de couverture:
 couverture de code >= 85 % selon l'énoncé
 
-
-Tests dédiés aux statistiques:
-
-
 Résultats de couverture de code (rapport + interprétation):
 
 
-Lien vers la documentation JaCoCo
+Tests dédiés aux statistiques:
+
+Lien vers la documentation JaCoCo:

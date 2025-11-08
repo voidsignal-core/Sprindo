@@ -27,7 +27,7 @@ public class StatSprint {
         System.out.println(Message.Stat.MSG_NB_TACHE + entreeSprint + " : "
             + calculNbTacheParSprint(contexte, entreeProjet, entreeSprint));
         System.out.println(Message.Stat.MSG_NB_DEV_ACTIF + entreeSprint + " : "
-                + calculNbDevActifParSprint(contexte, entreeProjet, entreeSprint) + "\n");
+            + calculNbDevActifParSprint(contexte, entreeProjet, entreeSprint) + "\n");
       }
     }
   }
