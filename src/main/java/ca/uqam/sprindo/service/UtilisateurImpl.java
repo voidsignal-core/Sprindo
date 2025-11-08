@@ -40,7 +40,7 @@ public class UtilisateurImpl {
    */
   public Utilisateur getUtilisateur(String nom) {
     if (nom == null || nom.trim().isEmpty()) {
-      throw new IllegalArgumentException("Le nom du projet ne peut pas être vide ou null.");
+      throw new IllegalArgumentException("Le nom ne peut pas être vide ou null.");
     }
     Utilisateur utilisateur = null;
 
