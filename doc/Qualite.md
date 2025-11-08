@@ -1,11 +1,11 @@
-## Qualité du code 
+# Qualité du code 
 
-# outils dʼanalyse statique
+## outils dʼanalyse statique
 Plugin: Maven Checkstyle
 Checkstyle(profil Google)
 IntelliJ IDEA
 
-# Configuration de Checkstyle
+## Configuration de Checkstyle
 1) Chemin de fichier de configuration dans le projet:
    config/checkstyle/google_checks.xml
 2) Intégration Maven
@@ -34,7 +34,7 @@ IntelliJ IDEA
    - setting-Tool-checkstyle, ajoute le fichier configuration
    - setting-Editor-code Style-Java-checkstyle configuration
 
-# Détail de lʼintégration de Checkstyle
+## Détail de lʼintégration de Checkstyle
 1) Commandes:
    mvn checkstyle:check         #varification
    mvn checkstyle:checkstyle    #Génerer le rapport html
@@ -45,7 +45,7 @@ IntelliJ IDEA
    Javadoc manquante:selon l'énoncé, cela n'est pas obligatoire pour ce projet.
    Noms de variables (AbbreviationAsWordInName): selon l'énoncé, il autorise cette violation.
 
-# captures dʼécran avant/après
+## Captures dʼécran avant/après
 violation de formatage
    ![Message_Avant](Image/Message_Avant.png)
    ![Message_Apres](Image/Message_Apres.png)
@@ -56,11 +56,11 @@ violation de nomer des variable
    ![SprindoController_Avant](Image/SprindoController_Avant.png)
    ![SprindoController_Apres](Image/SprindoController_Avant.png)
 
-# exemples de règles appliquées et corrections
+## Exemples de règles appliquées et corrections
 1. utilise la combinaison de touches pour formater le code pour la violation de formatage et la violation d'intentation
 2. utilise refactor pour renomer la violation de nomer des variable
 
-# lien vers la documentation Checkstyle(profil Google)
+## Lien vers la documentation Checkstyle(profil Google)
 config/checkstyle/google_checks.xml
 
     

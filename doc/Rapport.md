@@ -149,6 +149,15 @@ Voici le résultat des fonctionnalités en capture d'écran (visible sur la vers
 # Rapport - Sprint 2 pour G-PA-DI-D
 
 ## Courte introduction expliquant le contexte et les objectifs du sprint ;
+La section suivante contient le rapport sur le sprint 2 du projet Sprindo. Dans ce sprint, nous avons intégré
+plusieurs éléments importants pour un code en santé, mais n'avons pas beaucoup impacté la fonctionnalité. Cependant, 
+tout ce qui sera ajouté à l'avenir sera de meilleure qualité à cause des ajouts que nous avons faits lors de ce sprint.
+Notre objectif principal pour le sprint 2 a été d'améliorer la qualité du code présent et futur avec l'intégration 
+d'un outil de construction automatisée Maven, d'un outil de style Google Checks et de tests unitaires Junit venant de paire
+avec l'outil de mesure du Code Coverage Jacoco. Nous avons aussi utilisé GitLab plus rigoureusement, que ce soit par les
+noms de commits suivant une norme de style ou l'utilisation de branches pour aider à la fluidité du partage de code. 
+Une dernière petite chose que nous avons ajouté dans ce sprint est la fonctionnalité Statistiques, qui donne certaines
+statistiques pour aider la gestion pour les utilisateurs de Sprindo.
 
 ## Captures d'écran des tests JUnit
 
