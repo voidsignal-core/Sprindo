@@ -171,7 +171,96 @@ Jieying
 ## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
 
 ## Procédure d'exécution de notre construction logicielle Maven
-Sébastien
+
+Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'éxécution du projet 
+`Sprindo` à l'aide de `Maven`, conforme au exigences demandé pour le sprint 2.
+
+### 1. Compliation du projet
+
+Le projet suis l'arborescence standard Maven :
+
+```txt
+sprindo/
+├── pom.xml
+├── src/
+│   ├── main/java/ca/uqam/sprindo/...
+│   └── test/java/ca/uqam/sprindo/...
+└── doc/
+```
+
+Pour comiplier le projet :
+
+```bash
+mvn clean compile
+```
+
+### 2. Exécution des tests unitaires
+
+Les tests sont écrits avec `Junit` et placé dans `src/test/java`.
+
+Pour les exécuter :
+
+```bash
+mvn test
+```
+
+Les résultats des tests seront affichés dans la console.
+
+### 3. Analyse avec Checkstyle
+
+Le plugin `Checkstyle` est intégré dans `pom.xml` avec le profil Google.
+
+Pour lancer l'analyse, faite la commande suivante :
+
+```bash
+mvn checkstyle:checkstyle
+```
+
+Le rapport est généré dans `target/site/checkstyle.html`
+
+### 4. Couverture de code avec JaCoCo
+
+Le plugin jacoco-maven-plugin est configuré dans `pom.xml`.
+
+Pour générer le rapport de couverture :
+
+```bash
+mvn jacoco:report
+```
+
+Le rapport HTML est disponible dans `target/site/jacoco/index.html`.
+
+Il permet de visualiser les classes testées et les lignes couvertes.
+
+### 5. Création du fichier JAR
+
+Pour créer le fichier exécutable :
+```bash
+mvn package
+```
+Le fichier `.jar` est généré dans `target/`.
+
+### 6. Exécution du menu interactif
+
+Le point d'entré du programme st `Main.java`, qui propose un menu intéractif contentant les statistiques du sprint.
+
+Pour exécuter le programme, faite la commande suivante :
+
+```bash
+mvn exec:java
+```
+
+Si la commande ne fonctionne pas, il y a toutjours l'option suivante qui est de onfigurer IntelliJ pour utiliser Maven pour l'exécution.
+
+Pour pouvoir configurer IntelliJ pour utiliser Maven pour les tests, suivez l'étape suivante :
+
+- Aller dans le dossier suivant des paramettre : `File → Settings → Build, Execution, Deployment → Build Tools → Maven → Runner`
+- Cocher le  bouton `Delegate IDE build/run actions to Maven`
+
+Le menu permet d’accéder aux statistiques : nombre de sprints, utilisateurs, tâches, développeurs actifs, etc.
+
+Les statistiques sont dynamiques et mises à jour après chaque modification.
+
 
 ## Répartition des tâches et gestion dans JIRA
 Répartition des tâches et gestion dans JIRA
