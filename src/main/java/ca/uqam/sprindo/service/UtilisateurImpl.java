@@ -12,11 +12,12 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+
 public class UtilisateurImpl {
 
   //attribut d'instance
   private ArrayList<Utilisateur> utilisateurs = new ArrayList<>();
-      //liste des utilisateurs inscrits sur le site
+  //liste des utilisateurs inscrits sur le site
 
   /**
    * Ajouter un utilisateur
@@ -24,6 +25,9 @@ public class UtilisateurImpl {
    * @param utilisateur l'utilisateur à ajouter
    */
   public void ajouterUtilisateur(Utilisateur utilisateur) {
+    if (utilisateur == null) {
+      throw new IllegalArgumentException("L'utilisateur ne peut pas être null.");
+    }
     utilisateurs.add(utilisateur);
   }
 
@@ -35,6 +39,9 @@ public class UtilisateurImpl {
    * @return l'utilisateur trouvé (null si non trouvé)
    */
   public Utilisateur getUtilisateur(String nom) {
+    if (nom == null || nom.trim().isEmpty()) {
+      throw new IllegalArgumentException("Le nom du projet ne peut pas être vide ou null.");
+    }
     Utilisateur utilisateur = null;
 
     Iterator<Utilisateur> iterator = utilisateurs.iterator();
