@@ -146,5 +146,45 @@ de vos besoins.
 
 Voici le résultat des fonctionnalités en capture d'écran (visible sur la version PDF du rapport uniquement)
 
+# Rapport - Sprint 2 pour G-PA-DI-D
+
+## Courte introduction expliquant le contexte et les objectifs du sprint ;
+
+## Captures d'écran des tests JUnit
+
+## Rapport de couverture de code
+
+## Rapport Checkstyle
+Jieying
+
+## Synthèse et preuves du module de statistiques
+
+## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
+
+## Procédure d'exécution de notre construction logicielle Maven
+Sébastien
+
+## Répartition des tâches et gestion dans JIRA
+Répartition des tâches et gestion dans JIRA
+
+Il est à noter que pour la plupart des tâches, toutes les personnes de l'équipe ont mis l'épaule la roue. Les personnes 
+nommées ici et dans le Jira sont en fait les responsables de la tâche. Il n'est pas possible dans Jira d'assigner
+plusieurs personnes pour la version gratuite. Les responsables des tâches ont réquisitionné la plupart du temps 
+l'attention de l'équipe pour résoudre les problèmes. Notons aussi qu'au début du projet, pour des raisons inexpliquées, 
+Jeiying (PO) et Renaud (SM) ont perdu accès à Jira, rendant impossible pour eux la gestion de leur tâche et la ventilation 
+de leur propre tâche en sous-tâche. Comme le Jira était à remettre, nous avons continué de l'utiliser, mais avec deux 
+personnes en moins, ce qui fait que le travail était un peu moins organisé. Mais tout compte fait, nous estimons que la
+répartition des tâches effectuée était équitable.
+
+La répartition des tâches dans JIRA s'est faite selon les forces de chacun.
+
+#### Sébastien : 
+Implémentation et configuration de Maven, JUnit, CheckStyle et Jacoco, tests sur les modèles
+#### Jieying : 
+Terminer l'implémentation des exceptions, responsable des tests unitaires et particulièrement tests de ProjetImpl, les markdowns
+#### Renaud :
+La plus grande partie du rapport, tests de SprintImpl, correction des CheckStyle
+#### Charles :
+Maintien du Jira +DoR/DoD, fonction statistique, test statistique et test TacheImpl et UtilisateurImpl
 
 
