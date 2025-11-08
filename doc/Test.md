@@ -64,4 +64,4 @@ Comme pour l'exécution de notre application, chaque test a besoin d'un contexte
 
 
 ## Lien vers la documentation JaCoCo
-http://localhost:63342/sprindo/sprindo%20(1)/target/site/jacoco/index.html?_ijt=et07j92pelarmgl561je622gmh&_ij_reload=RELOAD_ON_SAVE
+target/site/jacoco/index.html 
