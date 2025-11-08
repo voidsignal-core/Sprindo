@@ -1,12 +1,12 @@
 # Build Maven
 
-# Outil de build 
+## Outil de build 
 L'outil de construction est Maven, qui permet:
 - Gérer les dépendances via pom.xml;
 - Ajouter les plugins;
 - Structurer le projet.
 
-Exigences pour le projet :
+#### Exigences pour le projet :
 - JDK 24+;
 - Maven 3.9.11 ou plus;
 - IntelliJ IDEA;
@@ -14,7 +14,7 @@ Exigences pour le projet :
   - Junit 4.13.2;
   - JaCoCo 0.8.12;
   - MojoHaus 3.1.0 ;
-  - Maven Checkstyle 3.3.0;
+  - Maven Checkstyle 3.3.0 (profil Google);
   - `Maven-site-plugin` 3.13.0.
 
 ## Structure du projet
