@@ -40,7 +40,7 @@ IntelliJ IDEA
    mvn checkstyle:checkstyle    #Génerer le rapport html
    chemin de rapport HTML(target/site/checkstyle.html)
 2) rapport généré:
-  ![rapport généré](Image/Rapport_généré.png)
+   ![rapport généré](Image/Rapport_généré.png)
 3) résolution des violations:
    Javadoc manquante:selon l'énoncé, cela n'est pas obligatoire pour ce projet.
    Noms de variables (AbbreviationAsWordInName): selon l'énoncé, il autorise cette violation.
