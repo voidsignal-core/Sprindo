@@ -1,67 +1,79 @@
 # Qualité du code 
 
-## outils dʼanalyse statique
-Plugin: Maven Checkstyle
-Checkstyle(profil Google)
-IntelliJ IDEA
+## Outils dʼanalyse statique
+- Maven 3.9.11 ou plus;
+- IntelliJ IDEA;
+- Maven Checkstyle 3.3.0 (profil Google);
+- `Maven-site-plugin` 3.13.0.
+
 
 ## Configuration de Checkstyle
 1) Chemin de fichier de configuration dans le projet:
    config/checkstyle/google_checks.xml
 2) Intégration Maven
    Dans le fichier pom.xml, ajoute le plugin:
+```
    <plugin>
-   <groupId>org.apache.maven.plugins</groupId>
-   <artifactId>maven-checkstyle-plugin</artifactId>
-   <version>3.3.0</version>
-   <executions>
-   <execution>
-   <id>validate</id>
-   <phase>validate</phase>
-   <goals>
-   <goal>check</goal>
-   </goals>
-   </execution>
-   </executions>
-   <configuration>
-   <configLocation>config/checkstyle/google_checks.xml</configLocation>
-   <encoding>UTF-8</encoding>
-   <consoleOutput>true</consoleOutput>
-   <failsOnError>true</failsOnError>
-   </configuration>
-   </plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.3.0</version>
+        <executions>
+          <execution>
+            <id>validate</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <configLocation>config/checkstyle/google_checks.xml</configLocation>
+          <encoding>UTF-8</encoding>
+          <consoleOutput>true</consoleOutput>
+          <failsOnError>true</failsOnError>
+        </configuration>
+      </plugin>
+   ```
+
 3) Configuration IDE
-   - setting-Tool-checkstyle, ajoute le fichier configuration
-   - setting-Editor-code Style-Java-checkstyle configuration
+   - Settings>Tool>Checkstyle, ajouter le fichier configuration
+   - Settings>Editor>Code Style>Java>Scheme's configuration>Import Scheme>Checkstyle configuration, ajouter le fichier configuration
 
 ## Détail de lʼintégration de Checkstyle
-1) Commandes:
-   mvn checkstyle:check         #varification
-   mvn checkstyle:checkstyle    #Génerer le rapport html
-   chemin de rapport HTML(target/site/checkstyle.html)
-2) rapport généré:
-   ![rapport généré](Image/Rapport_généré.png)
-3) résolution des violations:
-   Javadoc manquante:selon l'énoncé, cela n'est pas obligatoire pour ce projet.
-   Noms de variables (AbbreviationAsWordInName): selon l'énoncé, il autorise cette violation.
+#### Commandes
+   - `mvn checkstyle:check`         #varification
+   - `mvn checkstyle:checkstyle`    #Génerer le rapport html
+   - Chemin de rapport HTML : `target/site/checkstyle.html`
+#### Rapport généré
+   ![rapport généré](Image/Rapport_genere.png)
+#### Résolution des violations
+Les violations ont été traitées, excepté sur ces points :
+   - Javadoc manquante: selon l'énoncé, cela n'est pas obligatoire pour ce projet.
+   - Noms de variables (AbbreviationAsWordInName): l'énoncé autorise cette violation.
 
 ## Captures dʼécran avant/après
-violation de formatage
+### Violation de formatage
+#### Avant:
    ![Message_Avant](Image/Message_Avant.png)
+#### Après:
    ![Message_Apres](Image/Message_Apres.png)
-violation d'intentation
+### Violation d'intentation
+#### Avant:
    ![ProjetImpl_Avant](Image/ProjetImpl_Avant.png)
+#### Après:
    ![ProjetImpl_Apres](Image/ProjetImpl_Apres.png)
-violation de nomer des variable
+### Violation sur le nommage des variables
+#### Avant:
    ![SprindoController_Avant](Image/SprindoController_Avant.png)
-   ![SprindoController_Apres](Image/SprindoController_Avant.png)
+#### Après:
+   ![SprindoController_Apres](Image/SprindoController_Apres.png)
 
 ## Exemples de règles appliquées et corrections
-1. utilise la combinaison de touches pour formater le code pour la violation de formatage et la violation d'intentation
-2. utilise refactor pour renomer la violation de nomer des variable
+1. Utilisation de la combinaison de touches pour formater le code (combinaison variable selon l'OS) pour la violation de formatage et la violation d'intentation applique en effet le Checkstyle de Google (voir capture d'écran). Par exemple, l'indentation et les retours à la ligne ont été effectivement ajustés.
+2. Utilisation de la fonction `Refactor` pour renommer les variables. Certains noms ont été corrigé, par exemple `getId()` au lieu de `getID()`, mais la plupart des avertissements à ce chapitre ont été ignoré.
 
-## Lien vers la documentation Checkstyle(profil Google)
-config/checkstyle/google_checks.xml
+## Lien vers la documentation Checkstyle (profil Google)
+`config/checkstyle/google_checks.xml`
 
     
    

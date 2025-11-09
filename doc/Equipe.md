@@ -9,6 +9,17 @@
 
 ## Composition de l'équipe
 
+#### (Sprint2)
+
+| Nom                     | Rôle          | Contact                                    |
+|-------------------------|---------------|--------------------------------------------|
+| Sébastien Kenny Merilan | Développeur   | <merilan.sebastien_kenny@courrier.uqam.ca> |
+| Charles Roy             | Développeur   | <roy.charles.3@courrier.uqam.ca>           |
+| Jieying Huang           | Product Owner | <huang.jieying@courrier.uqam.ca>           |
+| Renaud Campbell         | Scrum master  | <campbell.renaud@courrier.uqam.ca>         |
+
+#### (Sprint 1)
+
 | Nom                     | Rôle          | Contact                                    |
 |-------------------------|---------------|--------------------------------------------|
 | Sébastien Kenny Merilan | Product Owner | <merilan.sebastien_kenny@courrier.uqam.ca> |
@@ -37,7 +48,8 @@
 
 Planification et suivi
 
-- Outil de gestion : Jira, ne fonctionne pas pour deux membres, donc chacun prend des notes et communication fréquente
+- Outil de gestion : Jira, ne fonctionne pas pour deux membres, donc chacun prend des notes et
+  communication fréquente
 - Mise à jour des tâches : Hebdomadaire minimum
 
 Développement
@@ -48,14 +60,16 @@ Développement
 - Checkstyle : Google Checks
 - Construction automatisée : Maven
 - Tests unitaires : Librairie Java Junit
-- Branches (Minimum) : une branche par personne, plus une branche intermédiaire entre les programmeurs et le main
+- Branches (Minimum) : une branche par personne, plus une branche intermédiaire entre les
+  programmeurs et le main
 - Code review : Recommandé
 - Standards : Voir Style.md
 
 ### Objectifs de l'équipe
 
 - Sprint 1 : Remettre un premier jet de Sprindo au client
-- Sprint 2 : Intégration de Maven, Jacoco, Checkstyle, tests unitaires et léger ajout à la fonctionnalité
+- Sprint 2 : Intégration de Maven, Jacoco, Checkstyle, tests unitaires et léger ajout à la
+  fonctionnalité
 - Sprint 3 : Inconnu
 - Objectif global : Rendre un logicel Sprindo de meilleure qualité
 

@@ -1,3 +1,142 @@
+# Rapport - Sprint 2 pour G-PA-DI-D
+
+## Courte introduction expliquant le contexte et les objectifs du sprint ;
+La section suivante contient le rapport sur le sprint 2 du projet Sprindo. Dans ce sprint, nous avons intégré
+plusieurs éléments importants pour un code en santé, mais n'avons pas beaucoup développé la fonctionnalité. Cependant,
+tout ce qui sera ajouté à l'avenir sera de meilleure qualité à cause des ajouts que nous avons faits lors de ce sprint.
+Notre objectif principal pour le sprint 2 a été d'améliorer la qualité du code présent et futur avec l'intégration
+d'un outil de construction automatisée Maven, d'un outil de style Google Checkstyle et de tests unitaires JUnit venant de paire
+avec l'outil de mesure du Code Coverage JaCoCo. Nous avons aussi utilisé GitLab plus rigoureusement, que ce soit par les
+noms de commits suivant une norme de style ou l'utilisation de branches pour aider à la fluidité du partage de code.
+Une dernière petite chose que nous avons ajoutée dans ce sprint est la fonctionnalité Statistiques, qui donne certaines
+statistiques par projet donné et sprint donné.
+
+## Captures d'écran des tests JUnit
+//TODO : important de ne pas inclure d'accent dans le nom de fichier
+## Rapport de couverture de code
+//TODO
+## Rapport Checkstyle
+//TODO
+Jieying
+
+## Synthèse et preuves du module de statistiques
+//TODO
+## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
+//TODO
+## Procédure d'exécution de notre construction logicielle Maven
+
+Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'éxécution du projet
+`Sprindo` à l'aide de `Maven`, conforme aux exigences demandé pour le sprint 2.
+
+### 1. Compilation du projet
+
+Le projet suis l'arborescence standard Maven :
+
+```txt
+sprindo/
+├── pom.xml
+├── src/
+│   ├── main/java/ca/uqam/sprindo/...
+│   └── test/java/ca/uqam/sprindo/...
+└── doc/
+```
+
+Pour comiplier le projet :
+
+```bash
+mvn clean compile
+```
+
+### 2. Exécution des tests unitaires
+
+Les tests sont écrits avec `JUnit` et placé dans `src/test/java`.
+
+Pour les exécuter :
+
+```bash
+mvn test
+```
+
+Les résultats des tests seront affichés dans la console.
+
+### 3. Analyse avec Checkstyle
+
+Le plugin `Checkstyle` est intégré dans `pom.xml` avec le profil Google.
+
+Pour lancer l'analyse, faite la commande suivante :
+
+```bash
+mvn checkstyle:checkstyle
+```
+
+Le rapport est généré dans `target/site/checkstyle.html`
+
+### 4. Couverture de code avec JaCoCo
+
+Le plugin jacoco-maven-plugin est configuré dans `pom.xml`.
+
+Pour générer le rapport de couverture :
+
+```bash
+mvn jacoco:report
+```
+
+Le rapport HTML est disponible dans `target/site/jacoco/index.html`.
+
+Il permet de visualiser les classes testées et les lignes couvertes.
+
+### 5. Création du fichier JAR
+
+Pour créer le fichier exécutable :
+```bash
+mvn package
+```
+Le fichier `.jar` est généré dans `target/`.
+
+### 6. Exécution du menu interactif
+
+Le point d'entré du programme st `Main.java`, qui propose un menu intéractif contentant les statistiques du sprint.
+
+Pour exécuter le programme, faite la commande suivante :
+
+```bash
+mvn exec:exec
+```
+
+Si la commande ne fonctionne pas, il y a toujours l'option de configurer IntelliJ pour utiliser Maven à l'exécution selon les étapes suivantes :
+
+1) Aller dans le dossier suivant des paramettre : `File → Settings → Build, Execution, Deployment → Build Tools → Maven → Runner`
+2) Cocher le  bouton `Delegate IDE build/run actions to Maven`
+
+#### Note au sujet du module statistique
+Le menu permet d’accéder aux statistiques : nombre de sprints, utilisateurs, tâches, développeurs actifs, etc.
+
+Les statistiques sont dynamiques et mises à jour après chaque modification.
+
+
+## Répartition des tâches et gestion dans JIRA
+Répartition des tâches et gestion dans JIRA
+
+Il est à noter que pour la plupart des tâches, toutes les personnes de l'équipe ont mis l'épaule la roue. Les personnes
+nommées ici et dans le Jira sont en fait les responsables de la tâche. Il n'est pas possible dans Jira d'assigner
+plusieurs personnes pour la version gratuite. Les responsables des tâches ont réquisitionné la plupart du temps
+l'attention de l'équipe pour résoudre les problèmes. Notons aussi qu'au début du projet, pour des raisons inexpliquées,
+Jeiying (PO) et Renaud (SM) ont perdu accès à Jira, rendant impossible pour eux la gestion de leur tâche et la ventilation
+de leur propre tâche en sous-tâche. Comme le Jira était à remettre, nous avons continué de l'utiliser, mais avec deux
+personnes en moins, ce qui fait que le travail était un peu moins organisé. Mais tout compte fait, nous estimons que la
+répartition des tâches effectuée était équitable.
+
+La répartition des tâches dans JIRA s'est faite selon les forces de chacun.
+
+#### Sébastien :
+Implémentation et configuration de Maven, JUnit, CheckStyle et Jacoco, tests sur les modèles
+#### Jieying :
+Terminer l'implémentation des exceptions, responsable des tests unitaires et particulièrement tests de ProjetImpl, les markdowns
+#### Renaud :
+La plus grande partie du rapport, tests de SprintImpl, correction des CheckStyle
+#### Charles :
+Maintien du Jira +DoR/DoD, fonction statistique, test statistique et test TacheImpl et UtilisateurImpl
+
 # Rapport - Sprint 1 pour G-PA-DI-D
 
 ## Courte introduction expliquant le contexte et les objectifs du sprint ;
@@ -146,143 +285,6 @@ de vos besoins.
 
 Voici le résultat des fonctionnalités en capture d'écran (visible sur la version PDF du rapport uniquement)
 
-# Rapport - Sprint 2 pour G-PA-DI-D
 
-## Courte introduction expliquant le contexte et les objectifs du sprint ;
-La section suivante contient le rapport sur le sprint 2 du projet Sprindo. Dans ce sprint, nous avons intégré
-plusieurs éléments importants pour un code en santé, mais n'avons pas beaucoup impacté la fonctionnalité. Cependant, 
-tout ce qui sera ajouté à l'avenir sera de meilleure qualité à cause des ajouts que nous avons faits lors de ce sprint.
-Notre objectif principal pour le sprint 2 a été d'améliorer la qualité du code présent et futur avec l'intégration 
-d'un outil de construction automatisée Maven, d'un outil de style Google Checks et de tests unitaires Junit venant de paire
-avec l'outil de mesure du Code Coverage Jacoco. Nous avons aussi utilisé GitLab plus rigoureusement, que ce soit par les
-noms de commits suivant une norme de style ou l'utilisation de branches pour aider à la fluidité du partage de code. 
-Une dernière petite chose que nous avons ajouté dans ce sprint est la fonctionnalité Statistiques, qui donne certaines
-statistiques pour aider la gestion pour les utilisateurs de Sprindo.
-
-## Captures d'écran des tests JUnit
-
-## Rapport de couverture de code
-
-## Rapport Checkstyle
-Jieying
-
-## Synthèse et preuves du module de statistiques
-
-## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
-
-## Procédure d'exécution de notre construction logicielle Maven
-
-Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'éxécution du projet 
-`Sprindo` à l'aide de `Maven`, conforme au exigences demandé pour le sprint 2.
-
-### 1. Compliation du projet
-
-Le projet suis l'arborescence standard Maven :
-
-```txt
-sprindo/
-├── pom.xml
-├── src/
-│   ├── main/java/ca/uqam/sprindo/...
-│   └── test/java/ca/uqam/sprindo/...
-└── doc/
-```
-
-Pour comiplier le projet :
-
-```bash
-mvn clean compile
-```
-
-### 2. Exécution des tests unitaires
-
-Les tests sont écrits avec `Junit` et placé dans `src/test/java`.
-
-Pour les exécuter :
-
-```bash
-mvn test
-```
-
-Les résultats des tests seront affichés dans la console.
-
-### 3. Analyse avec Checkstyle
-
-Le plugin `Checkstyle` est intégré dans `pom.xml` avec le profil Google.
-
-Pour lancer l'analyse, faite la commande suivante :
-
-```bash
-mvn checkstyle:checkstyle
-```
-
-Le rapport est généré dans `target/site/checkstyle.html`
-
-### 4. Couverture de code avec JaCoCo
-
-Le plugin jacoco-maven-plugin est configuré dans `pom.xml`.
-
-Pour générer le rapport de couverture :
-
-```bash
-mvn jacoco:report
-```
-
-Le rapport HTML est disponible dans `target/site/jacoco/index.html`.
-
-Il permet de visualiser les classes testées et les lignes couvertes.
-
-### 5. Création du fichier JAR
-
-Pour créer le fichier exécutable :
-```bash
-mvn package
-```
-Le fichier `.jar` est généré dans `target/`.
-
-### 6. Exécution du menu interactif
-
-Le point d'entré du programme st `Main.java`, qui propose un menu intéractif contentant les statistiques du sprint.
-
-Pour exécuter le programme, faite la commande suivante :
-
-```bash
-mvn exec:java
-```
-
-Si la commande ne fonctionne pas, il y a toutjours l'option suivante qui est de onfigurer IntelliJ pour utiliser Maven pour l'exécution.
-
-Pour pouvoir configurer IntelliJ pour utiliser Maven pour les tests, suivez l'étape suivante :
-
-- Aller dans le dossier suivant des paramettre : `File → Settings → Build, Execution, Deployment → Build Tools → Maven → Runner`
-- Cocher le  bouton `Delegate IDE build/run actions to Maven`
-
-Le menu permet d’accéder aux statistiques : nombre de sprints, utilisateurs, tâches, développeurs actifs, etc.
-
-Les statistiques sont dynamiques et mises à jour après chaque modification.
-
-
-## Répartition des tâches et gestion dans JIRA
-Répartition des tâches et gestion dans JIRA
-
-Il est à noter que pour la plupart des tâches, toutes les personnes de l'équipe ont mis l'épaule la roue. Les personnes 
-nommées ici et dans le Jira sont en fait les responsables de la tâche. Il n'est pas possible dans Jira d'assigner
-plusieurs personnes pour la version gratuite. Les responsables des tâches ont réquisitionné la plupart du temps 
-l'attention de l'équipe pour résoudre les problèmes. Notons aussi qu'au début du projet, pour des raisons inexpliquées, 
-Jeiying (PO) et Renaud (SM) ont perdu accès à Jira, rendant impossible pour eux la gestion de leur tâche et la ventilation 
-de leur propre tâche en sous-tâche. Comme le Jira était à remettre, nous avons continué de l'utiliser, mais avec deux 
-personnes en moins, ce qui fait que le travail était un peu moins organisé. Mais tout compte fait, nous estimons que la
-répartition des tâches effectuée était équitable.
-
-La répartition des tâches dans JIRA s'est faite selon les forces de chacun.
-
-#### Sébastien : 
-Implémentation et configuration de Maven, JUnit, CheckStyle et Jacoco, tests sur les modèles
-#### Jieying : 
-Terminer l'implémentation des exceptions, responsable des tests unitaires et particulièrement tests de ProjetImpl, les markdowns
-#### Renaud :
-La plus grande partie du rapport, tests de SprintImpl, correction des CheckStyle
-#### Charles :
-Maintien du Jira +DoR/DoD, fonction statistique, test statistique et test TacheImpl et UtilisateurImpl
 
 
