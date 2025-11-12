@@ -71,6 +71,7 @@ Les violations ont été traitées, excepté sur ces points :
 ## Exemples de règles appliquées et corrections
 1. Utilisation de la combinaison de touches pour formater le code (combinaison variable selon l'OS) pour la violation de formatage et la violation d'intentation applique en effet le Checkstyle de Google (voir capture d'écran). Par exemple, l'indentation et les retours à la ligne ont été effectivement ajustés.
 2. Utilisation de la fonction `Refactor` pour renommer les variables. Certains noms ont été corrigés. Par exemple, nous avons remplacé la première lettre de noms de variables qui étaient majuscules. Nous avons remplacé cela par l'équivalent en minuscule. Sinon, la plupart des avertissements ont été ignoré.
+3. Pour le suivi de la qualité, nous avons consigné ailleurs que dans le `target` les rapports CheckStyle et JaCoco pour garder une trace dans le temps, `target` étant nettoyé à chaque `mvn clean`.
 
 ## Lien vers la documentation Checkstyle (profil Google)
 `config/checkstyle/google_checks.xml`
