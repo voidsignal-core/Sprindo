@@ -12,15 +12,67 @@ Une dernière petite chose que nous avons ajoutée dans ce sprint est la fonctio
 statistiques par projet donné et sprint donné.
 
 ## Captures d'écran des tests JUnit
-//TODO : important de ne pas inclure d'accent dans le nom de fichier
+Voici 4 captures d'écran couvrant la classe ProjetImplTest. Chacune des classes tests a été rédigée
+de la même façon. C'est donc un résumé de ce dont les tests unitaires intégré ont l'air.
+![TU_ProjetImpl1](Image/TU_ProjetImpl1.png)
+![TU_ProjetImpl2](Image/TU_ProjetImpl2.png)
+![TU_ProjetImpl3](Image/TU_ProjetImpl3.png)
+![TU_ProjetImpl4](Image/TU_ProjetImpl4.png)
+
+Voici les résultats des tests unitaires de cette classe, encore une fois, tous les résultats produits
+par chaque classe test se ressemblent.
+![ResultatsTestsProjetImpl](Image/ResultatsTestsProjetImpl.png)
+
+Finalement, pour montrer le bon fonctionnement du programme, voici le résulat de la commande mvn test, qui effectue les
+tests de toutes les classes Test d'un seul coup! Cette commande est aussi utile pour le Checkstyle, cela sera couvert 
+dans une autres section.
+![ResultatsCommandeMvnTest](Image/ResultatsCommandeMvnTest.png)
+
 ## Rapport de couverture de code
-//TODO
+Voici le rapport de couverture ce code.
+![RapportCouverture](Image/RapportCouverture.png)
+On a couvert tout ce qui a été possible pour nous dans les délais de ce sprint, c'est-à-dire, principalement tout des 
+classes model et service. Ce sont ces groupes de classes qui assurent que la fonctionnalité ne comporte pas d'erreur qui
+pourrait affecter les utilisateurs, c'était donc notre priorité de commencer par ceux-ci. Nous n'avons qu'un code coverage
+de 69%, car le reste des tests à effectuer est plus technique et nécessitent pour la plupart les mocks, concept pour 
+lequel plusieurs membres de l'équipe ne sont pas du tout à l'aise actuellement. Il est très probable, voire certain, qu'on
+augmente la couverture lors du sprint final du projet.
+
 ## Rapport Checkstyle
-//TODO
-Jieying
+Voici un résumé de ce qui a été traité dans le document qualite.md.
+
+### Résultats : 
+Après les corrections, il nous reste 73 avertissements et 0 erreur.
+La majorité de violations de ce projet sont qu'il manque la Javadoc.
+Il y a aussi 1 violation de codage et 5 abréviations de nommage. Selon les restrictions
+de ce sprint, ces sections ne sont pas à corriger.
+![Rapport_genere](Rapport_genere.png
+
+### Détails des corrections :
+La majorité de violations pour le code de ce projet étaient le problème de formatage, notre équipe les ont corrigé avec 
+la combinaison de touches pour formater le code afin de respecter le Checkstyle.
+Il y a aussi une variable qui a violé la convention de nommage d’une variable, on a donc utilisé le fonction ‘refactor’ 
+pour le changer son nom efficacement.
 
 ## Synthèse et preuves du module de statistiques
-//TODO
+Voici un parcourt d'un utilisateur dans le main qui démontre que la fonctionnalité statistique fonctionne.
+En bref, elle affiche le nombre de sprints et d'utilisateurs du projet choisi, puis l'utilisateur peut spécifier 
+un sprint pour savoir combien d'utilisateurs et de tâches ce sprint contient.
+![TestStat1](Image/TestStat1.png)
+![TestStat2](Image/TestStat2.png)
+![TestStat3](Image/TestStat3.png)
+![TestStat4](Image/TestStat4.png)
+![TestStat5](Image/TestStat5.png)
+![TestStat6](Image/TestStat6.png)
+![TestStat7](Image/TestStat7.png)
+![TestStat8](Image/TestStat8.png)
+![TestStat9](Image/TestStat9.png)
+![TestStat10](Image/TestStat10.png)
+Un point important qu'on peut remarquer dans cette dernière image est qu'un sprint ne peut n'avoir qu'un seul
+utilisateur associé. Plus haut, on ajoute Jieying et Charles à la tâche 1 du sprint 1. Comme Charles est ajouté en deuxième, il écrase
+Jieying et c'est pour cela que le programme indique que le sprint 1 n'a qu'un seul utilisateur associé. Si c'est la volonté
+du client, nous changerons le programme de sorte qu'une tâche puisse être associée à plusieurs utilisateurs.
+
 ## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
 //TODO
 ## Procédure d'exécution de notre construction logicielle Maven
