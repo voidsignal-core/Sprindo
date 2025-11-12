@@ -5,59 +5,48 @@ La section suivante contient le rapport sur le sprint 2 du projet Sprindo. Dans 
 plusieurs éléments importants pour un code en santé, mais n'avons pas beaucoup développé la fonctionnalité. Cependant,
 tout ce qui sera ajouté à l'avenir sera de meilleure qualité à cause des ajouts que nous avons faits lors de ce sprint.
 Notre objectif principal pour le sprint 2 a été d'améliorer la qualité du code présent et futur avec l'intégration
-d'un outil de construction automatisée Maven, d'un outil de style Google Checkstyle et de tests unitaires JUnit venant de paire
+d'un outil de construction automatisée Maven, d'un outil de style Google Checkstyle et de tests unitaires JUnit venant de pair
 avec l'outil de mesure du Code Coverage JaCoCo. Nous avons aussi utilisé GitLab plus rigoureusement, que ce soit par les
 noms de commits suivant une norme de style ou l'utilisation de branches pour aider à la fluidité du partage de code.
 Une dernière petite chose que nous avons ajoutée dans ce sprint est la fonctionnalité Statistiques, qui donne certaines
 statistiques par projet donné et sprint donné.
 
 ## Captures d'écran des tests JUnit
-Voici 4 captures d'écran couvrant la classe ProjetImplTest. Chacune des classes tests a été rédigée
-de la même façon. C'est donc un résumé de ce dont les tests unitaires intégré ont l'air.
+Chacune des classes tests a été rédigée de la même façon. Plutôt que de montrer ce que vous pouvez voir déjà, voici un exemple type de 4 captures d'écran couvrant la classe ProjetImplTest, représentatif des autres classes de tests.
 ![TU_ProjetImpl1](Image/TU_ProjetImpl1.png)
 ![TU_ProjetImpl2](Image/TU_ProjetImpl2.png)
 ![TU_ProjetImpl3](Image/TU_ProjetImpl3.png)
 ![TU_ProjetImpl4](Image/TU_ProjetImpl4.png)
 
-Voici les résultats des tests unitaires de cette classe, encore une fois, tous les résultats produits
-par chaque classe test se ressemblent.
+Et voici les résultats (tous positifs) des tests unitaires de cette classe.
 ![ResultatsTestsProjetImpl](Image/ResultatsTestsProjetImpl.png)
 
-Finalement, pour montrer le bon fonctionnement du programme, voici le résulat de la commande mvn test, qui effectue les
-tests de toutes les classes Test d'un seul coup! Cette commande est aussi utile pour le Checkstyle, cela sera couvert 
-dans une autres section.
+Finalement, pour montrer le bon fonctionnement du programme, voici le résultat de la commande `mvn test`, qui effectue les tests de toutes les classes de tests. Cette commande est aussi utile pour le Checkstyle, cela sera couvert dans une autre section.
 ![ResultatsCommandeMvnTest](Image/ResultatsCommandeMvnTest.png)
 
 ## Rapport de couverture de code
-Voici le rapport de couverture ce code.
+Voici le rapport de couverture de code JaCoco:
 ![RapportCouverture](Image/RapportCouverture.png)
-On a couvert tout ce qui a été possible pour nous dans les délais de ce sprint, c'est-à-dire, principalement tout des 
-classes model et service. Ce sont ces groupes de classes qui assurent que la fonctionnalité ne comporte pas d'erreur qui
-pourrait affecter les utilisateurs, c'était donc notre priorité de commencer par ceux-ci. Nous n'avons qu'un code coverage
-de 69%, car le reste des tests à effectuer est plus technique et nécessitent pour la plupart les mocks, concept pour 
-lequel plusieurs membres de l'équipe ne sont pas du tout à l'aise actuellement. Il est très probable, voire certain, qu'on
-augmente la couverture lors du sprint final du projet.
+On a couvert tout ce qui a été possible pour nous dans les délais de ce sprint, c'est-à-dire, principalement les classes de model et de service. Ce sont ces groupes de classes qui assurent la fonctionnalité. Des erreurs à ces endroits pourraient affecter les utilisateurs, c'était donc notre priorité de commencer par ceux-ci. Nous avons une couverture de 69%. Le reste des tests à effectuer est plus technique et nécessite pour la plupart les mocks, concept pour 
+lequel plusieurs membres de l'équipe ne sont pas du tout à l'aise actuellement. Nous constatons qu'il est encore possible d'augmenter la couverture pour de futurs sprints.
 
 ## Rapport Checkstyle
-Voici un résumé de ce qui a été traité dans le document qualite.md.
 
-### Résultats : 
+### Résultats :
 Après les corrections, il nous reste 73 avertissements et 0 erreur.
-La majorité de violations de ce projet sont qu'il manque la Javadoc.
+La majorité de violations de ce projet concerne la Javadoc manquante.
 Il y a aussi 1 violation de codage et 5 abréviations de nommage. Selon les restrictions
 de ce sprint, ces sections ne sont pas à corriger.
-![Rapport_genere](Rapport_genere.png
+![Rapport_genere](Image/Rapport_genere.png)
 
-### Détails des corrections :
-La majorité de violations pour le code de ce projet étaient le problème de formatage, notre équipe les ont corrigé avec 
-la combinaison de touches pour formater le code afin de respecter le Checkstyle.
-Il y a aussi une variable qui a violé la convention de nommage d’une variable, on a donc utilisé le fonction ‘refactor’ 
-pour le changer son nom efficacement.
+### Détails des corrections 
+La majorité de violations pour le code de ce projet était le problème de formatage. Ayant convenablement configuré Maven et les IDE au préalable, notre équipe les a corrigées avec la combinaison de touches pour formater le code.
+Il y a aussi des variables qui ont violé la convention de nommage. On a donc utilisé la fonction `Refactor` pour le changer efficacement.
 
 ## Synthèse et preuves du module de statistiques
-Voici un parcourt d'un utilisateur dans le main qui démontre que la fonctionnalité statistique fonctionne.
+Voici le parcours d'un utilisateur qui démontre que la fonctionnalité statistique répond aux objectifs.
 En bref, elle affiche le nombre de sprints et d'utilisateurs du projet choisi, puis l'utilisateur peut spécifier 
-un sprint pour savoir combien d'utilisateurs et de tâches ce sprint contient.
+un sprint pour savoir combien d'utilisateurs et de tâches ce sprint contient. Les premières captures d'écran ne concernent que l'entrée de données.
 ![TestStat1](Image/TestStat1.png)
 ![TestStat2](Image/TestStat2.png)
 ![TestStat3](Image/TestStat3.png)
@@ -77,8 +66,8 @@ du client, nous changerons le programme de sorte qu'une tâche puisse être asso
 //TODO
 ## Procédure d'exécution de notre construction logicielle Maven
 
-Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'éxécution du projet
-`Sprindo` à l'aide de `Maven`, conforme aux exigences demandé pour le sprint 2.
+Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'exécution du projet
+`Sprindo` à l'aide de `Maven`, conforme aux exigences demandées pour le sprint 2.
 
 ### 1. Compilation du projet
 
@@ -147,7 +136,7 @@ Le fichier `.jar` est généré dans `target/`.
 
 ### 6. Exécution du menu interactif
 
-Le point d'entré du programme st `Main.java`, qui propose un menu intéractif contentant les statistiques du sprint.
+Le point d'entrée du programme st `Main.java`, qui propose un menu interactif contentant les statistiques du sprint.
 
 Pour exécuter le programme, faite la commande suivante :
 
@@ -157,7 +146,7 @@ mvn exec:exec
 
 Si la commande ne fonctionne pas, il y a toujours l'option de configurer IntelliJ pour utiliser Maven à l'exécution selon les étapes suivantes :
 
-1) Aller dans le dossier suivant des paramettre : `File → Settings → Build, Execution, Deployment → Build Tools → Maven → Runner`
+1) Aller dans le dossier suivant des paramètre : `File → Settings → Build, Execution, Deployment → Build Tools → Maven → Runner`
 2) Cocher le  bouton `Delegate IDE build/run actions to Maven`
 
 #### Note au sujet du module statistique

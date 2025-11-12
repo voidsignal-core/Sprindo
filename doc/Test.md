@@ -27,7 +27,7 @@ src/test/java/ca/uqam/sprindo/
 ## Objectifs de couverture
 Selon l'énoncé, les 5 classes demandées pour les tests sont  `ProjetImpl.java`, `SprintImpl.java`, `TacheImpl.java`,`UtilisateurImpl.java`, `StatSprint.java`
 Des tests supplémentaires ont été déployés pour les modèles.
-La couverture de code vise 70 % pour les classes ci-nommées.
+La couverture de code qui est au-delà de 70 % pour les classes ci-nommées.
 
 ## Résultats de couverture de code (rapport + interprétation)
 #### Résultats de couverture
