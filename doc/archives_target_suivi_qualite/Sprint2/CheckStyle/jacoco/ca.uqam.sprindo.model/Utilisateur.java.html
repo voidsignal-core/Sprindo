@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Utilisateur.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sprindo</a> &gt; <a href="index.source.html" class="el_package">ca.uqam.sprindo.model</a> &gt; <span class="el_source">Utilisateur.java</span></div><h1>Utilisateur.java</h1><pre class="source lang-java linenums">/**
+ * Classe qui modèlise un Utilisateur.
+ *
+ * @author Charles Roy (ROYC08128807)
+ * @version 29 sept 2025
+ */
+
+package ca.uqam.sprindo.model;
+
+import java.util.Objects;
+
+public class Utilisateur {
+
+
+  //ATTRIBUTS D'INSTANCE
+  private String nom;
+  private String role;
+
+  //Constructeur
+
+  /**
+   * Constructeur d'un objet Utilisateur
+   *
+   * @param nom  Nom de l'utilisateur
+   * @param role Rôle de l'utilisateur
+   */
+<span class="fc" id="L27">  public Utilisateur(String nom, String role) {</span>
+<span class="fc" id="L28">    this.nom = nom;</span>
+<span class="fc" id="L29">    this.role = role;</span>
+<span class="fc" id="L30">  }</span>
+
+  //Getters
+
+  /**
+   * Permet d'obtenir le nom de l'utilisateur
+   *
+   * @return le nom de l'utilisateur
+   */
+  public String getNom() {
+<span class="fc" id="L40">    return nom;</span>
+  }
+
+  /**
+   * Permet de modifier le nom de l'utilisateur
+   *
+   * @param nom le nom de l'utilisateur
+   */
+  public void setNom(String nom) {
+<span class="fc" id="L49">    this.nom = nom;</span>
+<span class="fc" id="L50">  }</span>
+
+  //Setters
+
+  /**
+   * Permet d'obtenir le rôle de l'utilisateur
+   *
+   * @return le rôle de l'utilisateur
+   */
+  public String getRole() {
+<span class="fc" id="L60">    return role;</span>
+  }
+
+  /**
+   * Permet de modifier le rôle de l'utilisateur
+   *
+   * @param role le rôle de l'utilisateur
+   */
+  public void setRole(String role) {
+<span class="fc" id="L69">    this.role = role;</span>
+<span class="fc" id="L70">  }</span>
+
+  @Override
+  public String toString() {
+<span class="fc" id="L74">    return &quot;\nUtilisateur\n&quot; + &quot;───────────────\n&quot; + &quot;Nom          : &quot; + nom + &quot;\n&quot;</span>
+        + &quot;Rôle         : &quot; + role + &quot;\n&quot;;
+  }
+
+  @Override
+  public boolean equals(Object o) {
+<span class="fc bfc" id="L80" title="All 2 branches covered.">    if (!(o instanceof Utilisateur that)) {</span>
+<span class="fc" id="L81">      return false;</span>
+    }
+<span class="pc bpc" id="L83" title="1 of 4 branches missed.">    return Objects.equals(nom, that.nom) &amp;&amp; Objects.equals(role, that.role);</span>
+  }
+
+}
+
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

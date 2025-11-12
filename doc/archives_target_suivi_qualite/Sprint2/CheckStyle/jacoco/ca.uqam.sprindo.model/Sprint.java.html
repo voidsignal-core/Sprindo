@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Sprint.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sprindo</a> &gt; <a href="index.source.html" class="el_package">ca.uqam.sprindo.model</a> &gt; <span class="el_source">Sprint.java</span></div><h1>Sprint.java</h1><pre class="source lang-java linenums">package ca.uqam.sprindo.model;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class Sprint {
+
+  LocalDate debut;
+  LocalDate fin;
+  //Attributs d'instance
+  private String id;
+  private int numero;
+  private String objectif;
+  private final List&lt;Tache&gt; taches;
+
+  //Constructeur
+<span class="fc" id="L19">  public Sprint(String id, int numero, String objectif, LocalDate debut, LocalDate fin) {</span>
+<span class="fc" id="L20">    this.id = id;</span>
+<span class="fc" id="L21">    this.numero = numero;</span>
+<span class="fc" id="L22">    this.objectif = objectif;</span>
+<span class="fc" id="L23">    this.debut = debut;</span>
+<span class="fc" id="L24">    this.fin = fin;</span>
+<span class="fc" id="L25">    this.taches = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L26">  }</span>
+
+  //Getters
+  public String getId() {
+<span class="fc" id="L30">    return id;</span>
+  }
+
+  //Setters
+  public void setId(String id) {
+<span class="fc" id="L35">    this.id = id;</span>
+<span class="fc" id="L36">  }</span>
+
+  public int getNumero() {
+<span class="fc" id="L39">    return numero;</span>
+  }
+
+  public void setNumero(int numero) {
+<span class="fc" id="L43">    this.numero = numero;</span>
+<span class="fc" id="L44">  }</span>
+
+  public String getObjectif() {
+<span class="fc" id="L47">    return objectif;</span>
+  }
+
+  public void setObjectif(String objectif) {
+<span class="fc" id="L51">    this.objectif = objectif;</span>
+<span class="fc" id="L52">  }</span>
+
+  public LocalDate getDebut() {
+<span class="fc" id="L55">    return debut;</span>
+  }
+
+  public void setDebut(LocalDate debut) {
+<span class="fc" id="L59">    this.debut = debut;</span>
+<span class="fc" id="L60">  }</span>
+
+  public LocalDate getFin() {
+<span class="fc" id="L63">    return fin;</span>
+  }
+
+  public void setFin(LocalDate fin) {
+<span class="fc" id="L67">    this.fin = fin;</span>
+<span class="fc" id="L68">  }</span>
+
+  public List&lt;Tache&gt; getTaches() {
+<span class="fc" id="L71">    return taches;</span>
+  }
+
+  @Override
+  public String toString() {
+<span class="fc" id="L76">    return &quot;\n🏃 Sprint\n&quot; + &quot;───────────────\n&quot; + &quot;ID           : &quot; + id + &quot;\n&quot; + &quot;Numéro       : &quot;</span>
+        + numero + &quot;\n&quot; + &quot;Objectif     : &quot; + objectif + &quot;\n&quot; + &quot;Début        : &quot; + debut + &quot;\n&quot;
+        + &quot;Fin          : &quot; + fin + &quot;\n&quot;;
+  }
+
+
+  @Override
+  public boolean equals(Object o) {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">    if (this == o) {</span>
+<span class="fc" id="L85">      return true;</span>
+    }
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">    if (!(o instanceof Sprint sprint)) {</span>
+<span class="nc" id="L88">      return false;</span>
+    }
+<span class="pc bpc" id="L90" title="2 of 6 branches missed.">    return numero == sprint.numero &amp;&amp; Objects.equals(id, sprint.id) &amp;&amp; Objects.equals(objectif,</span>
+<span class="pc bpc" id="L91" title="2 of 4 branches missed.">        sprint.objectif) &amp;&amp; Objects.equals(debut, sprint.debut) &amp;&amp; Objects.equals(fin, sprint.fin)</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">        &amp;&amp; Objects.equals(taches, sprint.taches);</span>
+  }
+
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

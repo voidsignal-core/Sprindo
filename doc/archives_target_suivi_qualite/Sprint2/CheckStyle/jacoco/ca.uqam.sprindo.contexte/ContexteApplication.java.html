@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ContexteApplication.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sprindo</a> &gt; <a href="index.source.html" class="el_package">ca.uqam.sprindo.contexte</a> &gt; <span class="el_source">ContexteApplication.java</span></div><h1>ContexteApplication.java</h1><pre class="source lang-java linenums">package ca.uqam.sprindo.contexte;
+
+import ca.uqam.sprindo.service.ProjetImpl;
+import ca.uqam.sprindo.service.SprintImpl;
+import ca.uqam.sprindo.service.TacheImpl;
+import ca.uqam.sprindo.service.UtilisateurImpl;
+import ca.uqam.sprindo.view.SprindoVue;
+
+
+public class ContexteApplication {
+
+  private final ProjetImpl projetService;
+  private final SprintImpl sprintService;
+  private final UtilisateurImpl utilisateurService;
+  private final TacheImpl tacheService;
+  private final SprindoVue sprindoVue;
+
+<span class="fc" id="L18">  public ContexteApplication() {</span>
+<span class="fc" id="L19">    this.projetService = new ProjetImpl();</span>
+<span class="fc" id="L20">    this.utilisateurService = new UtilisateurImpl();</span>
+<span class="fc" id="L21">    this.sprintService = new SprintImpl(projetService);</span>
+<span class="fc" id="L22">    this.tacheService = new TacheImpl(projetService, sprintService);</span>
+<span class="fc" id="L23">    this.sprindoVue = new SprindoVue();</span>
+<span class="fc" id="L24">  }</span>
+
+  public ProjetImpl getProjetService() {
+<span class="fc" id="L27">    return projetService;</span>
+  }
+
+  public SprintImpl getSprintService() {
+<span class="fc" id="L31">    return sprintService;</span>
+  }
+
+  public UtilisateurImpl getUtilisateurService() {
+<span class="fc" id="L35">    return utilisateurService;</span>
+  }
+
+  public TacheImpl getTacheService() {
+<span class="fc" id="L39">    return tacheService;</span>
+  }
+
+  public SprindoVue getSprindoVue() {
+<span class="nc" id="L43">    return sprindoVue;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
