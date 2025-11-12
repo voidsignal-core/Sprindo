@@ -63,7 +63,37 @@ Jieying et c'est pour cela que le programme indique que le sprint 1 n'a qu'un se
 du client, nous changerons le programme de sorte qu'une tâche puisse être associée à plusieurs utilisateurs.
 
 ## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
-//TODO
+Cette section portera sur ce que chaque membre de notre équipe a apporté pendant ce sprint et comment a évolué le programme.
+
+#### Jieying, Project Owner (et développeuse)
+Jieying a tenu son rôle de PO en revérifiant à plusieurs reprises le document listant les ajouts à faire pendant ce sprint
+et en s'assurant que l'équipe n'oublie rien. Elle s'est aussi mise à la place du client pour réfléchir aux fonctionnalités
+importantes qui devraient être inclues dans la classe StatSprint. En tant que développeuse, Jieying a écrit le code de
+la classe ProjetImplTest, participé à l'intégration du Checkstyle, a aussi rédigé les documents Test.md et Qualite.md.
+#### Renaud, Scrum Master (et développeur)
+Renaud a joué le Scrum Master en animant les débuts de rencontres afin de savoir où en était chaque membre. Il ne s'est
+pas vraiment occupé de la gestion des échéances, comme chaque membre participait à la fixation des dates et se gérait.
+En tant que développeur, il a codé la classe ProjetImplTest, participé à l'intégration de Checkstyle, mis à jour le
+document Equipe.md et rédigé la majorité du rapport.
+#### Charles, Développeur
+Charles, bien qu'il n'aie pas de rôle autre que développeur, s'est occupé activement de la gestion de l'ordre du jour lors
+des rencontres et de la planification de la date de la prochaine rencontre. Il a codé les classes TacheImplTest,
+UtilisateurImplTest, StatSprint et StatSprintTest, s'est occupé de de la mise à jour du DoD et du DoR et s'est occupé
+de l'organisation de Jira et de transmettre les informations à ses collègues ayant perdu l'accès.
+#### Sébastien, Développeur
+Sébastien est le plus expérimenté en termes de gestion de version et de développement logiciel. Il s'est donc occupé de
+la migration du projet à Maven et de trouver les plugins pour le Checkstyle et Jacoco (et rétrograder le JDK à 21 pour
+permettre l'utilisation de Jacoco, qui est incompatible avec le 24). Il a aussi supervisé la gestion des branches dans
+Gitlab, codé les tests pour les classes modèles et rédigé le document Build.md.
+
+### Évolution du projet
+Le projet utilise désormais les tests unitaires pour s'assurer du fonctionnement des fonctionnalités et qu'elles ne
+régressent pas. Avec les tests vient Jacoco, un outil de mesure de la couverture de code, pour s'assurer que les tests
+couvrent tout. Checkstyle aussi a fait son entrée, pour assurer un style plus uniforme qu'une simple charte, cet outil
+vérifie lui-même le code et avertit lorsqu'il y a des entraves au style. Le tout a été facilité par Maven, un outil de
+gestion logiciel. Au niveau de la fonctionnalité, il n'y a que la fonction statistique qui a été ajoutée. Elle donne
+des statistiques sur un projet et ses sprints, pour donne plus d'options de gestion à l'utilisateur.
+
 ## Procédure d'exécution de notre construction logicielle Maven
 
 Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'exécution du projet
@@ -82,7 +112,7 @@ sprindo/
 └── doc/
 ```
 
-Pour comiplier le projet :
+Pour compiler le projet :
 
 ```bash
 mvn clean compile
