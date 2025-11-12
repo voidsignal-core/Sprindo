@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tache.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sprindo</a> &gt; <a href="index.source.html" class="el_package">ca.uqam.sprindo.model</a> &gt; <span class="el_source">Tache.java</span></div><h1>Tache.java</h1><pre class="source lang-java linenums">/**
+ * Classe qui modèlise une Tâche.
+ *
+ * @author Charles Roy (ROYC08128807)
+ * @version 29 sept 2025
+ */
+
+package ca.uqam.sprindo.model;
+
+import java.util.Objects;
+
+public class Tache {
+
+  //ATTRIBUTS D'INSTANCE
+  private String id;
+  private String titre;
+  private String description;
+  private String statut;
+  private String assigneA;
+
+  //Constructeur
+
+
+<span class="fc" id="L24">  public Tache(String id, String titre, String description, String statut, String assigneA) {</span>
+<span class="fc" id="L25">    this.id = id;</span>
+<span class="fc" id="L26">    this.titre = titre;</span>
+<span class="fc" id="L27">    this.description = description;</span>
+<span class="fc" id="L28">    this.statut = statut;</span>
+<span class="fc" id="L29">    this.assigneA = assigneA;</span>
+<span class="fc" id="L30">  }</span>
+
+  //Getters
+
+  public String getId() {
+<span class="fc" id="L35">    return id;</span>
+  }
+
+
+  public void setId(String id) {
+<span class="fc" id="L40">    this.id = id;</span>
+<span class="fc" id="L41">  }</span>
+
+
+  public String getTitre() {
+<span class="fc" id="L45">    return titre;</span>
+  }
+
+
+  public void setTitre(String titre) {
+<span class="fc" id="L50">    this.titre = titre;</span>
+<span class="fc" id="L51">  }</span>
+
+
+  public String getDescription() {
+<span class="fc" id="L55">    return description;</span>
+  }
+
+  //Setters
+
+
+  public void setDescription(String description) {
+<span class="fc" id="L62">    this.description = description;</span>
+<span class="fc" id="L63">  }</span>
+
+
+  public String getStatut() {
+<span class="fc" id="L67">    return statut;</span>
+  }
+
+
+  public void setStatut(String statut) {
+<span class="fc" id="L72">    this.statut = statut;</span>
+<span class="fc" id="L73">  }</span>
+
+
+  public String getAssigneA() {
+<span class="fc" id="L77">    return assigneA;</span>
+  }
+
+
+  public void setAssigneA(String assigneA) {
+<span class="fc" id="L82">    this.assigneA = assigneA;</span>
+<span class="fc" id="L83">  }</span>
+
+  @Override
+  public String toString() {
+<span class="fc" id="L87">    return &quot;\nTâche\n&quot; + &quot;───────────────\n&quot; + &quot;ID           : &quot; + id + &quot;\n&quot; + &quot;Titre        : &quot;</span>
+        + titre + &quot;\n&quot; + &quot;Description  : &quot; + description + &quot;\n&quot; + &quot;Statut       : &quot; + statut + &quot;\n&quot;
+        + &quot;Assignée à   : &quot; + assigneA + &quot;\n&quot;;
+  }
+
+  @Override
+  public boolean equals(Object o) {
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">    if (!(o instanceof Tache tache)) {</span>
+<span class="nc" id="L95">      return false;</span>
+    }
+<span class="pc bpc" id="L97" title="2 of 6 branches missed.">    return Objects.equals(id, tache.id) &amp;&amp; Objects.equals(titre, tache.titre) &amp;&amp; Objects.equals(</span>
+<span class="pc bpc" id="L98" title="2 of 4 branches missed.">        description, tache.description) &amp;&amp; Objects.equals(statut, tache.statut) &amp;&amp; Objects.equals(</span>
+        assigneA, tache.assigneA);
+  }
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

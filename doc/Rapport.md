@@ -1,3 +1,216 @@
+# Rapport - Sprint 2 pour G-PA-DI-D
+
+## Courte introduction expliquant le contexte et les objectifs du sprint ;
+La section suivante contient le rapport sur le sprint 2 du projet Sprindo. Dans ce sprint, nous avons intégré
+plusieurs éléments importants pour un code en santé, mais n'avons pas beaucoup développé la fonctionnalité. Cependant,
+tout ce qui sera ajouté à l'avenir sera de meilleure qualité à cause des ajouts que nous avons faits lors de ce sprint.
+Notre objectif principal pour le sprint 2 a été d'améliorer la qualité du code présent et futur avec l'intégration
+d'un outil de construction automatisée Maven, d'un outil de style Google Checkstyle et de tests unitaires JUnit venant de pair
+avec l'outil de mesure du Code Coverage JaCoCo. Nous avons aussi utilisé GitLab plus rigoureusement, que ce soit par les
+noms de commits suivant une norme de style ou l'utilisation de branches pour aider à la fluidité du partage de code.
+Une dernière petite chose que nous avons ajoutée dans ce sprint est la fonctionnalité Statistiques, qui donne certaines
+statistiques par projet donné et sprint donné.
+
+## Captures d'écran des tests JUnit
+Chacune des classes tests a été rédigée de la même façon. Plutôt que de montrer ce que vous pouvez voir déjà, voici un exemple type de 4 captures d'écran couvrant la classe ProjetImplTest, représentatif des autres classes de tests.
+![TU_ProjetImpl1](Image/TU_ProjetImpl1.png)
+![TU_ProjetImpl2](Image/TU_ProjetImpl2.png)
+![TU_ProjetImpl3](Image/TU_ProjetImpl3.png)
+![TU_ProjetImpl4](Image/TU_ProjetImpl4.png)
+
+Et voici les résultats (tous positifs) des tests unitaires de cette classe.
+![ResultatsTestsProjetImpl](Image/ResultatsTestsProjetImpl.png)
+
+Finalement, pour montrer le bon fonctionnement du programme, voici le résultat de la commande `mvn test`, qui effectue les tests de toutes les classes de tests. Cette commande est aussi utile pour le Checkstyle, cela sera couvert dans une autre section.
+![ResultatsCommandeMvnTest](Image/ResultatsCommandeMvnTest.png)
+
+## Rapport de couverture de code
+Voici le rapport de couverture de code JaCoco:
+![RapportCouverture](Image/RapportCouverture.png)
+On a couvert tout ce qui a été possible pour nous dans les délais de ce sprint, c'est-à-dire, principalement les classes de model et de service. Ce sont ces groupes de classes qui assurent la fonctionnalité. Des erreurs à ces endroits pourraient affecter les utilisateurs, c'était donc notre priorité de commencer par ceux-ci. Nous avons une couverture de 69%. Le reste des tests à effectuer est plus technique et nécessite pour la plupart les mocks, concept pour 
+lequel plusieurs membres de l'équipe ne sont pas du tout à l'aise actuellement. Nous constatons qu'il est encore possible d'augmenter la couverture pour de futurs sprints.
+
+## Rapport Checkstyle
+
+### Résultats :
+Après les corrections, il nous reste 73 avertissements et 0 erreur.
+La majorité de violations de ce projet concerne la Javadoc manquante.
+Il y a aussi 1 violation de codage et 5 abréviations de nommage. Selon les restrictions
+de ce sprint, ces sections ne sont pas à corriger.
+![Rapport_genere](Image/Rapport_genere.png)
+
+### Détails des corrections 
+La majorité de violations pour le code de ce projet était le problème de formatage. Ayant convenablement configuré Maven et les IDE au préalable, notre équipe les a corrigées avec la combinaison de touches pour formater le code.
+Il y a aussi des variables qui ont violé la convention de nommage. On a donc utilisé la fonction `Refactor` pour le changer efficacement.
+
+## Synthèse et preuves du module de statistiques
+Voici le parcours d'un utilisateur qui démontre que la fonctionnalité statistique répond aux objectifs.
+En bref, elle affiche le nombre de sprints et d'utilisateurs du projet choisi, puis l'utilisateur peut spécifier 
+un sprint pour savoir combien d'utilisateurs et de tâches ce sprint contient. Les premières captures d'écran ne concernent que l'entrée de données.
+![TestStat1](Image/TestStat1.png)
+![TestStat2](Image/TestStat2.png)
+![TestStat3](Image/TestStat3.png)
+![TestStat4](Image/TestStat4.png)
+![TestStat5](Image/TestStat5.png)
+![TestStat6](Image/TestStat6.png)
+![TestStat7](Image/TestStat7.png)
+![TestStat8](Image/TestStat8.png)
+![TestStat9](Image/TestStat9.png)
+![TestStat10](Image/TestStat10.png)
+Un point important qu'on peut remarquer dans cette dernière image est qu'un sprint ne peut n'avoir qu'un seul
+utilisateur associé. Plus haut, on ajoute Jieying et Charles à la tâche 1 du sprint 1. Comme Charles est ajouté en deuxième, il écrase
+Jieying et c'est pour cela que le programme indique que le sprint 1 n'a qu'un seul utilisateur associé. Si c'est la volonté
+du client, nous changerons le programme de sorte qu'une tâche puisse être associée à plusieurs utilisateurs.
+
+## Explication de l'intégration de Checkstyle, des tests unitaires, des statistiques de sprint et de la contribution de chaque membre
+Cette section portera sur le rôle de chaque membre de notre équipe dans le scrum et comment a évolué le programme.
+
+#### Jieying, Project Owner (et développeuse)
+Jieying a tenu son rôle de PO en revérifiant à plusieurs reprises l'énoncé, listant les ajouts à faire pendant ce sprint
+et en s'assurant que l'équipe n'oublie rien. Elle s'est aussi mise à la place du client pour réfléchir aux fonctionnalités
+importantes qui devraient être incluses dans la classe StatSprint. En tant que développeuse, Jieying a écrit le code de
+la classe ProjetImplTest, participé à l'intégration du Checkstyle, a aussi rédigé les documents Test.md et Qualite.md.
+#### Renaud, Scrum Master (et développeur)
+Renaud a joué le Scrum Master en animant les débuts de rencontres afin de savoir où en était chaque membre. Il ne s'est
+pas vraiment occupé de la gestion des échéances, comme chaque membre participait à la fixation des dates.
+En tant que développeur, il a codé la classe ProjetImplTest, participé à l'intégration de Checkstyle, mis à jour le
+document Equipe.md et rédigé la majorité du rapport.
+#### Charles, Développeur
+Charles, bien qu'il n'aie pas de rôle autre que développeur, s'est occupé activement de la gestion de l'ordre du jour lors
+des rencontres et de la planification de la date de la prochaine rencontre. Il a codé les classes TacheImplTest,
+UtilisateurImplTest, StatSprint et StatSprintTest, s'est occupé de la mise à jour du DoD et du DoR et s'est occupé
+de l'organisation de Jira et de transmettre les informations à ses collègues ayant perdu l'accès.
+#### Sébastien, Développeur
+Sébastien est le plus expérimenté en termes de gestion de version et de développement logiciel. Il s'est donc occupé de
+la migration du projet à Maven et de trouver les plugins pour le Checkstyle et Jacoco (et rétrograder le JDK à 21 pour
+permettre l'utilisation de Jacoco, qui est incompatible avec le 24). Il a aussi supervisé la gestion des branches dans
+Gitlab, codé les tests pour les classes model et rédigé le document Build.md.
+
+### Évolution du projet
+Le projet utilise désormais les tests unitaires pour s'assurer du fonctionnement des fonctionnalités et qu'elles ne
+régressent pas. Avec les tests vient JaCoCo, un outil de mesure de la couverture de code, pour s'assurer que les tests
+couvrent tout. Checkstyle aussi a fait son entrée, pour assurer un style plus uniforme qu'une simple charte. Le tout a été facilité par Maven, un outil de
+gestion logiciel. Au niveau de la fonctionnalité, il n'y a que la fonction statistique qui a été ajoutée. Elle donne
+des statistiques sur un projet et ses sprints, pour donne plus d'options de gestion à l'utilisateur.
+Toute cette évolution correspond aux objectifs qui ont été nommés spécifiquement par le SM et le PO.
+
+## Procédure d'exécution de notre construction logicielle Maven
+
+Cette section décrit les étapes nécessaires permettant la compilation, les tests, l'analyse et l'exécution du projet
+`Sprindo` à l'aide de `Maven`, conforme aux exigences demandées pour le sprint 2.
+
+### 1. Compilation du projet
+
+Le projet suis l'arborescence standard Maven :
+
+```txt
+sprindo/
+├── pom.xml
+├── src/
+│   ├── main/java/ca/uqam/sprindo/...
+│   └── test/java/ca/uqam/sprindo/...
+└── doc/
+```
+
+Pour compiler le projet :
+
+```bash
+mvn clean compile
+```
+
+### 2. Exécution des tests unitaires
+
+Les tests sont écrits avec `JUnit` et placé dans `src/test/java`.
+
+Pour les exécuter :
+
+```bash
+mvn test
+```
+
+Les résultats des tests seront affichés dans la console.
+
+### 3. Analyse avec Checkstyle
+
+Le plugin `Checkstyle` est intégré dans `pom.xml` avec le profil Google.
+
+Pour lancer l'analyse, faite la commande suivante :
+
+```bash
+mvn checkstyle:checkstyle
+```
+
+Le rapport est généré dans `target/site/checkstyle.html`
+
+### 4. Couverture de code avec JaCoCo
+
+Le plugin jacoco-maven-plugin est configuré dans `pom.xml`.
+
+Pour générer le rapport de couverture :
+
+```bash
+mvn jacoco:report
+```
+
+Le rapport HTML est disponible dans `target/site/jacoco/index.html`.
+
+Il permet de visualiser les classes testées et les lignes couvertes.
+
+### 5. Création du fichier JAR
+
+Pour créer le fichier exécutable :
+```bash
+mvn package
+```
+Le fichier `.jar` est généré dans `target/`.
+
+### 6. Exécution du menu interactif
+
+Le point d'entrée du programme st `Main.java`, qui propose un menu interactif contentant les statistiques du sprint.
+
+Pour exécuter le programme, faite la commande suivante :
+
+```bash
+mvn exec:exec
+```
+
+Si la commande ne fonctionne pas, il y a toujours l'option de configurer IntelliJ pour utiliser Maven à l'exécution selon les étapes suivantes :
+
+1) Aller dans le dossier suivant des paramètre : `File → Settings → Build, Execution, Deployment → Build Tools → Maven → Runner`
+2) Cocher le  bouton `Delegate IDE build/run actions to Maven`
+
+#### Note au sujet du module statistique
+Le menu permet d’accéder aux statistiques : nombre de sprints, utilisateurs, tâches, développeurs actifs, etc.
+
+Les statistiques sont dynamiques et mises à jour après chaque modification.
+
+
+## Répartition des tâches et gestion dans JIRA
+Répartition des tâches et gestion dans JIRA
+
+Il est à noter que pour la plupart des tâches, toutes les personnes de l'équipe ont mis l'épaule la roue. Les personnes
+nommées ici et dans le Jira sont en fait les responsables de la tâche. Il n'est pas possible dans Jira d'assigner
+plusieurs personnes pour la version gratuite. Les responsables des tâches ont réquisitionné la plupart du temps
+l'attention de l'équipe pour résoudre les problèmes. Notons aussi qu'au début du projet, pour des raisons inexpliquées,
+Jeiying (PO) et Renaud (SM) ont perdu accès à Jira, rendant impossible pour eux la gestion de leur tâche et la ventilation
+de leur propre tâche en sous-tâche. Comme le Jira était à remettre, nous avons continué de l'utiliser, mais avec deux
+personnes en moins, ce qui fait que le travail était un peu moins organisé. Mais tout compte fait, nous estimons que la
+répartition des tâches effectuée était équitable.
+
+La répartition des tâches dans JIRA s'est faite selon les forces de chacun.
+
+#### Sébastien :
+Implémentation et configuration de Maven, JUnit, CheckStyle et Jacoco, tests sur les modèles
+#### Jieying :
+Terminer l'implémentation des exceptions, responsable des tests unitaires et particulièrement tests de ProjetImpl, les markdowns
+#### Renaud :
+La plus grande partie du rapport, tests de SprintImpl, correction des CheckStyle
+#### Charles :
+Maintien du Jira +DoR/DoD, fonction statistique, test statistique et test TacheImpl et UtilisateurImpl
+
+
+----
+
 # Rapport - Sprint 1 pour G-PA-DI-D
 
 ## Courte introduction expliquant le contexte et les objectifs du sprint ;
@@ -145,6 +358,7 @@ de vos besoins.
 ## Captures d’écran représentatives du bon fonctionnement de l’application
 
 Voici le résultat des fonctionnalités en capture d'écran (visible sur la version PDF du rapport uniquement)
+
 
 
 
