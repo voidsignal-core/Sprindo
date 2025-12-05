@@ -5,17 +5,34 @@ import ca.uqam.sprindo.model.Sprint;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-//Implémentation de la classe Sprint
+/**
+ * Classe qui implémente le sprint modélisé
+ *
+ * @author l'équipe G-PA-DI-D
+ * @version 5 déc, 2025
+ */
 public class SprintImpl {
+
 
   private ProjetImpl projet;
 
-  //constructeur
+  /**
+   * Constructeur de sprintImpl
+   *
+   * @param projet  ProjetImpl lié à ce sprintImpl
+   *
+   */
   public SprintImpl(ProjetImpl projet) {
     this.projet = projet;
   }
 
-  //ajoute un sprint dans le array list du projet correspondant
+  /**
+   * Ajoute un sprint dans le arrayList du projet correspondant
+   *
+   * @param projetId  ID du projet où le sprint va être ajouté
+   * @param s         sprint à ajouter à ce projet
+   *
+   */
   public void ajouterSprint(String projetId, Sprint s) {
     Projet projetTemps = projet.getProjet(projetId);
     if (projetTemps == null) {
@@ -24,15 +41,21 @@ public class SprintImpl {
     if (s == null) {
       throw new IllegalArgumentException("Le sprint ne peut pas être null.");
     }
-
     if (s.getId() == null || s.getId().trim().isEmpty()) {
       throw new IllegalArgumentException("L'ID du sprint ne peut pas être vide ou null.");
     }
-
     projetTemps.getSprints().add(s);
   }
 
-  //renvoie le sprint demandé en paramètre se situant dans le projet aussi en paramètre
+  /**
+   * renvoie le sprint demandé en paramètre se situant dans
+   * le projet spécifié en paramètre
+   *
+   * @param projetId  ID du projet
+   * @param sprintId  ID du sprint
+   * @return le sprint trouvé
+   *
+   */
   public Sprint getSprint(String projetId, String sprintId) {
     Projet projetTemps = projet.getProjet(projetId);
     if (projetTemps == null) {
@@ -49,7 +72,13 @@ public class SprintImpl {
     throw new NoSuchElementException("Sprint introuvable pour l'ID : " + sprintId);
   }
 
-  //retourne une liste de sprint contenant tous le contenu
+  /**
+   * retourne une liste de sprint contenus dans un certain projet
+   *
+   * @param projetId  ID du projet
+   * @return la liste de sprints du projet
+   *
+   */
   public List<Sprint> getSprintsParProjet(String projetId) {
     Projet projetTemps = projet.getProjet(projetId);
     if (projetTemps == null) {
