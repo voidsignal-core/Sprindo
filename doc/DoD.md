@@ -1,3 +1,109 @@
+
+
+
+
+
+
+Test d'intégration : exemple? Jacoco regarde les test d'intégration?
+
+Test intégration : fonction dans une fonction (que ce soit dans une meme classe ou une classe différente)
+Jacoco : je peux exclure IT pour la phase test... meme chose poure le surefire
+Il faut nous déterminer quels tests sont un IT et autre Test
+--elle est supposée de nous donner des exemple de test d'intégration
+
+Les mock et les test d'intégrations sont difficiles à trouver dans notre projet.
+Certain intégration sont fait avec des mock
+
+Jacoco : on eclut les mock...et le 90% c'Est pour TOUS LES TESTS!! en moyenne. :)
+
+selon fred, intergration-test est une phase qui existe dans maven... et tu ne peux pas juste créer des phases random de meme
+
+ignorer les erreurs
+
+=================QUESTION TP==================
+
+Le correcteur va pas regarder les trucs manqué pour le sprint 2
+
+Pour les test d'intégration, qu'est-ce qu'il faut tester exactement pour les test d'intégration? Parce qu'il me semble comprendre qu'avec les tests d'intérgration, on ne teste pas tout... mais seulement certaines parties essentielles. Ce serait quoi, ces classes, quelles interactions?
+
+DOCUMENTATION : JAVADOC
+
+PAGES : pour récupérer les artifacts : qui sont généré dans le stage test
+à la fin du stadge il faut utiliser la bonne commande pour les sauvegarder
+articfats :
+Il faut dire "need"
+
+Il faut faire clean à la fin - ou on sauvegarde au fur et à mesure ===> c'est mieux à la fin, en fait.
+
+-------------------
+
+Construction = JAR
+
+-------------------
+
+Jacoco : on peut faire un seul stage rapport : rapports-tests  -  rapports-couverture
+AH! on est pas oubligé d'utiliser Jacoco pour test d'intégration
+
+Intégration : quand on s'arette ? tant que 90% est là, c'est bon... meme si tu en as juste 1 ou deux c'est chill...
+Pas besoin des Mock...
+
+Javadoc : pas besoin, on peut garder le Warning... on focus CI-CD
+
+screen shot pour ces confirgurations (point 4) --Réajouter Saida et correcteur
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Définition de Terminé (Definition of Done - DoD)
+### SPRINT 3
+
+# DoD (Definition of Done)
+
+- [x] Pipeline CI/CD exécuté sans erreur
+- [x] Tous les jobs du pipeline implémentés et fonctionnels
+- [x] Parallélisme conforme
+- [x] Plugins Maven configurés et exécutés correctement
+- [x] Analyses statiques sans anomalies majeures
+- [x] Tests unitaires > 90 % de couverture
+- [x] Tests d’intégration exécutés
+- [x] Rapport de mutation généré
+- [x] JavaDoc générée + publiée sur GitLab Pages
+- [x] JAR final produit
+- [x] Branch main protégée
+- [x] Déclencheurs CI fonctionnels
+- [x] README-CI.md complet et conforme
+- [x] tests.md présent avec stratégie + résultats
+- [x] Accès enseignants vérifié
+- [x] Contributions-Sprint3.md complété
+- [x] Tous les membres de l’équipe ont validé la livraison
+
+
+
+
+
+
+
 # Définition de Terminé (Definition of Done - DoD)
 ### SPRINT 2 
 

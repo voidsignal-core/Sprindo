@@ -9,6 +9,15 @@
 
 ## Composition de l'équipe
 
+#### (Sprint3)
+
+| Nom                     | Rôle          | Contact                                    |
+|-------------------------|---------------|--------------------------------------------|
+| Sébastien Kenny Merilan | Développeur   | <merilan.sebastien_kenny@courrier.uqam.ca> |
+| Charles Roy             | Product Owner  | <roy.charles.3@courrier.uqam.ca>           |
+| Jieying Huang           | Scrum master  | <huang.jieying@courrier.uqam.ca>           |
+| Renaud Campbell         | Développeur | <campbell.renaud@courrier.uqam.ca>  
+
 #### (Sprint2)
 
 | Nom                     | Rôle          | Contact                                    |
@@ -70,10 +79,10 @@ Développement
 - Sprint 1 : Remettre un premier jet de Sprindo au client
 - Sprint 2 : Intégration de Maven, Jacoco, Checkstyle, tests unitaires et léger ajout à la
   fonctionnalité
-- Sprint 3 : Inconnu
+- Sprint 3 : Intégration de tests de mutation, tests d'intégration et pipeline CI/CD
 - Objectif global : Rendre un logicel Sprindo de meilleure qualité
 
 ---
-**Charte approuvée par tous les membres le** : 05 novembre 2025
+**Charte approuvée par tous les membres le** : 05 décembre 2025
 
 **Signatures** : Renaud Campbell, Charles Roy, Jeiying Huang, Sébastien Kenny Mérilan

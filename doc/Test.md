@@ -1,4 +1,8 @@
-# Test et couverture de code
+
+
+---
+
+# Sprint 2 - Test et couverture de code
 
 ## Stratégie de test
 Test statique (checkstyle): identifier les problèmes reliés au style du code

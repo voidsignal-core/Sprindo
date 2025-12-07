@@ -3,6 +3,19 @@ package ca.uqam.sprindo.model;
 import org.junit.Assert;
 import org.junit.Test;
 
+/**
+ * Classe de test JUnit pour la classe {@link Tache}.
+ * Cette classe vérifie les fonctionnalités principales d'une tâche,
+ * notamment :
+ * la bonne initialisation via le constructeur ;
+ * le fonctionnement des getters ;
+ * la mise à jour correcte des valeurs via les setters ;
+ * le format retourné par la méthode {@code toString()} ;
+ * le comportement attendu de la méthode {@code equals(Object)} dans
+ *       différents cas (objets identiques, null, différents, autre type).
+ *
+ * @see Tache
+ */
 public class TacheTest {
 
   private static final String ID = "ID";
@@ -25,6 +38,11 @@ public class TacheTest {
       "Statut       : " + STATUS + "\n" +
       "Assignée à   : " + ASSIGNEA + "\n";
 
+  /**
+   * Vérifie que le constructeur initialise correctement tous les attributs
+   * d’une {@link Tache}, et que les getters renvoient bien les valeurs
+   * transmises lors de la création.
+   */
   @Test
   public void testConstructeurEtGetters() {
     Tache t = new Tache(ID, TITRE, DESC, STATUS, ASSIGNEA);
@@ -36,6 +54,11 @@ public class TacheTest {
     Assert.assertEquals(ASSIGNEA, t.getAssigneA());
   }
 
+  /**
+   * Vérifie que les setters modifient correctement tous les attributs
+   * ({@code id}, {@code titre}, {@code description}, {@code statut},
+   * {@code assigneA}) d’une instance de {@link Tache}.
+   */
   @Test
   public void testSetters() {
     Tache t = new Tache(ID, TITRE, DESC, STATUS, ASSIGNEA);
@@ -53,6 +76,11 @@ public class TacheTest {
     Assert.assertEquals(SETASSIGNEA, t.getAssigneA());
   }
 
+  /**
+   * Vérifie que la méthode {@code toString()} retourne exactement la chaîne
+   * de caractères attendue, conformément au format défini pour l’affichage
+   * d’une tâche.
+   */
   @Test
   public void testToString() {
     Tache t = new Tache(ID, TITRE, DESC, STATUS, ASSIGNEA);
@@ -60,6 +88,13 @@ public class TacheTest {
     Assert.assertEquals(STRINGATTENDU, t.toString());
   }
 
+  /**
+   * Vérifie le comportement de la méthode {@code equals(Object)} :
+   *deux tâches identiques doivent être considérées comme égales ;
+   *une tâche comparée à {@code null} doit retourner {@code false} ;
+   *deux tâches différentes doivent retourner {@code false} ;
+   *la comparaison avec un objet d’un autre type doit également retourner {@code false}.
+   */
   @Test
   public void testEquals() {
     Tache t1 = new Tache(ID, TITRE, DESC, STATUS, ASSIGNEA);

@@ -11,6 +11,9 @@ public class UtilisateurImplTest {
   private Utilisateur u;
   private Utilisateur v;
 
+  /**
+   * Objets utilisés pour les tests
+   */
   @Before
   public void amorcage() {
     ui = new UtilisateurImpl();
@@ -18,12 +21,17 @@ public class UtilisateurImplTest {
     v = new Utilisateur("Kev", "roleKev");
   }
 
-  //ajouterUtilisateur
+  /**
+   * Regarde le cas null du paramètre
+   */
   @Test(expected = IllegalArgumentException.class)
   public void ajouterUtilisateurTestNull() {
     ui.ajouterUtilisateur(null);
   }
 
+  /**
+   * Teste la fonction.
+   */
   @Test
   public void ajouterUtilisateurTestAjout() {
     ui.ajouterUtilisateur(u);
@@ -32,17 +40,25 @@ public class UtilisateurImplTest {
         ui.getUtilisateurs().contains(u));
   }
 
-  //getUtilisateur
+  /**
+   * Regarde le cas null du paramètre
+   */
   @Test(expected = IllegalArgumentException.class)
   public void getUtilisateurTestNull() {
     ui.getUtilisateur(null);
   }
 
+  /**
+   * Regarde le cas vide du paramètre
+   */
   @Test(expected = IllegalArgumentException.class)
   public void getUtilisateurTestVide() {
     ui.getUtilisateur("");
   }
 
+  /**
+   * Teste la fonction - cas trouvé.
+   */
   @Test
   public void getUtilisateurTestTrouvable() {
     ui.ajouterUtilisateur(u);
@@ -50,6 +66,9 @@ public class UtilisateurImplTest {
     Assert.assertEquals("l'utilisateur n'a pas été trouvé", u, ui.getUtilisateur("Pathfinder"));
   }
 
+  /**
+   * Teste la fonction - cas introuvable.
+   */
   @Test
   public void getUtilisateurTestIntrouvable() {
     ui.ajouterUtilisateur(v);
@@ -58,6 +77,9 @@ public class UtilisateurImplTest {
         ui.getUtilisateur("Pathfinder"));
   }
 
+  /**
+   * Teste la fonction.
+   */
   @Test
   public void getUtilisateursTest() {
     Assert.assertEquals("La liste des utilisateurs est différente de la liste retournée",
