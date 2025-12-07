@@ -4,6 +4,14 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+/**
+ * Classe de test JUnit pour la classe {@link Projet}.
+ * Elle vérifie :
+ * la construction d'un projet et l'accès à ses attributs ;
+ * le fonctionnement des setters ;
+ * le format de la méthode {@code toString() } ;
+ * la bonne implémentation de la méthode {@code equals(Object)} dans différents cas.
+ */
 public class ProjetTest {
 
   private static final String ID = "1";
@@ -24,6 +32,11 @@ public class ProjetTest {
   private Projet p2;
   private Projet p3;
 
+  /**
+   * Initialise 3 objets {@link Projet} avant chaque test.
+   * p1 et p2 ont les mêmes valeurs afin de tester l'égalité,
+   * tandis que p3 possède des valeurs différentes.
+   */
   @Before
   public void setUp() {
     p1 = new Projet(ID, NOM, DESC);
@@ -31,6 +44,10 @@ public class ProjetTest {
     p3 = new Projet(SETID, SETNOM, SETDESC);
   }
 
+  /**
+   * Vérifie que le constructeur initialise correctement les attributs
+   * et que les getters retournent les valeurs attendues.
+   */
   @Test
   public void testConstructeurEtGetters() {
     Projet p = new Projet(ID, NOM, DESC);
@@ -40,6 +57,10 @@ public class ProjetTest {
     Assert.assertEquals(DESC, p.getDescription());
   }
 
+  /**
+   * Vérifie que la liste des sprints est correctement initialisée
+   * et qu'elle est vide lors de la création d'un nouveau projet.
+   */
   @Test
   public void testListeSprintInitiale() {
     Projet p = new Projet(ID, NOM, DESC);
@@ -48,6 +69,10 @@ public class ProjetTest {
     Assert.assertTrue(p.getSprints().isEmpty());
   }
 
+  /**
+   * Vérifie que les setters modifient correctement les attributs
+   * {@code id}, {@code nom} et {@code description}.
+   */
   @Test
   public void testSetters() {
     Projet p = new Projet(ID, NOM, DESC);
@@ -61,6 +86,10 @@ public class ProjetTest {
     Assert.assertEquals(SETDESC, p.getDescription());
   }
 
+  /**
+   * Vérifie que la méthode {@code toString()} retourne une chaîne
+   * correspondant exactement au format attendu.
+   */
   @Test
   public void testToString() {
     Projet p = new Projet(ID, NOM, DESC);
@@ -68,21 +97,37 @@ public class ProjetTest {
     Assert.assertEquals(STRINGATTENDU, p.toString());
   }
 
+  /**
+   * Vérifie que deux objets {@link Projet} ayant les mêmes valeurs
+   * sont considérés comme égaux par la méthode {@code equals(Object)}.
+   */
   @Test
   public void testEqualsAvecObjetIdentique() {
     Assert.assertEquals(p1, p2);
   }
 
+  /**
+   * Vérifie que deux projets aux valeurs différentes ne sont
+   * pas considérés comme égaux.
+   */
   @Test
   public void testEqualsAvecObjetDifferent() {
     Assert.assertNotEquals(p1, p3);
   }
 
+  /**
+   * Vérifie que la méthode {@code equals(Object)} retourne {@code false}
+   * lorsque l'objet comparé est {@code null}.
+   */
   @Test
   public void testEqualsAvecNull() {
     Assert.assertNotEquals(null, p1);
   }
 
+  /**
+   * Vérifie que la méthode {@code equals(Object)} retourne {@code false}
+   * lorsqu'on compare un projet avec un objet d'un autre type.
+   */
   @Test
   public void testEqualsAvecAutreType() {
     Assert.assertNotEquals("autre objet", p1);

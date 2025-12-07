@@ -1,0 +1,204 @@
+
+# Image du docker impôser pour les jobs
+image: maven:3.9.8-amazoncorretto-21
+
+# Définition des stage du pipeline
+stages:
+  - analyse-statique
+  - compilation
+  - tests
+  - mutation
+  - construction
+  - rapports
+  - documentation
+  - deploy
+
+# -------------------------------
+# Jobs d'analyses statiques (parallèles)
+# -------------------------------
+
+analyse-statique-checkstyle:
+  stage: analyse-statique
+  script:
+    - echo "Exécution Checkstyle"
+    - mvn checkstyle:check
+  artifacts:
+    paths:
+      - target/checkstyle-cachefile
+      - target/checkstyle-checker.xml
+      - target/checkstyle-result.xml
+
+analyse-statique-pmd:
+  stage: analyse-statique
+  script:
+    - echo "Exécution PMD"
+    - mvn pmd:pmd
+  artifacts:
+    paths:
+      - target/reports/pmd.html
+
+
+analyse-statique-spotbugs:
+  stage: analyse-statique
+  script:
+    - echo "Exécution SpotBugs"
+    - mvn com.github.spotbugs:spotbugs-maven-plugin:4.7.3.4:spotbugs
+  artifacts:
+    paths:
+      - target/spotbugsXml.xml
+      - target/spotbugs.html
+
+# -------------------------------
+# Compilation
+# -------------------------------
+compilation:
+  stage: compilation
+  script:
+    - echo "Compilation du projet"
+    - mvn compile
+  artifacts:
+    paths:
+      - target/classes/
+
+# -------------------------------
+# Tests unitaires
+# -------------------------------
+unit-test:
+  stage: tests
+  script:
+    - echo "Tests unitaires"
+    - mvn test
+  artifacts:
+    paths:
+      - target/surefire-reports/*.xml
+      - target/site/jacoco/index.html
+
+# -------------------------------
+# Tests d'intégration
+# -------------------------------
+integration-test:
+  stage: tests
+  dependencies:
+    - compilation
+  script:
+    - echo "Tests d'intégration"
+    - mvn test-compile failsafe:integration-test failsafe:verify
+  artifacts:
+    paths:
+      - target/failsafe-reports/
+
+# -------------------------------
+# Tests de mutation (PITest)
+# -------------------------------
+mutation-test:
+  stage: mutation
+  dependencies:
+    - compilation
+  script:
+    - echo "Tests de mutation (PITest)"
+    - mvn org.pitest:pitest-maven:mutationCoverage
+  artifacts:
+    paths:
+      - target/pit-reports/index.html
+
+# -------------------------------
+# Construction du JAR final
+# -------------------------------
+construction:
+  stage: construction
+  script:
+    - echo "Construction du JAR final"
+    - mvn package
+    - mkdir public
+  artifacts:
+    paths:
+      - public/
+
+# -------------------------------
+# Rapports (parallèles)
+# -------------------------------
+rapports-tests-unitaires:
+  stage: rapports
+  dependencies:
+    - unit-test
+    - construction
+  script:
+    - echo "Rapports de tests unitaires"
+    - cp -r  target/surefire-reports/ public/
+
+rapports-couverture:
+  stage: rapports
+  dependencies:
+    - unit-test
+    - construction
+  script:
+    - echo "Rapports de couverture (JaCoCo)"
+    - cp -r  target/site/jacoco/ public/
+
+rapports-tests-mutation:
+  stage: rapports
+  dependencies:
+    - mutation-test
+    - construction
+  script:
+    - echo "Rapports de tests de mutation"
+    - cp -r  target/pit-reports/ public/
+
+rapports-integration-test:
+  stage: rapports
+  dependencies:
+    - integration-test
+    - construction
+  script:
+    - echo "Rapports de tests integration"
+    - cp -r  target/failsafe-reports/ public/
+
+rapports-checkstyle:
+  stage: rapports
+  dependencies:
+    - analyse-statique-checkstyle
+    - construction
+  script:
+    - echo "Rapports de checkstyle"
+    - cp -r  target/checkstyle-cachefile public/
+    - cp -r  target/checkstyle-checker.xml public/
+    - cp -r  target/checkstyle-result.xml public/
+
+rapports-spotbug:
+  stage: rapports
+  dependencies:
+    - analyse-statique-spotbugs
+    - construction
+    - integration-test
+  script:
+    - echo "Rapports de spotbug"
+    - cp target/spotbugs.html public/ || true
+
+rapports-pmd:
+  stage: rapports
+  dependencies:
+    - analyse-statique-pmd
+    - construction
+  script:
+    - echo "Rapports de pmd"
+    - cp -r target/reports/pmd.html public/
+
+documentation:
+  stage: rapports
+  script:
+    - echo "Génération de la JavaDoc"
+    - mvn javadoc:jar
+  artifacts:
+    paths:
+      - target/apidocs/
+
+# -------------------------------
+# Publication GitLab Pages
+# -------------------------------
+pages:
+  stage: deploy
+  dependencies:
+    - documentation
+  script:
+    - echo "Publication GitLab Pages"
+    - cp -r target/apidocs/ public/

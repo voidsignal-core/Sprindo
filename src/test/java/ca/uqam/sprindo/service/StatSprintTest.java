@@ -10,6 +10,25 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+
+/**
+ * Classe de test JUnit pour les méthodes statiques de la classe {@link StatSprint},
+ * permettant de calculer diverses statistiques liées aux sprints, tâches et utilisateurs
+ * d’un projet.
+ * Cette classe vérifie notamment :
+ * le calcul du nombre total de sprints d’un projet ;
+ * le calcul du nombre total d’utilisateurs présents dans le contexte ;
+ * le calcul du nombre de tâches associées à un sprint particulier ;
+ * le calcul du nombre de développeurs actifs (utilisateurs assignés aux tâches) d’un sprint ;
+ * la levée correcte des exceptions en cas d’entrées invalides ou nulles.
+ *
+ * @see StatSprint
+ * @see ContexteApplication
+ * @see Projet
+ * @see Sprint
+ * @see Tache
+ * @see Utilisateur
+ */
 // La première méthode (statParProjetEtParSprint) est ignorée pour les tests
 // à cause de la nature I/O avec l'utilisateur (pas de fonctionnalité sur les objets à tester).
 // Nous n'avons pas encore vu Mock pour traiter les tests de fonctionnalités I/O.
@@ -31,6 +50,18 @@ public class StatSprintTest {
   private String entreProjet;
   private String entreeSprint;
 
+  /**
+   * Initialise un contexte complet avec :
+   * un projet contenant deux sprints ;
+   * trois tâches réparties sur ces sprints ;
+   * trois utilisateurs associés ;
+   * les services du {@link ContexteApplication} renseignés en conséquence.
+   *
+   * Structure du test :
+   * sprint3 possède 2 tâches (tache6, tache7) → 2 utilisateurs actifs ;
+   * sprint4 possède 1 tâche (tache8) → 1 utilisateur actif ;
+   * les trois utilisateurs sont ajoutés au contexte.
+   */
   @Before
   public void amorcage() {
     contexte = new ContexteApplication();
@@ -61,81 +92,120 @@ public class StatSprintTest {
     contexte.getUtilisateurService().ajouterUtilisateur(utilisateur8);
   }
 
-  //NbSprint
+  /**
+   * Vérifie que le nombre de sprints d’un projet est correctement calculé.
+   */
   @Test
   public void calculNbSprintTest() {
     Assert.assertEquals("le nombre de Sprint est mal calculé", 2,
         StatSprint.calculNbSprint(contexte, entreProjet));
   }
 
+  /**
+   * Vérifie qu’un contexte {@code null} entraîne une {@link NullPointerException}.
+   */
   @Test(expected = NullPointerException.class)
   public void calculNbSprintTestNull() {
     StatSprint.calculNbSprint(null, entreProjet);
   }
 
+  /**
+   * Vérifie qu’un identifiant de projet {@code null} déclenche une {@link IllegalArgumentException}.
+   */
   @Test(expected = IllegalArgumentException.class)
   public void calculNbSprintTestNull2() {
     StatSprint.calculNbSprint(contexte, null);
   }
 
+  /**
+   * Vérifie qu’un identifiant de projet vide déclenche une {@link IllegalArgumentException}.
+   */
   @Test(expected = IllegalArgumentException.class)
   public void calculNbSprintTestVide() {
     StatSprint.calculNbSprint(contexte, "");
   }
 
-  //NbUtilisateur
+  /**
+   * Vérifie que le nombre total d’utilisateurs présents dans le contexte
+   * est correctement calculé.
+   */
   @Test
   public void calculNbUtilisateurTest() {
     Assert.assertEquals("le nombre d'utilisateur du projet est mal calculé", 3,
         StatSprint.calculNbUtilisateur(contexte));
   }
 
+  /**
+   * Vérifie que l’appel avec un contexte {@code null} déclenche une {@link NullPointerException}.
+   */
   @Test(expected = NullPointerException.class)
   public void calculNbUtilisateurTestNull() {
     StatSprint.calculNbUtilisateur(null);
   }
 
-  //NbTache/Sprint
+  /**
+   * Vérifie le calcul correct du nombre de tâches assignées à un sprint donné.
+   */
   @Test
   public void calculNbTacheParSprintTest() {
     Assert.assertEquals("le nombre de tache par sprint est mal calculé", 2,
         StatSprint.calculNbTacheParSprint(contexte, entreProjet, entreeSprint));
   }
 
+  /**
+   * Vérifie que l’appel avec un contexte {@code null} déclenche une {@link NullPointerException}.
+   */
   @Test(expected = NullPointerException.class)
   public void calculNbTacheParSprintTestNull() {
     StatSprint.calculNbTacheParSprint(null, entreProjet, entreeSprint);
   }
 
+  /**
+   * Vérifie qu’un identifiant de projet {@code null} entraîne une {@link IllegalArgumentException}.
+   */
   @Test(expected = IllegalArgumentException.class)
   public void calculNbTacheParSprintTestNull2() {
     StatSprint.calculNbTacheParSprint(contexte, null, entreeSprint);
   }
 
-
+  /**
+   * Vérifie qu’un identifiant de sprint {@code null} entraîne une {@link IllegalArgumentException}.
+   */
   @Test(expected = IllegalArgumentException.class)
   public void calculNbTacheParSprintTestNull3() {
     StatSprint.calculNbTacheParSprint(contexte, entreProjet, null);
   }
 
 
-  //NbDevActif/Sprint
+  /**
+   * Vérifie que le nombre d’utilisateurs actifs (assignés aux tâches du sprint)
+   * est correctement calculé.
+   */
   @Test
   public void calculNbDevActifParSprintTest() {
     Assert.assertEquals("le nombre d'utilisateur par Sprint est mal calculé", 2,
         StatSprint.calculNbDevActifParSprint(contexte, entreProjet, entreeSprint));
   }
 
+  /**
+   * Vérifie que l’appel avec un contexte {@code null} déclenche une {@link NullPointerException}.
+   */
   @Test(expected = NullPointerException.class)
   public void calculNbDevActifParSprintTestNull() {
     StatSprint.calculNbDevActifParSprint(null, entreProjet, entreeSprint);
   }
 
+  /**
+   * Vérifie qu’un identifiant de projet {@code null} entraîne une {@link IllegalArgumentException}.
+   */
   @Test(expected = IllegalArgumentException.class)
   public void calculNbDevActifParSprintTestNull2() {
     StatSprint.calculNbDevActifParSprint(contexte, null, entreeSprint);
   }
 
+  /**
+   * Vérifie qu’un identifiant de sprint {@code null} entraîne une {@link IllegalArgumentException}.
+   */
   @Test(expected = IllegalArgumentException.class)
   public void calculNbDevActifParSprintTestNull3() {
     StatSprint.calculNbDevActifParSprint(contexte, entreProjet, null);

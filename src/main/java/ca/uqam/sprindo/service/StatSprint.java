@@ -31,14 +31,14 @@ public class StatSprint {
         System.out.println(Message.Stat.MSG_PRES_SPRINT_UTIL);
         System.out.println(Message.Stat.MSG_NB_SPRINT + calculNbSprint(contexte, entreeProjet));
         System.out.println(
-            Message.Stat.MSG_NB_UTULISATEUR + calculNbUtilisateur(contexte) + "\n");
+                Message.Stat.MSG_NB_UTULISATEUR + calculNbUtilisateur(contexte) + "\n");
         System.out.println(Message.Stat.MSG_SOL_SPRINT);
 
         entreeSprint = scanner.nextLine();
         System.out.println(Message.Stat.MSG_NB_TACHE + entreeSprint + " : "
-            + calculNbTacheParSprint(contexte, entreeProjet, entreeSprint));
+                + calculNbTacheParSprint(contexte, entreeProjet, entreeSprint));
         System.out.println(Message.Stat.MSG_NB_DEV_ACTIF + entreeSprint + " : "
-            + calculNbDevActifParSprint(contexte, entreeProjet, entreeSprint) + "\n");
+                + calculNbDevActifParSprint(contexte, entreeProjet, entreeSprint) + "\n");
       }
     }
   }
@@ -52,7 +52,7 @@ public class StatSprint {
    */
   public static int calculNbSprint(ContexteApplication contexte, String entreeProjet) {
     return (int) contexte.getSprintService().getSprintsParProjet(entreeProjet).stream()
-        .count();
+            .count();
   }
 
   /**
@@ -63,8 +63,8 @@ public class StatSprint {
    */
   public static int calculNbUtilisateur(ContexteApplication contexte) {
     return (int) contexte.getUtilisateurService().getUtilisateurs().stream()
-        .distinct()
-        .count();
+            .distinct()
+            .count();
   }
 
   /**
@@ -76,7 +76,7 @@ public class StatSprint {
    * @return le nombre de tâches dans le sprint
    */
   public static int calculNbTacheParSprint(ContexteApplication contexte, String entreeProjet,
-      String entreeSprint) {
+                                           String entreeSprint) {
     return contexte.getTacheService().getTachesParSprint(entreeProjet, entreeSprint).size();
   }
 
@@ -89,10 +89,10 @@ public class StatSprint {
    * @return le nombre d'utilisateurs actifs dans le sprint
    */
   public static int calculNbDevActifParSprint(ContexteApplication contexte, String entreeProjet,
-      String entreeSprint) {
+                                              String entreeSprint) {
     return (int) contexte.getTacheService().getTachesParSprint(entreeProjet, entreeSprint).stream()
-        .map(t -> t.getAssigneA())
-        .distinct()
-        .count();
+            .map(t -> t.getAssigneA())
+            .distinct()
+            .count();
   }
 }
