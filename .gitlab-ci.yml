@@ -42,7 +42,7 @@ analyse-statique-spotbugs:
   stage: analyse-statique
   script:
     - echo "Exécution SpotBugs"
-    - mvn com.github.spotbugs:spotbugs-maven-plugin:4.7.3.4:spotbugs
+    - mvn compile spotbugs:spotbugs
   artifacts:
     paths:
       - target/spotbugsXml.xml
@@ -172,7 +172,7 @@ rapports-spotbug:
     - integration-test
   script:
     - echo "Rapports de spotbug"
-    - cp target/spotbugs.html public/ || true
+    - cp target/spotbugs.html public/
 
 rapports-pmd:
   stage: rapports
