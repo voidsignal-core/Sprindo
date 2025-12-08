@@ -84,7 +84,6 @@ PMD permet l'analyse statique du code, assurer la précision de la syntaxe et le
 ### SpotBug
 #### Configuration pour la prévention d'erreur
 - Plugin Maven: `spotbugs-maven-plugin`
-- Commande CI : `mvn com.github.spotbugs:spotbugs-maven-plugin:spotbugs`
 - Commande CI : `mvn compile spotbugs:spotbugs`
 
 #### Description
