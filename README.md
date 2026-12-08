@@ -1,197 +1,105 @@
-# SPRINT 3
+# Sprindo
 
-Note : dans l'énoncé il y a contradiction. Ce fichier devrait se trouver à la racine du projet, mais selon l'arborescence il devrait être ailleurs. Nous l'avons laissé à la racine du projet.
+Application console de gestion de projets agiles (Scrum) en Java, selon une architecture MVC.
 
-## Lien GitLab de notre dépôt Sprindo
+> Projet universitaire réalisé en équipe dans le cadre du cours INF2050 (Outils et pratiques de développement logiciel), UQAM, automne 2025.
 
-https://gitlab.info.uqam.ca/merilan.sebastien_kenny/sprindo/-/tree/master
+## Fonctionnalités
 
-## Lien du Trello
-Puisque Jira n'est pas fonctionnel pour tous les membres (toléré dans l'énoncé)
-https://trello.com/b/7OIspY63/sprindo
-Voir `doc/capture_ecran_trello` au besoin
+- Gestion des projets, sprints, tâches et utilisateurs
+- Assignation de tâches et changement de statut
+- Statistiques de sprint (nombre de tâches, développeurs actifs, etc.)
+- Menu interactif en console
 
-## Configuration GitLab CI/CD
+## Technologies
 
-#### Protection de la branche main
+| Domaine | Outils |
+|---|---|
+| Langage / build | Java 21, Maven 3.9.16|
+| Tests | JUnit 4, JaCoCo, PITest |
+| Analyse statique | Checkstyle (profil Google), PMD, SpotBugs |
+| CI/CD | GitLab CI/CD (pipeline exécuté sur GitLab UQAM) |
+| Gestion de projet | JIRA, Scrum (DoR / DoD) |
 
-Aucun git push sur main n'est accepté. Il faudra procéder par requête de fusion.
+## Lancer le projet
 
-#### Déclenchement automatique des pipelines
+Prérequis : JDK 21, Maven 3.9.16
 
-Il y a un déclenchement automatique du pipeline lors de deux événements :
-- sur push (hors main);
-- sur une requête de fusion sur main.
+```bash
+# Compiler
+mvn clean compile
 
-#### Variables CI/CD
-Aucune variable n'a été attribuée au `.yml`. Nous avons opté pour plus de clarté lors du débogage, qui fut fort éprouvant.
+# Lancer l'application (menu interactif)
+mvn clean compile exec:exec
 
-## Le fonctionnement de notre pipeline `.gitlab-ci.yml`
+# Tests unitaires
+mvn test
 
-### Rôle, jobs des stages et gestion des artefacts
+# Tests unitaires + tests d'intégration
+mvn verify
 
-#### analyse-statique
-- Rôle : analyse de qualité du code avant compilation
-- Jobs (parallèles) :
-    - `analyse-statique-checkstyle` → création d'artefacts : rapports Checkstyle
-    - `analyse-statique-pmd` → création d'artefacts : règles PMD
-    - `analyse-statique-spotbugs` → création d'artefacts : rapports SpotBugs
+# Construire l'archive JAR
+mvn clean package
+```
 
-#### compilation
-- Rôle : Compile le code source du projet
-- Jobs :
-    - `compilation` → création d'artefacts : `target/classes/`
+Les statistiques de sprint sont accessibles via l'option `10` du menu, après avoir saisi des données.
 
-#### tests
-- Rôle : Exécute les tests unitaires et d’intégration
-- Jobs (parallèles) :
-    - `unit-test` → création d'artefacts : Surefire + JaCoCo
-    - `integration-test` (dépend de `compilation`) → création d'artefacts : rapport Failsafe
+## Structure du projet
 
-#### mutation
-- Rôle : Réalise les tests de mutation
-- Jobs :
-    - `mutation-test` (dépend de `compilation`) → création d'artefacts : rapport PIT
+```
+sprindo/
+├── config/checkstyle/        # Configuration Checkstyle (profil Google)
+├── doc/                      # Documentation du projet
+├── src/
+│   ├── main/java/ca/uqam/sprindo/
+│   │   ├── model/            # Entités
+│   │   ├── service/          # Logique métier (classes Impl, statistiques)
+│   │   ├── controller/       # Coordination vue / modèle
+│   │   ├── view/             # Affichage console
+│   │   ├── contexte/         # Contexte de l'application
+│   │   ├── util/             # Utilitaires (dates, saisie)
+│   │   ├── exceptions/
+│   │   └── Main.java         # Menu interactif
+│   └── test/                 # Tests unitaires et d'intégration
+├── pom.xml
+└── .gitlab-ci.yml
+```
 
-#### construction
-- Rôle : Assemble le projet et construit le JAR
-- Jobs :
-    - `construction` → construction du JAR + création du dossier `public/`
+## Qualité du code
 
-#### rapports
-- Rôle : génération et copie des rapports vers `public/` :
-    - rapports unitaires
-    - rapports d'intégration
-    - couverture JaCoCo
-    - mutation PIT
-    - Checkstyle
-    - SpotBugs
-    - PMD
-- Jobs :
-    - `rapports-tests-unitaires`   → déplacement de l'artefact vers `public/`
-    - `rapports-couverture` → déplacement de l'artefact vers `public/`
-    - `rapports-tests-mutation` → déplacement de l'artefact vers `public/`
-    - `rapports-integration-test` → déplacement de l'artefact vers `public/`
-    - `rapports-checkstyle` → déplacement de l'artefact vers `public/`
-    - `rapports-spotbug` → déplacement de l'artefact vers `public/`
-    - `rapports-pmd` → déplacement de l'artefact vers `public/`
-    - `documentation` → création d'artefacts : JavaDoc, vers `public/`
+```bash
+mvn checkstyle:check          # Checkstyle (profil Google)
+mvn pmd:pmd                   # PMD
+mvn compile spotbugs:spotbugs # SpotBugs
+mvn jacoco:report             # Rapport de couverture
+mvn org.pitest:pitest-maven:mutationCoverage  # Tests de mutation
+```
 
+## Qualité et tests
 
-#### deploy
-- Rôle : Publie la documentation générée et envoie le contenu via GitLab Pages
-- Jobs :
-    - `pages` → publication GitLab Pages à partir de `public/`
+| Indicateur | Résultat |
+|---|---|
+| Couverture (JaCoCo), logique métier | ~91 % (model 98 %, contexte 93 %, service 84 %) |
+| Contrôleurs, vues, exceptions | couverts par les tests d'intégration |
+| Tests de mutation (PITest) | force de test 132/133 |
+| Analyse statique | sans violation bloquante, avertissements mineurs restants |
 
+## Intégration continue
 
-### Parallélisme
+Le pipeline GitLab CI exécutait : analyses statiques (Checkstyle, PMD, SpotBugs), compilation, tests unitaires et d'intégration, tests de mutation, rapports de couverture, JavaDoc et construction du JAR.
+Le fichier `.gitlab-ci.yml` est conservé à titre de référence, car il ne s'exécute pas sur GitHub.
 
-- Les jobs d’un même stage s’exécutent en parallèle :
-    - Tous les jobs `analyse-statique`
-    - Tous les jobs `rapports`
+Détails : [doc/Rapport_SPrint3.md](doc/Rapport_SPrint3.md)
 
+## Documentation
 
-## Les plugins Maven utilisés dans notre fichier `pom.xml`
+- [Intégration continue](doc/Rapport_SPrint3.md)
+- [Stratégie de tests](doc/tests.md)
+- [Build](doc/build.md)
+- [Qualité du code](doc/qualite.md)
+- [Style de code](doc/style.md)
 
-### Note importante
 
-**Conformément à notre enseignante, nous avons toléré les avertissements**
-`<failOnWarnings>false</failOnWarnings>` et `<failOnViolation>false</failOnViolation>`.
-L'objectif et les récits utilisateur étant d'établir un CI/CD fonctionnel, il n'est pas nécessaire pour le moment d'avoir des performances pour tous les plugins qui ont été mis en place.
+## Contexte
 
-
-#### PITEST
-
-Ce plugin est utile pour concevoir des tests de mutations et les rapports expliquant quels sont
-les tests couvrent mal le code.
-
---> Cycle de vie Maven: test
-
---> Stage CI/CD GitLab: mutation
-
-#### SUREFIRE
-
-Ce plugin est utile pour exécuter les tests unitaires.
-Comme demandé dans l'énoncé, nous excluons les classes de test `*IT.java` pour que les tests
-d'intégration (Voir FAILSAFE) ne s'exécutent distinctement.
-
---> Cycle de vie Maven: test
-
---> Stage CI/CD GitLab: tests
-
-#### SHADE
-
-Ce plugin est utile pour créer un fichier JAR avec toutes les dépendances incluses.
-
---> Cycle de vie Maven: package
-
---> Stage CI/CD GitLab: construction
-
-#### JAVADOC
-
-Ce plugin est utile pour générer automatiquement une documentation à partir des commentaires du
-code.
-
-
---> Cycle de vie Maven: package
-
---> Stage CI/CD GitLab: rapports
-
-#### PMD
-
-Ce plugin est utile pour analyser le code et signaler les mauvaises pratiques ou erreurs
-potentielles.
-
---> Cycle de vie Maven: verify
-
---> Stage CI/CD GitLab: analyse-statique
-
-#### SPOTBUG
-
-Ce plugin est utile pour inspecter le code compilé pour détecter des bogues potentiels cachés.
-
---> Cycle de vie Maven: verify
-
---> Stage CI/CD GitLab: analyse-statique
-
-#### FAILSAFE
-
-Ce plugin est utile pour exécuter les tests d'intégration et créer le rapport qui s'en suit.
-N.B. Dans la configuration, Failsafe utilise deux goals parce qu’il a besoin de deux étapes : lancer
-les tests d’intégration, puis vérifier le résultat pour faire échouer ou non la construction.
-
---> Cycle de vie Maven: test et verify
-
---> Stage CI/CD GitLab: tests
-
-#### JACOCO
-
-Ce plugin est utile pour mesurer le rapport de couverture
-
---> Cycle de vie Maven: verify
-
---> Stage CI/CD GitLab: tests
-
-#### CHECKSTYLE
-
-Ce plugin est utile pour vérifier que le code respecte un style propre et uniforme.
-
---> Cycle de vie Maven: verify
-
---> Stage CI/CD GitLab: analyse-statique
-
-#### Plugin Maven Compiler
-
-Ce plugin est utile pour compiler le code Java (et force l'utilisation de Java 24).
-
---> Cycle de vie Maven: compile
-
---> Stage CI/CD GitLab: compilation
-
-#### Plugin Exec Maven
-
-Ce plugin est utile pour lancer des programmes Java ou des scripts directement depuis Maven.
-
-## Le lien GitLab Pages vers la JavaDoc générée de notre projet
-
-https://sprindo-ea84dc.pages.info.uqam.ca/
+Projet réalisé en équipe de 4 personnes. 
